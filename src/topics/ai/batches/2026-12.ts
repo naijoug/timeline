@@ -1,0 +1,168 @@
+import type { Source, TimelineEvent } from '../types';
+
+const checkedAt = '2026-12-07';
+const gpt62Url = 'https://openai.com/index/introducing-gpt-6-2-astra-sol/';
+const gpt6AstraUrl = 'https://openai.com/index/gpt-6-astra/';
+const gemini4NeonUrl = 'https://deepmind.google/blog/introducing-gemini-4-neon/';
+
+export const aiBatch202612Sources: Source[] = [
+  {
+    id: 'gpt62-astra-sol-announcement',
+    title: 'Introducing GPT-6.2 Astra and Sol',
+    publisher: 'OpenAI',
+    url: gpt62Url,
+    type: '官方公告',
+    publishedAt: '2026-11-17',
+    checkedAt,
+    locator: '发布介绍；Agents\' Last Exam、Terminal-Bench-Science 0.1、Vals Science Index v1；API 定价（$8 / $0.40 cached / $40 per million tokens）',
+    version: '2026-12-07 核查；日期由 OpenAI 官方公告索引确认，未取得发布小时。',
+  },
+  {
+    id: 'gpt6-astra-nov17-update',
+    title: 'GPT-6 Astra: A new generation of intelligence (Nov 17 update notice)',
+    publisher: 'OpenAI',
+    url: gpt6AstraUrl,
+    type: '官方公告',
+    publishedAt: '2026-11-17',
+    checkedAt,
+    locator: 'Update on November 17, 2026: Learn about OpenAI\'s latest model: GPT-6.2 Astra and Sol',
+    version: '用于交叉确认 GPT-6.2 Astra 与 Sol 的发布日期，不覆盖 GPT-6 Astra 原始发布日期。',
+  },
+  {
+    id: 'gemini4-neon-announcement',
+    title: 'Introducing Gemini 4 Neon',
+    publisher: 'Google DeepMind · Koray Kavukcuoglu',
+    url: gemini4NeonUrl,
+    type: '官方公告',
+    publishedAt: '2026-11-18',
+    checkedAt,
+    locator: '发布日期 2026-11-18；Last updated November 23, 2026；Artificial Analysis / Vals / Agent Arena 指标与 $3/$0.15/$15 定价、1M 上下文',
+    version: '公告发布于 2026-11-18，页面标注 2026-11-23 更新；不将页面更新日当作首次发布日。',
+  },
+];
+
+export const aiBatch202612Events: TimelineEvent[] = [
+  {
+    id: 'gpt-6-2-astra-sol',
+    date: '2026-11-17',
+    dateLabel: '2026年11月17日（官方公告日，未取得发布小时）',
+    title: 'OpenAI 发布 GPT-6.2 Astra 与 GPT-6.2 Sol',
+    subtitle: '复杂专业与科研工作 · 更低输出 token 与 API 降价 · 厂商评测边界',
+    summary: 'OpenAI 推出面向高难度专业与科研任务的 GPT-6.2 Astra，以及面向日常任务的 GPT-6.2 Sol；两者均强调以更少输出 token 完成长程工作，API 侧 Astra 定价较 GPT-6 Astra 降低 20%。',
+    significance: '编辑解读：前沿模型迭代从单纯拉高分数进一步转向“单位输出 token 的交付质量与规模化成本”，但榜单对比仍需结合评测口径与回退规则判断。',
+    limitation: '本条记录官方发布公告与 API 价格口径，不是开放权重发布。Agents\' Last Exam、Terminal-Bench-Science 0.1 与 Vals Science Index 均为厂商公告披露结果，且公告注明 Fable 5.2 在 Agents\' Last Exam 上排除了 9 项使用 fallback 模型的任务；本站未调用模型或独立复测。',
+    company: 'OpenAI',
+    kind: '模型发布',
+    tracks: ['models'],
+    entityIds: ['gpt'],
+    sourceIds: ['gpt62-astra-sol-announcement', 'gpt6-astra-nov17-update'],
+    tags: ['GPT-6', '长任务', '科研', 'API'],
+    milestone: true,
+    change: {
+      baseline: 'GPT-6 Astra（2026年9月发布）与 GPT-6.1 Sol',
+      baselineEventId: 'gpt-6-astra-api',
+      improvements: [
+        '面向复杂文档、表格、前端和科研终端任务，减少完成同类任务所需输出 token',
+        'API 价格下调至每百万 token 输入 $8、缓存输入 $0.40、输出 $40（较 GPT-6 Astra 降价 20%）',
+        '同步发布面向日常高频工作的 GPT-6.2 Sol 档位',
+      ],
+      tradeoffs: '评测分数与成本倍率取决于具体任务与推理设置；厂商对比榜单中其他模型可能涉及不同的回退策略或评测子集，不能直接推广为所有工程场景的绝对优势。',
+      evidence: '厂商报告',
+      sourceIds: ['gpt62-astra-sol-announcement', 'gpt6-astra-nov17-update'],
+    },
+    details: [
+      {
+        label: '定位与分档：Astra 与 Sol 面向不同负载',
+        text: '公告将 GPT-6.2 Astra 定位为高难度专业与科研工作的前沿模型，重点展示遵循模板的演示文稿、电子表格、前端工程与科研实验推理；GPT-6.2 Sol 则对应日常高效通用场景。二者属于同日发布的不同档位，不应混为一谈。',
+        sourceIds: ['gpt62-astra-sol-announcement'],
+        locator: 'Opening paragraphs；GPT-6.2 Astra / GPT-6.2 Sol 定位说明',
+      },
+      {
+        label: '成本与评测口径：区分厂商报告与独立复测',
+        text: 'OpenAI 报告 GPT-6.2 Astra 在 Agents\' Last Exam 较 GPT-6 Astra 提高 5.2 分、在 Terminal-Bench-Science 0.1 提高 9 个百分点，并给出每百万 token $8/$0.40/$40 的 API 定价。公告同时说明对 Claude Fable 5.2 的 Agents\' Last Exam 榜单数据排除了 9 项触发 fallback 的任务，阅读时应保留这一统计前提。',
+        sourceIds: ['gpt62-astra-sol-announcement'],
+        locator: 'Agents\' Last Exam；Terminal-Bench-Science 0.1；API pricing',
+      },
+      {
+        label: '编辑分析：按实际端到端账单而非单价比较',
+        text: '当新一代模型同时改变单价与输出 token 数量时，单看每百万 token 标价不足以评估成本，仍需在相同工作流与验收标准下核对总消耗与返工率。',
+        editorial: true,
+        sourceIds: ['gpt62-astra-sol-announcement'],
+        locator: '编辑归纳，依据输出 token 与 API 定价说明',
+      },
+    ],
+    recommendedResources: [
+      {
+        id: 'gpt62-astra-sol-reading',
+        title: 'Introducing GPT-6.2 Astra and Sol',
+        creator: 'OpenAI',
+        series: 'OpenAI 官方公告',
+        kind: 'article',
+        url: gpt62Url,
+        publishedAt: '2026-11-17',
+        checkedAt,
+        match: '重点核对 Astra 与 Sol 的分档定位、Agents\' Last Exam 评测脚注与 API 价格结构。',
+        locator: 'Opening；Agents\' Last Exam；API pricing',
+        scopeNote: '核读官方公告正文摘要与日期索引；未调用模型、验证账户额度或独立复测基准。',
+      },
+    ],
+  },
+  {
+    id: 'gemini-4-neon-release',
+    date: '2026-11-18',
+    dateLabel: '2026年11月18日（官方公告发布日；页面于11月23日更新）',
+    title: 'Google 发布 Gemini 4 Neon：生产级高速前沿模型',
+    subtitle: '1M 上下文 · 强调中途纠偏可控性与低编造率 · 非开放权重',
+    summary: 'Google DeepMind 推出 Gemini 4 Neon，主打高速端到端完成复杂软件工程、知识分析、科研与网络防御任务，提供 100 万 token 上下文窗口，API 定价为输入 $3、缓存输入 $0.15、输出 $15 每百万 token。',
+    significance: '编辑解读：在 Hydrogen 之后，Gemini 4 家族继续按“速度—可控性—成本”细化生产级档位，中途纠偏（steerability）与低编造率成为显式竞争指标。',
+    limitation: '这是 API 与产品渠道发布，不是开放权重发布。Artificial Analysis、Vals Index、Agent Arena 与内部 Antigravity 编造率均为厂商公告披露结果（其中部分成绩在 xhigh 思考级别下测得），不等于所有工作流下的独立实测保证。',
+    company: 'Google DeepMind',
+    kind: '模型发布',
+    tracks: ['models'],
+    entityIds: ['gemini'],
+    sourceIds: ['gemini4-neon-announcement'],
+    tags: ['Gemini', '编程', '可控性', '网络防御', 'API'],
+    milestone: true,
+    change: {
+      baseline: 'Gemini 4 Hydrogen（2026年11月12日发布）与此前 Gemini 4 档位',
+      baselineEventId: 'gemini-4-hydrogen-release',
+      improvements: [
+        '在保持高速端到端执行的同时提升软件工程、分析与科研能力档位',
+        '强化多步指令遵循、任务中途用户纠偏（steerability）与内部测试中的低编造表现',
+        '提供 100 万 token 上下文与 $3 / $0.15（缓存）/ $15 每百万 token 的定价档位',
+      ],
+      tradeoffs: '较 Hydrogen 单价更高（$3/$15 对比 $1.50/$7.50），且高思考级别（xhigh）会增加耗时与 token 消耗；厂商引用的第三方与内部指标不替代项目自身代码库的实测验收。',
+      evidence: '厂商报告',
+      sourceIds: ['gemini4-neon-announcement'],
+    },
+    details: [
+      {
+        label: '定位：介于轻量执行与重型前沿之间的生产级高速档',
+        text: '公告强调 Neon 面向生产级代码、企业分析、科研与低成本高速网络防御工作流，配备 100 万 token 上下文，定价为输入 $3、缓存输入 $0.15（95% 折扣）、输出 $15 每百万 token。',
+        sourceIds: ['gemini4-neon-announcement'],
+        locator: 'Opening paragraphs；定价与 1M context window 说明',
+      },
+      {
+        label: '指标与边界：区分思考档位与内部测试',
+        text: 'Google 披露 Neon 在 xhigh 思考级别下于 Artificial Analysis Intelligence Index 取得 61 分，并在 Agent Arena Index 的 steerability 维度及内部 Google Antigravity 编造率测试中表现突出。公告发布于 11 月 18 日、页面更新于 11 月 23 日；本条按首次发布日归档，不将厂商指标等同于独立评测。',
+        sourceIds: ['gemini4-neon-announcement'],
+        locator: 'Last updated November 23, 2026；Artificial Analysis / Vals / Agent Arena / Antigravity 说明',
+      },
+    ],
+    recommendedResources: [
+      {
+        id: 'gemini4-neon-reading',
+        title: 'Introducing Gemini 4 Neon',
+        creator: 'Koray Kavukcuoglu',
+        series: 'Google DeepMind 官方博客',
+        kind: 'article',
+        url: gemini4NeonUrl,
+        publishedAt: '2026-11-18',
+        checkedAt,
+        match: '结合 Hydrogen 的定价与定位对照阅读，关注 steerability、编造率与 xhigh 思考档位前提。',
+        locator: 'Opening；Steerability；Pricing',
+        scopeNote: '核读官方博客正文；未调用 API、验证地区开放状态或复测基准。',
+      },
+    ],
+  },
+];

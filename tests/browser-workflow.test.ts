@@ -13,5 +13,6 @@ test('browser CI pins the supported runner without weakening the no-PR acceptanc
   assert.doesNotMatch(workflow, /pull_request_target|continue-on-error|deploy-pages|id-token: write|pages: write/);
   const pages = readFileSync(new URL('../.github/workflows/pages.yml', import.meta.url), 'utf8');
   assert.match(pages, /workflow_dispatch/);
-  assert.doesNotMatch(pages, /pull_request:|push:/);
+  assert.match(pages, /push:\n\s+branches:\s*\[main\]/);
+  assert.doesNotMatch(pages, /pull_request:/);
 });

@@ -1,3 +1,4 @@
+import { plBatch202612Events, plBatch202612Relations, plBatch202612Sources } from './batches/2026-12';
 import { csharp15Event, csharp15Sources } from './csharp15-release';
 import { rust1100Event, rust1100Sources } from './rust-1100-release';
 import { typescript21Event, typescript21Sources } from './typescript21-type-transformations';
@@ -992,6 +993,9 @@ events.push(csharp15Event);
 sources.push(...rust1100Sources);
 events.push(rust1100Event);
 
+sources.push(...plBatch202612Sources);
+events.push(...plBatch202612Events);
+
 export const programmingLanguages: Catalog = {
   topic: {
     id: "programming-languages",
@@ -1018,5 +1022,5 @@ export const programmingLanguages: Catalog = {
   events,
   entities,
   sources,
-  relations: [...evolutionRelations, ...goReviewedRelations, ...goIterationRelations],
+  relations: [...evolutionRelations, ...goReviewedRelations, ...goIterationRelations, ...plBatch202612Relations],
 };

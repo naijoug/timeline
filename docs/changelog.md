@@ -1,5 +1,9 @@
 # 更新记录
 
+## 2026-12-07 20:30 EST
+
+- 启用合并 `main` 自动部署 GitHub Pages，新增月度增量批次与 `editorial-backlog.md` 轮转规范；AI 补录 GPT-6.2 Astra/Sol 与 Gemini 4 Neon，编程语言补录 JDK 25 LTS、TypeScript 6.0/7.0 与 Python 3.15.0。[维护与巡查记录](logs/2026-12/maintenance-2026-12-07-2030.md)
+
 ## 2026-11-15 20:00 UTC
 
 - 增补 DeepSeek App API 会话编排，区分此前 Search API、模型版本、默认检查与多步用量边界。[范围与候选验证](maintenance-2026-11-15-2000.md)

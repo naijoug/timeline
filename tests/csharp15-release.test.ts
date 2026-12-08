@@ -9,7 +9,7 @@ import { validateCatalog } from '../src/core/validate';
 
 test('C# 15 is a single dated release without displacing the later Rust latest entry', () => {
   assert.deepEqual(validateCatalog(programmingLanguages), []);
-  assert.equal(programmingLanguages.events.length, 74);
+  assert.equal(programmingLanguages.events.length, 78);
   assert.equal(programmingLanguages.events.filter(item => item.id === event.id).length, 1);
   assert.deepEqual(event.time.start, { year: 2026, month: 11, day: 10 });
   assert.deepEqual(event.entityIds, ['csharp']);
