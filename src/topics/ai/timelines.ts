@@ -75,6 +75,7 @@ export const aiTimelines: TimelineDefinition[] = [
     description: '按论文、预览、API 和权重开放阶段阅读模型演进。',
     note: '已收录模型与关键训练、架构方法的精选年表，非完整发布清单。论文、预览、API 开放和权重开放分别记录，不把它们视为同一种发布。',
     entries: [
+      { eventId: 'ideogram-46-dev-weights', importance: 'supporting', context: '托管版与可自行部署的 Dev 权重分开，代码许可不代表权重许可。' },
       { eventId: 'cohere-transcribe-2-release', importance: 'supporting', context: '开放语音识别和词级对齐；API 限制、说话人区分与厂商评测分开。' },
       { eventId: 'gemini-4-hydrogen-release', importance: 'supporting', context: 'Carbon适配的日常执行分支；企业GA与消费端分层推广分开，输入输出共享预算，非开放权重。' },
       { eventId: 'minimax-h3-image-weights', importance: 'key', context: '图像生成与编辑权重已公开；原帖UTC日期、博客日期、社区许可与厂商速度报告分开。' },

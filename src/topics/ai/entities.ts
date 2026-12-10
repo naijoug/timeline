@@ -1,3 +1,4 @@
+import { ideogramDevEntities } from './ideogram-46-dev';
 import { cohereTranscribeEntities } from './cohere-transcribe-2';
 import { claudeMeetingsNov12Entities } from './claude-meetings-nov12';
 import { h3ImageEntities } from './minimax-h3-image';
@@ -22,7 +23,7 @@ import { instructionEntities } from './instruction-following';
 import { historicalEntities } from './historical-milestones';
 import { recentEntities } from './recent-updates';
 export const entities: Entity[] = [
-  ...cohereTranscribeEntities, ...h3ImageEntities, ...claudeMeetingsNov12Entities, ...claudeWorkspaceNov10Entities,
+  ...ideogramDevEntities, ...cohereTranscribeEntities, ...h3ImageEntities, ...claudeMeetingsNov12Entities, ...claudeWorkspaceNov10Entities,
   ...googleNov10Entities,
   ...ernieEvolveEntities, ...groot2Entities,
   ...tpu8Entities,
