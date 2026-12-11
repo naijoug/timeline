@@ -1,5 +1,9 @@
 # 更新记录
 
+## 2026-12-11 16:00 UTC
+
+- 补录 Qwen-Audio-3.1-Understanding 的区域 API 上架，分开转写、角色划分、音频问答和实时语音。[维护范围](maintenance-2026-12-11-1600.md)
+
 ## 2026-11-15 20:00 UTC
 
 - 增补 DeepSeek App API 会话编排，区分此前 Search API、模型版本、默认检查与多步用量边界。[范围与候选验证](maintenance-2026-11-15-2000.md)
