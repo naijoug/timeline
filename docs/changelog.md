@@ -1,5 +1,9 @@
 # 更新记录
 
+## 2026-12-11 20:00 UTC
+
+- 新增 GPT-6.3 Astra API 主线节点，区分 API 开放、模态边界、迁移与持续推理 beta。[核查记录](maintenance-2026-12-11-2000.md)
+
 ## 2026-11-15 20:00 UTC
 
 - 增补 DeepSeek App API 会话编排，区分此前 Search API、模型版本、默认检查与多步用量边界。[范围与候选验证](maintenance-2026-11-15-2000.md)
