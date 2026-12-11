@@ -2,6 +2,7 @@ import type { Source, TimelineEvent } from '../types';
 
 const checkedAt = '2026-12-07';
 const checkedAtDec10 = '2026-12-10';
+const checkedAtDec11 = '2026-12-11';
 const gpt62Url = 'https://openai.com/index/introducing-gpt-6-2-astra-sol/';
 const gpt6AstraUrl = 'https://openai.com/index/gpt-6-astra/';
 const gemini4NeonUrl = 'https://deepmind.google/blog/introducing-gemini-4-neon/';
@@ -11,6 +12,9 @@ const qwen435bMtpCommitUrl = 'https://huggingface.co/Qwen/Qwen4-35B-A3B/commit/e
 const cryptoStatementUrl = 'https://www.anthropic.com/news/joint-statement-cryptography';
 const nanoBanana3BlogUrl = 'https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/';
 const nanoBanana3CardUrl = 'https://deepmind.google/models/model-cards/nano-banana-3/';
+const geminiAgentCloudBlogUrl = 'https://blog.google/intl/zh-tw/products/cloud/scaling-the-gemini-agent-for-every-business/';
+const sundarPichaiAuthorUrl = 'https://blog.google/authors/sundar-pichai/';
+const metaUniversalBrainHfUrl = 'https://huggingface.co/facebook/universal-brain-base';
 
 export const aiBatch202612Sources: Source[] = [
   {
@@ -62,7 +66,7 @@ export const aiBatch202612Sources: Source[] = [
     title: 'Qwen/Qwen4-35B-A3B Model Card',
     publisher: 'Qwen · Hugging Face',
     url: qwen435bUrl,
-    type: '官方模型卡',
+    type: '官方文档',
     publishedAt: '2026-12-03',
     checkedAt: checkedAtDec10,
     locator: '35B 总参 / 3B 激活 + 20B n-gram embedding + 2B MTP；40 层 Gated DeltaNet + Qwen Sparse Attention 混合布局；原生 1M 上下文',
@@ -73,7 +77,7 @@ export const aiBatch202612Sources: Source[] = [
     title: 'Qwen/Qwen4-35B-A3B · MTP module update commit',
     publisher: 'Qwen · Hugging Face',
     url: qwen435bMtpCommitUrl,
-    type: '官方仓库提交',
+    type: '官方文档',
     publishedAt: '2026-12-07',
     checkedAt: checkedAtDec10,
     locator: 'commit e45bb9529f2e6c3f4c2c91984926a3e1619f296d：仅更新 Multi-Token Prediction（MTP）模块，主权重保持不变',
@@ -83,7 +87,7 @@ export const aiBatch202612Sources: Source[] = [
     title: 'Joint statement from Anthropic and OpenAI on recent advances in cryptography',
     publisher: 'Anthropic & OpenAI',
     url: cryptoStatementUrl,
-    type: '官方联合声明',
+    type: '官方公告',
     publishedAt: '2026-12-05',
     checkedAt: checkedAtDec10,
     locator: 'Published Dec 5, 2026；未发布模型测试发现现有互联网密码学底层数学弱点；不影响 NIST 后量子标准；2027 年上半年完成内部 PQC 迁移',
@@ -103,10 +107,42 @@ export const aiBatch202612Sources: Source[] = [
     title: 'Nano Banana 3 Model Card',
     publisher: 'Google DeepMind',
     url: nanoBanana3CardUrl,
-    type: '官方模型卡',
+    type: '官方文档',
     publishedAt: '2026-12-08',
     checkedAt: checkedAtDec10,
     locator: 'Published December 2026；Model Information：基于 Gemini 3.6 Flash 适配，部分扩展能力由 Gemini 4 Hydrogen 等模型协同支持；64K 文本输入 / 1M 上下文',
+  },
+  {
+    id: 'google-gemini-agent-cloud-blog',
+    title: '為所有企業擴展 Gemini 代理（Scaling the Gemini agent for every business）',
+    publisher: 'Google Cloud · Thomas Kurian',
+    url: geminiAgentCloudBlogUrl,
+    type: '官方公告',
+    publishedAt: '2026-12-10',
+    checkedAt: checkedAtDec11,
+    locator: '2026-12-10 繁体中文官方博客；面向全球各规模企业开放、为 Gemini 4 Neon 优化、Workspace/Web/iOS/Android/CLI/Slack 统一记忆与技能、minis 协作代理与自助开通',
+    version: '英文 CEO 公告发于 2026-12-09，Google Cloud 繁体中文官方博客发于 2026-12-10；均以官方索引与正文核对。',
+  },
+  {
+    id: 'sundar-pichai-gemini-agent-index',
+    title: 'Bringing the Gemini agent to businesses everywhere（Google Blog 作者索引）',
+    publisher: 'Google · Sundar Pichai',
+    url: sundarPichaiAuthorUrl,
+    type: '官方公告',
+    publishedAt: '2026-12-09',
+    checkedAt: checkedAtDec11,
+    locator: 'Dec 09, 2026：Bringing the Gemini agent to businesses everywhere',
+  },
+  {
+    id: 'meta-universal-brain-hf',
+    title: 'facebook/universal-brain-base Model Card',
+    publisher: 'Meta · Hugging Face',
+    url: metaUniversalBrainHfUrl,
+    type: '官方文档',
+    publishedAt: '2026-12-09',
+    checkedAt: checkedAtDec11,
+    locator: '联合训练于 EEG/MEG/iEEG/fMRI/fNIRS 五种设备（11.3 万小时公开记录）；xtiny/tiny/small/base 四档已开放，universal-brain-large（308M）标注 coming soon',
+    version: '2026-12-11 核查；保留 base/small/tiny/xtiny 已放出与 large 尚待发布边界。',
   },
 ];
 
@@ -259,7 +295,7 @@ export const aiBatch202612Events: TimelineEvent[] = [
         '保持每百万 token 输入 $1.40、输出 $4.40 的 API 价格档位',
       ],
       tradeoffs: '两轮循环计算增加首字延迟与端到端生成耗时；当前仅开放托管 API 与订阅计划，尚不可本地部署开放权重。',
-      evidence: '厂商文档',
+      evidence: '厂商报告',
       sourceIds: ['glm54-docs'],
     },
     details: [
@@ -317,7 +353,7 @@ export const aiBatch202612Events: TimelineEvent[] = [
         '开放权重兼容主流推理框架，支持面向长程推理的独立思考与最终输出长度配置',
       ],
       tradeoffs: '20B n-gram 嵌入增加完整权重体积，低显存设备依赖量化或外部存储卸载；不同推理框架对 MTP 与长视频输入的支持程度存在差异。',
-      evidence: '官方模型卡与仓库提交',
+      evidence: '厂商报告',
       sourceIds: ['qwen4-35b-a3b-hf', 'qwen4-35b-a3b-mtp-commit'],
     },
     details: [
@@ -420,7 +456,7 @@ export const aiBatch202612Events: TimelineEvent[] = [
         '新增透明背景生成、指定十六进制色值与字体样式控制，并支持最高 8K 放大与多轮一致性保持',
       ],
       tradeoffs: '部分扩展能力依赖其他 Gemini 模型（如 Gemini 4 Hydrogen）协同；模型卡标明文本输入上限 64K、总上下文最高 1M、图像输出 4K token 规格，实际效果仍受复杂遮挡与提示词精度限制。',
-      evidence: '官方公告与模型卡',
+      evidence: '厂商报告',
       sourceIds: ['nano-banana-3-blog', 'nano-banana-3-model-card'],
     },
     details: [
@@ -450,6 +486,109 @@ export const aiBatch202612Events: TimelineEvent[] = [
         match: '核对模型基于 Gemini 3.6 Flash 的依赖关系、输入输出 token 规格与安全限制。',
         locator: 'Model Information & Intended Usage',
         scopeNote: '核读官方模型卡与发布博客；未调用 Gemini API 实测图层拆分或 8K 放大效果。',
+      },
+    ],
+  },
+  {
+    id: 'google-gemini-agent-workspace-ga',
+    date: '2026-12-09',
+    dateLabel: '2026年12月9日（英文 CEO 公告日；Google Cloud 繁中官博发布于12月10日）',
+    title: 'Google 面向全球企业正式开放 Gemini Agent 与 Minis 协作代理',
+    subtitle: '面向 Gemini 4 Neon 优化 · Workspace/Web/移动/CLI/Slack 统一记忆与技能 · 自助开通',
+    summary: 'Google 将此前于 2026 年 10 月 Gemini at Work 首次亮相的 Gemini Agent 面向全球各规模企业正式开放，提供面向 Gemini 4 Neon 优化的多步骤持久化云端执行、跨 Google Workspace 与 Slack/CLI 等入口的统一业务记忆和可复用技能，并推出可针对特定职能定制的协作代理 minis。',
+    significance: '编辑解读：企业级 AI 正从单窗口问答助手转向具备统一业务上下文、跨渠道共享记忆、可复用技能与自主后台执行的组织级代理平台。',
+    limitation: '本条记录企业级产品正式可用（GA），不是新基础模型发布或面向个人消费者的全量开放。英文 CEO 公告发于 12 月 9 日、Google Cloud 繁中官博发于 12 月 10 日，首次预览则在约两个月前的 2026 年 10 月 Gemini at Work；实际权限治理、多模型切换与计费细则因企业订阅方案而异，本站未实测开通流程。',
+    company: 'Google',
+    kind: '产品发布',
+    tracks: ['products'],
+    entityIds: ['gemini'],
+    sourceIds: ['sundar-pichai-gemini-agent-index', 'google-gemini-agent-cloud-blog'],
+    tags: ['Gemini', 'Agent 应用', '企业级', 'Workspace', 'Minis'],
+    milestone: true,
+    details: [
+      {
+        label: '定位与入口：统一云端记忆、业务上下文与多端接入',
+        text: 'Google Cloud CEO Thomas Kurian 在官方博客中说明，Gemini Agent 针对 Gemini 4 Neon 进行了优化，可直接通过 Google Workspace、Web、iOS、Android、CLI 与 Slack 调用，并在云端维持统一的记忆、企业数据上下文与可复用技能，支持多步骤及周期性任务的持续后台运行。',
+        sourceIds: ['google-gemini-agent-cloud-blog'],
+        locator: '為所有企業擴展 Gemini 代理；多端入口、统一云端记忆与持久化执行段',
+      },
+      {
+        label: '协作形态与时间边界：区分 10 月预览与 12 月全球企业开放',
+        text: '此次更新引入面向专门角色的协作代理 minis，并提供多模型选择、内置安全治理与中小企业自助开通流程。Sundar Pichai 官方博客索引记录英文公告日期为 2026-12-09，Google Cloud 繁中官博发于 2026-12-10；本条按首次英文公告日归档，并与 2026 年 10 月 Gemini at Work 预览阶段明确区分。',
+        sourceIds: ['sundar-pichai-gemini-agent-index', 'google-gemini-agent-cloud-blog'],
+        locator: 'Dec 09, 2026 作者索引条目；2026-12-10 繁中官博 minis 与自助开通段',
+      },
+    ],
+    recommendedResources: [
+      {
+        id: 'google-gemini-agent-cloud-reading',
+        title: '為所有企業擴展 Gemini 代理（Scaling the Gemini agent for every business）',
+        creator: 'Thomas Kurian',
+        series: 'Google Cloud 官方博客',
+        kind: 'article',
+        url: geminiAgentCloudBlogUrl,
+        publishedAt: '2026-12-10',
+        checkedAt: checkedAtDec11,
+        match: '核对 Gemini Agent 的多端接入范围、minis 协作代理定位、安全治理与自助开通细节。',
+        locator: '全文',
+        scopeNote: '依据 Google 官方博客与 CEO 作者索引核对；未实测企业后台开通或 Slack/CLI 集成。',
+      },
+    ],
+  },
+  {
+    id: 'meta-universal-brain-model',
+    date: '2026-12-09',
+    dateLabel: '2026年12月9日（Hugging Face 首批四档权重开放日；Large 档仍待发布）',
+    title: 'Meta 开放 Universal Brain Model 跨设备脑信号基础模型权重',
+    subtitle: '联合训练 5 类脑记录设备 11.3 万小时 · 掩码自编码器 · xtiny 至 base 已开放（large 待发）',
+    summary: 'Meta 在 Hugging Face 发布跨设备人脑信号基础模型 Universal Brain Model 的首批四档开放权重（xtiny 1.6M / tiny 5.3M / small 21M / base 85M 编码器参数），在 EEG、MEG、颅内脑电 iEEG、fMRI 与 fNIRS 五类设备的 11.3 万小时公开人脑记录上以掩码自编码器方式联合训练，同步预测 75% 被遮蔽的脑信号 token 以及由 Llama-3.2-3B、w2v-BERT 2.0 和 DINOv2 提取的外部刺激表征。',
+    significance: '编辑解读：将五种采样率与空间分辨率差异极大的脑记录模态统一进单一跨设备基础模型，为脑机接口与神经科学解码提供了可复用的开放基座，而非局限于单一仪器数据。',
+    limitation: '模型卡明确标示目前仅开放 xtiny、tiny、small、base 四个规模；论文中在 NeuralBench 五项设备基准上取得最高综合成绩的 universal-brain-large（24 层，308M 编码器参数 / 354M 含输入投影）标注为 coming soon，截至 2026-12-11 尚未放出权重。本站未下载权重或复测神经解码基准。',
+    company: 'Meta',
+    kind: '开放权重',
+    tracks: ['methods', 'models'],
+    entityIds: [],
+    sourceIds: ['meta-universal-brain-hf'],
+    tags: ['开放权重', '神经科学', '基础模型', '多模态', 'Meta'],
+    milestone: true,
+    change: {
+      baseline: '传统面向单一记录设备（如单独 EEG 或单独 fMRI）的专用神经解码模型',
+      improvements: [
+        '在单一模型中联合训练 EEG、MEG、iEEG、fMRI 与 fNIRS 五类设备的 11.3 万小时公开人脑记录',
+        '采用 75% 掩码比例的自编码预训练，并联合预测文本（Llama-3.2-3B）、语音/声音（w2v-BERT 2.0）与视觉（DINOv2）刺激特征',
+        '首批公开发布 xtiny（1.6M）、tiny（5.3M）、small（21M）与 base（85M）四档开放权重及配套代码仓库',
+      ],
+      tradeoffs: '含输入投影后实际参数量显著高于纯编码器标称值（如 base 为 85M / 130M），且论文中成绩最高的 large 档（308M / 354M）尚未发布；面向科研与神经信号处理而非通用语言对话任务。',
+      evidence: '厂商报告',
+      sourceIds: ['meta-universal-brain-hf'],
+    },
+    details: [
+      {
+        label: '方法与数据：五类脑记录设备的联合掩码预训练',
+        text: '官方模型卡说明，Universal Brain Model 汇聚来自 5 种人脑记录设备（EEG、MEG、颅内脑电 iEEG、fMRI、fNIRS）的 11.3 万小时公开数据集，以掩码自编码器方式随机遮蔽 75% 脑信号 token，在重建脑信号的同时预测由 Llama-3.2-3B、w2v-BERT 2.0 与 DINOv2 提取的外部刺激表征。',
+        sourceIds: ['meta-universal-brain-hf'],
+        locator: 'Model Description；Training data & objective',
+      },
+      {
+        label: '权重发布边界：四档已开放，Large 档尚待发布',
+        text: '仓库已放出 xtiny（1.6M / 含输入投影 46M）、tiny（5.3M / 50M）、small（21M / 66M）与 base（85M / 130M）四个规模；模型卡特别注明在论文 NeuralBench 五项设备基准上综合得分最高的 universal-brain-large（24 层，308M / 354M）仍标注为 coming soon，未随首批权重同步公开。',
+        sourceIds: ['meta-universal-brain-hf'],
+        locator: 'Model Family / Available checkpoints table',
+      },
+    ],
+    recommendedResources: [
+      {
+        id: 'meta-universal-brain-reading',
+        title: 'facebook/universal-brain-base Model Card',
+        creator: 'Meta FAIR / Facebook Research',
+        series: 'Hugging Face 官方模型卡',
+        kind: 'article',
+        url: metaUniversalBrainHfUrl,
+        publishedAt: '2026-12-09',
+        checkedAt: checkedAtDec11,
+        match: '核对五类脑信号设备覆盖范围、各档参数规模与 universal-brain-large 的发布状态边界。',
+        locator: 'Model Details & Checkpoints',
+        scopeNote: '核读 Hugging Face 官方模型卡；未下载权重或运行 NeuralBench 复测。',
       },
     ],
   },

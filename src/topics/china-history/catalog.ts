@@ -1,3 +1,4 @@
+import { chinaHistoryBatch202612Sources, chinaHistoryBatch202612EventPatches, chinaHistoryBatch202612Relations } from './batches/2026-12';
 import { chanyuanDepthSources, chanyuanSourceReviews, chanyuanDepthEventPatches } from './chanyuan-depth';
 import { chibiDepthSources, chibiDepthEventPatches } from './chibi-depth';
 import { hanMonopolyDepthSources, hanMonopolyDepthEventPatches } from './han-monopoly-depth';
@@ -137,6 +138,7 @@ export const sources: Source[] = [
   ...guanduDepthSources,
   ...chibiDepthSources,
   ...idiomBackgroundSources,
+  ...chinaHistoryBatch202612Sources,
 ].map(s => {
   const reviewed = { ...s, ...(transitionSourceReviews[s.id] || {}), ...(exchangeSourceReviews[s.id] || {}), ...(grandCanalSourceReviews[s.id] || {}), ...(wangAnshiSourceReviews[s.id] || {}), ...(chanyuanSourceReviews[s.id] || {}) };
   return s.id === 'diamond' ? { ...reviewed, checkedAt: '2026-10-24', locator: 'Frontispiece；How and why was it made?；Colophon', version: '本轮核对题记、制作与宗教实践说明，保留年份精度，不将印本年代当作印刷术发明日期。' } : reviewed;
@@ -665,8 +667,9 @@ export const events: TimelineEvent[] = [
   ...(idiomBackgroundEventPatches[event.id] || {}),
   ...(hanMonopolyDepthEventPatches[event.id] || {}),
   ...(chanyuanDepthEventPatches[event.id] || {}),
+  ...(chinaHistoryBatch202612EventPatches[event.id] || {}),
   ...(historicalMaps[event.id] ? { maps: historicalMaps[event.id] } : {}),
-  ...(historyRecommendedResources[event.id] ? { recommendedResources: [...historyRecommendedResources[event.id], ...(wangAnshiDepthEventPatches[event.id]?.recommendedResources || [])] } : {}),
+  ...(historyRecommendedResources[event.id] ? { recommendedResources: [...historyRecommendedResources[event.id], ...(wangAnshiDepthEventPatches[event.id]?.recommendedResources || []), ...(chinaHistoryBatch202612EventPatches[event.id]?.recommendedResources || [])] } : {}),
 }));
 const backboneCollections = historyBackboneCollections();
 export const chinaHistory: Catalog = {
@@ -703,7 +706,7 @@ export const chinaHistory: Catalog = {
   events,
   sources,
   timelines: [...backboneCollections, idiomBackgroundTimeline, transitionCollection, xinhaiCollection],
-  relations: [...transitionRelations, ...xinhaiRelations, ...ancientRelations, ...modernRelations],
+  relations: [...transitionRelations, ...xinhaiRelations, ...ancientRelations, ...modernRelations, ...chinaHistoryBatch202612Relations],
   entities: [...periods
     .filter((p) => p.entityIds.length)
     .map((p) => ({

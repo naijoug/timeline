@@ -1,5 +1,9 @@
 # 更新记录
 
+## 2026-12-11 12:31 UTC+8
+
+- AI 补录 Google Gemini Agent 与 Minis 全球企业正式开放、Meta Universal Brain Model 跨设备脑信号基础模型首批四档开放权重（保留 large 待发与 10 月预览边界）；中国历史周五轮转深化长平之战、垓下之战的《史记》一手史源对读并新增 2 条有据事件关系。[维护与巡查记录](logs/2026-12/maintenance-2026-12-11-1231.md)
+
 ## 2026-12-10 12:47 UTC+8
 
 - AI 补录 Z.AI GLM-5.4、Qwen4-35B-A3B 开放权重、Anthropic/OpenAI 密码学弱点联合声明与 Google DeepMind Nano Banana 3；编程语言周四轮转补录 Go 1.24/1.26/1.27（泛型类型别名、Green Tea GC、泛型方法）与 ECMAScript 2025/2026。[维护与巡查记录](logs/2026-12/maintenance-2026-12-10-1247.md)
