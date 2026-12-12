@@ -20,7 +20,7 @@ test('the actual pre-paint script restores saved dark mode and tolerates blocked
     const root = { dataset: {} as Record<string,string> }, meta = { content:'' };
     runInNewContext(bootstrap, { appearanceKey:APPEARANCE_KEY, document:{documentElement:root,querySelector:()=>meta,currentScript:{getAttribute:()=>APPEARANCE_KEY}},matchMedia:()=>({matches:scenario.system}),localStorage:{getItem:()=>{if(scenario.blocked)throw new Error('blocked');return scenario.stored;}} });
     assert.equal(root.dataset.theme, scenario.expected);
-    assert.equal(meta.content, scenario.expected==='dark'?'#181818':'#f7f7f7');
+    assert.equal(meta.content, scenario.expected==='dark'?'#18211f':'#faf8f2');
   }
 });
 
@@ -54,13 +54,16 @@ test('automatic changes, manual overrides, cross-tab changes and cleanup work to
   assert.equal(root.dataset.theme,'light');
 });
 
-test('paper palettes stay achromatic and body text meets contrast in both modes', () => {
+test('paper palettes maintain readable contrast for body text and interactive accents in both modes', () => {
   const css=readFileSync(new URL('../src/styles/paper.css',import.meta.url),'utf8');
-  const luminance=(hex:string)=>{const n=parseInt(hex.slice(1,3),16)/255;return n<=.04045?n/12.92:((n+.055)/1.055)**2.4;};
+  const luminance = (hex: string) => [0.2126, 0.7152, 0.0722].reduce((sum, weight, index) => {
+    const channel = parseInt(hex.slice(index * 2 + 1, index * 2 + 3), 16) / 255;
+    return sum + weight * (channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4);
+  }, 0);
   for(const block of [css.match(/html:root\s*\{([^}]+)/)![1],css.match(/html\[data-theme='dark'\]\s*\{([^}]+)/)![1]]) {
     const tokens=Object.fromEntries([...block.matchAll(/--paper-([\w-]+):\s*(#[\da-f]{6,8})/g)].map(m=>[m[1],m[2]]));
-    for(const value of Object.values(tokens)) assert.equal(value.slice(1,3),value.slice(3,5)),assert.equal(value.slice(3,5),value.slice(5,7));
-    for(const foreground of ['ink','text','muted']) for(const background of ['bg','sidebar','selected']) {
+    tokens.accent = block.match(/--accent:\s*(#[a-f0-9]{6})/)![1];
+    for(const foreground of ['ink','text','muted','accent']) for(const background of ['bg','sidebar','selected','control','surface']) {
       const a=luminance(tokens[foreground]),b=luminance(tokens[background]);
       assert.ok((Math.max(a,b)+.05)/(Math.min(a,b)+.05)>=4.5,`${foreground} on ${background}`);
     }

@@ -51,8 +51,9 @@ test('desktop and phone now share real record links, document scrolling and no i
   assert.match(explorer, /<a href=\{eventHref\(event\)\}/);
   assert.doesNotMatch(explorer, /className="overview-axis"|className="chronicle-reader"|matchMedia\(/);
   const css = source('src/styles/mobile-timeline.css');
-  assert.match(css, /@media\(min-width:1051px\)[\s\S]*\.chronicle-year::before \{ left:50%;/);
-  assert.match(css, /\.chronicle-event\.branch-right \{ margin-left:calc\(50% \+ 32px\);/);
+  assert.match(css, /\.year-index \{ position:sticky/);
+  assert.match(css, /\.chronology \{ display:grid/);
+  assert.match(explorer, /<YearIndex years=\{years\}/);
   assert.match(explorer, /aria-label="排列顺序"/);
   assert.match(explorer, /最新已收录/);
   assert.match(explorer, /onClick=\{resetFilters\}>清除全部/);
@@ -93,7 +94,6 @@ test('topic app Back reuses a real Home entry, while direct links safely replace
 test('app Back does not mistake an in-page hash entry for the originating timeline', () => {
   for (const file of ['src/components/Header.tsx','src/components/timeline/EventRecord.astro']) assert.match(source(file), /!location\.hash && canUseTimelineHistoryBack/);
   assert.match(source('src/components/Header.tsx'), /!location\.hash && canUseParentHistoryBack/);
-  assert.match(source('src/components/timeline/Explorer.tsx'), /new Map\(results\.map\(\(event, index\) => \[event\.id, index % 2/);
 });
 
 test('related event chains keep the exact original filters, order and reading anchor', () => {

@@ -3,7 +3,7 @@ import type { ExplorerCatalog, ExplorerEvent, TimelineView } from './types';
 import { readAiView } from './ai-view-state';
 import { defaultView, readView, selectEvents, viewQuery } from './catalog';
 
-export interface ExplorerState extends TimelineView { scope: string; order?: 'asc' | 'desc'; timelineIds?: string[]; compare?: boolean }
+export interface ExplorerState extends TimelineView { scope: string; order?: 'asc' | 'desc'; timelineIds?: string[]; compare?: boolean; compact?: boolean }
 export interface EventPresentation {
   title?: string;
   metadata?: string;

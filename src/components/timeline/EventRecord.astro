@@ -19,9 +19,16 @@ interface Props {
 }
 const { topicPath, topicTitle, year, era, spansYears, title, category, date, summary, significance, subtitle, milestone, note, details=[], maps=[], sources, related=[], facts=[] } = Astro.props;
 ---
-<a class="back-link" id="back-to-timeline" href={sitePath(topicPath)} data-topic-prefix={sitePath(topicPath)}><ArrowLeft size={16}/>返回时间线</a>
+<a class="back-link" id="back-to-timeline" href={sitePath(topicPath)} data-topic-prefix={sitePath(topicPath)}><ArrowLeft size={16}/><span>返回时间线</span></a>
 <article class="full-event event-record">
-  <header class="event-hero"><div class="eyebrow">{topicTitle}{era && <span class="record-era"> · {era}</span>}<a class="record-year" href={sitePath(`/years/${year}/`)}>{spansYears ? '查看起始年事件' : '查看同年事件'}</a></div><div class="full-event-meta"><span>{category}</span><time>{date}</time>{milestone&&<span><Sparkles size={14}/>关键节点</span>}</div><h1>{title}</h1>{subtitle&&<p class="detail-subtitle">{subtitle}</p>}<p class="detail-lead">{summary}</p></header>
+  <header class="event-hero"><div class="eyebrow">{topicTitle}{era && <span class="record-era"> · {era}</span>}<a class="record-year" href={sitePath(`/years/${year}/`)}>{spansYears ? '查看起始年事件' : '查看同年事件'}</a></div><div class="full-event-meta"><span>{category}</span><time>{date}</time>{milestone&&<span><Sparkles size={14}/>关键节点</span>}</div><h1>{title}</h1>{subtitle&&<p class="detail-subtitle">{subtitle}</p>}<p class="detail-lead">{summary}</p>
+    <nav class="record-tools" aria-label="本文导航">
+      <details class="article-outline" hidden><summary>本文目录</summary><ol></ol></details>
+      <a href="#sources">查看 {sources.length} 份来源</a>
+      <a href="#record-context">相关对象</a>
+      <button class="copy-link" id="copy-link" aria-label="复制事件链接"><Link2 size={14}/><span>复制事件链接</span></button><p id="copy-status" aria-live="polite"></p>
+    </nav>
+  </header>
   <div class="article-layout"><div class="article-body">
     <section><h2>为什么重要</h2><p>{significance}</p><small class="evidence-locator">编辑概述；具体事实见下文及其来源。</small></section>
     <HistoricalMaps maps={maps} sources={sources} />
@@ -31,10 +38,29 @@ const { topicPath, topicTitle, year, era, spansYears, title, category, date, sum
     <section id="sources"><div class="section-heading"><h2>事实依据与参考资料</h2><span>{sources.length} 份来源</span></div><div class="source-list">{sources.map((source,index)=><a class="source-item" href={source.url} target="_blank" rel="noopener noreferrer"><SourceIcon url={source.url} size={16}/><span class="source-number">{String(index+1).padStart(2,'0')}</span><div><strong>{source.title}</strong><span>{source.publisher} · {source.format || source.type}{source.language?` · ${source.language}`:''} · 核查于 {source.checkedAt}</span>{source.version&&<span>版本：{source.version}</span>}{source.locator&&<span>定位：{source.locator}</span>}</div><ExternalLink size={16}/></a>)}</div><p class="source-note">上述资料包含原始文献、机构资料、研究回顾或背景阅读；具体支持范围以定位与说明为准。链接可访问不等于其中每句话均已核实，受限或待核内容不作已证实结论；“为什么重要”为编辑概述。</p></section>
     <slot name="further-reading" />
     <slot name="related" />
-  </div><aside class="article-aside"><div class="rail-heading">相关对象与时期</div>{related.map(item=><a class="entity-reference" href={item.href}><span>{item.label}</span><strong>{item.title}</strong></a>)}{!!facts.length&&<><div class="rail-heading aside-second">事件档案</div><dl>{facts.map(fact=><><dt>{fact.label}</dt><dd>{fact.value}{fact.sourceIds && <EvidenceLinks sources={sources} ids={fact.sourceIds}/>}</dd></>)}</dl></>}<button class="copy-link" id="copy-link"><Link2 size={14}/><span>复制事件链接</span></button><p id="copy-status" aria-live="polite"></p></aside></div>
+  </div><aside class="article-aside" id="record-context"><div class="rail-heading">相关对象与时期</div>{related.map(item=><a class="entity-reference" href={item.href}><span>{item.label}</span><strong>{item.title}</strong></a>)}{!!facts.length&&<><div class="rail-heading aside-second">事件档案</div><dl>{facts.map(fact=><><dt>{fact.label}</dt><dd>{fact.value}{fact.sourceIds && <EvidenceLinks sources={sources} ids={fact.sourceIds}/>}</dd></>)}</dl></>}</aside></div>
 </article>
 <script>
   import { canUseTimelineHistoryBack, recordContinuationHref, safeTimelineReturn, timelineReadingReturn } from '../../core/mobile-navigation';
+  const outline = document.querySelector<HTMLDetailsElement>('.article-outline');
+  if (outline) {
+    const list = outline.querySelector('ol')!;
+    document.querySelectorAll<HTMLElement>('.article-body h2').forEach((heading, i) => {
+      if (!heading.id) heading.id = 'section-' + (i + 1);
+      const item = document.createElement('li');
+      const link = document.createElement('a');
+      link.textContent = heading.textContent;
+      link.href = '#' + heading.id;
+      link.addEventListener('click', () => { outline.open = false; });
+      item.append(link);
+      list.append(item);
+    });
+    outline.hidden = !list.childElementCount;
+    document.addEventListener('click', e => { if (!outline.contains(e.target as Node)) outline.open = false; });
+    outline.addEventListener('keydown', e => {
+      if (e.key === 'Escape') { outline.open = false; outline.querySelector('summary')?.focus(); }
+    });
+  }
   const back=document.querySelector<HTMLAnchorElement>('#back-to-timeline');
   if (back) {
     let value = new URLSearchParams(location.search).get('return');
@@ -42,10 +68,12 @@ const { topicPath, topicTitle, year, era, spansYears, title, category, date, sum
     const destination = safeTimelineReturn(value, location.origin, back.dataset.topicPrefix!);
     if (destination) {
       back.href = timelineReadingReturn(destination);
+      if (back.hash.startsWith('#hit-')) back.querySelector('span')!.textContent = '返回搜索结果';
     }
     // Keep native and modified-click navigation useful throughout a record chain.
     // Only same-topic event records inherit this context; sources and entity pages do not.
     document.querySelectorAll<HTMLAnchorElement>('.event-record a[href]').forEach(link => {
+      if (link.getAttribute('href')?.startsWith('#')) return;
       const href = recordContinuationHref(link.href, back.pathname + back.search + back.hash, location.origin, back.dataset.topicPrefix!);
       if (href) link.href = href;
     });

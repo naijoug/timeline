@@ -128,7 +128,7 @@ console.log('Production hydration smoke checks passed, including filtered AI leg
 {
   const { dom, w, errors, setMobile } = await hydrate('', '', true);
   const toggle = w.document.querySelector('.header-sidebar-toggle');
-  assert.equal(w.document.querySelectorAll('[aria-label="收拢侧栏"]').length, 1);
+  assert.equal(w.document.querySelectorAll('[aria-label="精简导航"]').length, 1);
   assert.equal(w.document.querySelectorAll('.sidebar-toggle').length, 0);
   assert.equal(toggle.getAttribute('aria-controls'), 'topic-sidebar');
   for (const collapsed of [true, false, true, false]) {

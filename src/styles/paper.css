@@ -7,22 +7,25 @@
   font-display:swap;
   src:url('../assets/fonts/fira-code-latin-wght-normal.woff2') format('woff2');
 }
-/* E-paper palette. Every surface uses these tokens; never per-subject colors. */
+/* Shared reading surfaces, ink and print accent. */
 html:root {
-  --paper-bg:#f7f7f7;
-  --paper-surface:#eeeeee;
-  --paper-sidebar:#f2f2f2;
-  --paper-control:#ffffff;
-  --paper-selected:#e7e7e7;
-  --paper-ink:#202020;
-  --paper-text:#454545;
-  --paper-muted:#666666;
-  --paper-dim:#a0a0a0;
-  --paper-line:#dedede;
-  --paper-focus:#202020;
-  --paper-inverse:#f7f7f7;
+  --paper-bg:#faf8f2;
+  --paper-surface:#efede5;
+  --paper-sidebar:#faf8f2;
+  --paper-control:#fffefb;
+  --paper-selected:#e9e6da;
+  --paper-ink:#222b29;
+  --paper-text:#404b47;
+  --paper-muted:#58645e;
+  --paper-dim:#9b9f95;
+  --paper-line:#dddcd2;
+  --paper-focus:#222b29;
+  --paper-inverse:#faf8f2;
   --paper-scrim:#00000066;
-  --paper-serif:var(--paper-sans); /* Compatibility token: reading now uses one CJK sans family. */
+  --display-type:"Songti SC","Noto Serif CJK SC","Source Han Serif SC","STSong",serif;
+  --paper-serif:var(--display-type);
+  --accent:#ab4023;
+  --accent-wash:#b5422016;
   --paper-sans:'Fira Code',system-ui,-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC','Noto Sans SC',sans-serif;
   --ink:var(--paper-ink); --soft-ink:var(--paper-muted); --muted:var(--paper-muted);
   --blue:var(--paper-ink); --green:var(--paper-ink); --orange:var(--paper-ink); --purple:var(--paper-ink);
@@ -30,18 +33,20 @@ html:root {
   color:var(--paper-ink); background:var(--paper-bg); color-scheme:light; font-family:var(--paper-sans);
 }
 html[data-theme='dark'] {
-  --paper-bg:#181818;
-  --paper-surface:#252525;
-  --paper-sidebar:#151515;
-  --paper-control:#222222;
-  --paper-selected:#333333;
-  --paper-ink:#eeeeee;
-  --paper-text:#d4d4d4;
-  --paper-muted:#adadad;
-  --paper-dim:#7c7c7c;
-  --paper-line:#383838;
-  --paper-focus:#eeeeee;
-  --paper-inverse:#202020;
+  --paper-bg:#18211f;
+  --accent:#ffac80;
+  --accent-wash:#ff995522;
+  --paper-surface:#212d2a;
+  --paper-sidebar:#17201e;
+  --paper-control:#24312e;
+  --paper-selected:#303e3a;
+  --paper-ink:#faf5e7;
+  --paper-text:#dfdfd4;
+  --paper-muted:#bac3b8;
+  --paper-dim:#88958d;
+  --paper-line:#394640;
+  --paper-focus:#faf5e7;
+  --paper-inverse:#18211f;
   --paper-scrim:#00000099;
   color-scheme:dark;
 }
@@ -163,3 +168,6 @@ html .atlas-search button { min-width:24px; min-height:24px; justify-content:cen
 @media(prefers-reduced-motion:no-preference) {
   html a,html button { transition:background-color .16s ease,border-color .16s ease,color .16s ease; }
 }
+html .about-page h1,html .about-page h2 { font-family:var(--display-type); }
+.about-shortcuts { display:flex; flex-wrap:wrap; gap:8px 18px; margin:18px 0; }
+.about-shortcuts a { color:var(--accent); font-size:14px; padding-block:8px; }

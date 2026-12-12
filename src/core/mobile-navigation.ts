@@ -30,6 +30,7 @@ export function restoreReadingExplorer(search: string, catalog: ExplorerCatalog,
     else [state.from, state.to] = [state.to, state.from];
   }
   const all = timelineIds.length ? params.get('all') !== '0' : state.all;
+  if (params.get('density') === 'compact') state.compact = true;
   if (timelineIds.length === 2 && params.get('view') === 'compare') state.compare = true;
   return { ...state, timelineIds, all, selected: '', order: params.get('order') === 'asc' ? 'asc' : params.get('order') === 'desc' ? 'desc' : catalog.topic.id === 'ai' ? 'desc' : 'asc' };
 }
@@ -55,13 +56,16 @@ export function recordContinuationHref(href: string, returnPath: string, origin:
   } catch { return null; }
 }
 
-/** Accept the same topic or a strict year permalink under the same deployment base. */
+/** Accept the same topic, a search hit or a strict year permalink under the same deployment base. */
 export function safeTimelineReturn(value: string | null, origin: string, topicPrefix: string): string | null {
   if (!value) return null;
   try {
     const url = new URL(value, origin);
     if (url.origin !== origin) return null;
-    const yearPrefix = topicPrefix.replace(/[^/]+\/$/, 'years/');
+    const base = topicPrefix.replace(/[^/]+\/$/, '');
+    if (url.pathname === base && url.searchParams.size === 1 && url.searchParams.get('find')?.trim()
+        && /^#hit-[a-zA-Z0-9_-]+$/.test(url.hash)) return url.pathname + url.search + url.hash;
+    const yearPrefix = base + 'years/';
     if (url.pathname.startsWith(yearPrefix) && /^-?[1-9]\d{0,5}\/$/.test(url.pathname.slice(yearPrefix.length))) {
       return !url.search && /^#entry-[a-zA-Z0-9_-]+$/.test(url.hash) ? url.pathname + url.hash : null;
     }
@@ -102,6 +106,7 @@ export function canUseTimelineHistoryBack(destination: string, origin: string, r
 export function readingExplorerQuery(state: ExplorerState, serialize: (state: ExplorerState) => string = explorerQuery): string {
   const params = new URLSearchParams(serialize(state));
   params.set('order', state.order || 'asc');
+  if (state.compact) params.set('density', 'compact');
   if (state.timelineIds) {
     if (state.compare && state.timelineIds.length === 2) params.set('view', 'compare');
     params.set('lines', state.timelineIds.length ? state.timelineIds.join(',') : 'all');

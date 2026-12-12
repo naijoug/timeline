@@ -44,9 +44,10 @@ test('curated main, union selection and native Back/Forward',async({page},info)=
   await cards.nth(1).scrollIntoViewIfNeeded();
   const first=await cards.nth(0).boundingBox(),second=await cards.nth(1).boundingBox();
   expect(first&&second).toBeTruthy();
-  if(info.project.name==='desktop')expect(second!.x-first!.x).toBeGreaterThan(100);
-  else expect(Math.abs(first!.x-second!.x)).toBeLessThan(3);
-  await noOverflow(page);await capture(page,info,'merged-leaf-layout');
+  expect(Math.abs(first!.x-second!.x)).toBeLessThan(3);
+  expect(second!.y).toBeGreaterThanOrEqual(first!.y + first!.height - 1);
+  if(info.project.name==='desktop') await expect(page.getByRole('navigation', {name:'年份目录'})).toBeVisible();
+  await noOverflow(page);await capture(page,info,'merged-chronology');
 });
 
 test('independent model line preserves query, order, scroll and focus through detail',async({page},info)=>{

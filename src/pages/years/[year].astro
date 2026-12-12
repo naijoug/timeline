@@ -38,12 +38,13 @@ const record = (path: string, anchor: string, id: string) =>
       {previous && <a rel="prev" href={sitePath(yearPath(previous))}><ArrowLeft size={15}/>{formatYear(previous)}</a>}
       {next && <a rel="next" href={sitePath(yearPath(next))}>{formatYear(next)}<ArrowRight size={15}/></a>}
     </nav>
+    <div class="year-contents">
     <nav class="year-topics" aria-label="当年主题">
       {sections.map(({ topic, events }) => events.length
         ? <a href={'#' + topic.id}>{topic.title}<b>{events.length}</b></a>
         : <span>{topic.title} · 未收录</span>)}
     </nav>
-    <p>按事件原有纪年收录，含跨年过程。同年出现不代表存在因果关系。</p>
+    <div class="year-results"><p>保留原始纪年与跨年过程。同年出现不代表因果关系。</p>
     {sections.map(({ catalog, topic, events, relations }) => {
       if (!events.length) return null;
       const entry = (event: TimelineEvent) => {
@@ -75,6 +76,8 @@ const record = (path: string, anchor: string, id: string) =>
         </aside>}
       </section>;
     })}
+    </div>
+    </div>
   </main>
 </Layout>
 <script>

@@ -2,7 +2,7 @@ import TopicIcon from './TopicIcon';
 import { sitePath } from '../lib/paths';
 import { topics } from '../core/topics';
 import { canUseParentHistoryBack, canUseTimelineHistoryBack, safeTimelineReturn, timelineReadingReturn } from '../core/mobile-navigation';
-import { CalendarDays, Search, X, Grid2X2, Info, ArrowLeft, PanelLeftClose, PanelLeftOpen, Menu } from 'lucide-react';
+import { LibraryBig, CalendarDays, Search, X, Grid2X2, Info, ArrowLeft, PanelTopClose, PanelTopOpen, Menu } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import '../styles/navigation.css';
 import AppearanceControl from './AppearanceControl';
@@ -22,6 +22,7 @@ export default function Header({ query, onQuery, active = 'timeline', topicTitle
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [backHref, setBackHref] = useState(screen === 'record' && active !== 'about' ? sitePath(topicPath) : sitePath(parentPath || '/'));
+  const recordBackLabel = backHref.includes('#hit-') ? '返回搜索结果' : '返回时间线';
   const hasTopicSearch = topicPath !== '/' && topicPath !== '/years/';
   const currentTopic = topics.find(t => t.path === topicPath);
   const mobileTitle = active === 'about' ? '关于 timeline' : screen === 'home' ? '探索时间线' : screen === 'record' ? '事件详情' : currentTopic?.title || topicTitle;
@@ -109,20 +110,20 @@ export default function Header({ query, onQuery, active = 'timeline', topicTitle
     {mobileOpen && <div className="nav-scrim" onClick={closeMobile} aria-hidden="true" />}
     <aside id="topic-sidebar" ref={sidebar} className={`topic-sidebar ${mobileOpen ? 'mobile-open' : ''}`} aria-label="主题导航" role={mobileOpen ? 'dialog' : undefined} aria-modal={mobileOpen || undefined}>
       <div className="sidebar-brand-row">
-        <a className="sidebar-wordmark" href={sitePath('/')} aria-label="timeline 首页"><span className="sidebar-long-brand">timeline</span><span className="sidebar-short-brand">t.</span></a>
+        <a className="sidebar-wordmark" href={sitePath('/')} aria-label="timeline 首页"><LibraryBig size={24} aria-hidden="true"/><span className="sidebar-long-brand">timeline</span><span className="sidebar-short-brand">t.</span></a>
         <button type="button" className="mobile-nav-close" aria-label="关闭主题导航" onClick={closeMobile}><X size={22} /></button>
       </div>
       <span className="sidebar-caption" aria-hidden="true">主题</span>
       <nav id="topic-navigation" className="topic-navigation" aria-label="所有主题">
-        <a href={sitePath('/')} aria-current={topicPath === '/' && active !== 'about' ? 'page' : undefined} title="所有主题" aria-label="所有主题"><Grid2X2 size={19} /><span>所有主题</span></a>
+        <a href={sitePath('/')} aria-current={topicPath === '/' && active !== 'about' ? 'page' : undefined} title="所有主题" aria-label="所有主题"><Grid2X2 size={19} /><span>首页</span></a>
         {topics.map(topic => <a key={topic.id} data-astro-prefetch="hover" href={sitePath(topic.path)} title={topic.title} aria-label={topic.title} aria-current={topicPath === topic.path && active !== 'about' ? 'page' : undefined}><TopicIcon icon={topic.icon} /><span>{topic.title}</span></a>)}
         <a href={sitePath('/years/')} aria-current={topicPath === '/years/' ? 'page' : undefined} title="那一年" aria-label="那一年"><CalendarDays size={19}/><span>那一年</span></a>
       </nav>
       <div className="sidebar-utilities"><AppearanceControl showLabel /><a href={sitePath('/about/')} aria-current={active === 'about' ? 'page' : undefined} title="关于 timeline" aria-label="关于 timeline"><Info size={18} /><span>关于 timeline</span></a></div>
     </aside>
     <header ref={header} className="atlas-header library-header" data-search-open={searchOpen || undefined}>
-      <button ref={desktopMenu} type="button" className="header-sidebar-toggle" onClick={toggle} aria-label={collapsed ? '展开侧栏' : '收拢侧栏'} aria-expanded={!collapsed} aria-controls="topic-sidebar" title={collapsed ? '展开侧栏' : '收拢侧栏'}>{collapsed ? <PanelLeftOpen size={20} /> : <PanelLeftClose size={20} />}</button>
-      {screen !== 'home' && <a className="mobile-app-back" href={backHref} aria-label={screen === 'record' && active !== 'about' ? '返回时间线' : parentPath ? '返回上级时间线' : '返回首页'} onClick={event => {
+      <button ref={desktopMenu} type="button" className="header-sidebar-toggle" onClick={toggle} aria-label={collapsed ? '展开导航文字' : '精简导航'} aria-expanded={!collapsed} aria-controls="topic-sidebar" title={collapsed ? '展开导航文字' : '精简导航'}>{collapsed ? <PanelTopOpen size={20} /> : <PanelTopClose size={20} />}</button>
+      {screen !== 'home' && <a className="mobile-app-back" href={backHref} aria-label={screen === 'record' && active !== 'about' ? recordBackLabel : parentPath ? '返回上级时间线' : '返回首页'} onClick={event => {
         // Recheck at activation as well as hydration, without guessing browser history.
         const destination = resolveBackHref();
         event.currentTarget.href = destination;
@@ -140,6 +141,7 @@ export default function Header({ query, onQuery, active = 'timeline', topicTitle
         else location.replace(destination);
       }}><ArrowLeft size={22} aria-hidden="true" /></a>}
       <span className="mobile-bar-title">{mobileTitle}</span>
+      {screen === 'home' && <a href={sitePath('/')} className="phone-logo"><LibraryBig size={22} aria-hidden="true"/>timeline</a>}
       <div className="header-topic"><a href={sitePath(topicPath)}>{active === 'about' ? '关于 timeline' : currentTopic?.title || topicTitle}</a>{currentTopic && active !== 'about' && <span>{currentTopic.subtitle}</span>}</div>
       <div className="mobile-header-actions">
         {hasTopicSearch && <button ref={searchToggle} type="button" className="mobile-search-toggle" onClick={searchOpen ? closeSearch : openSearch} aria-label={searchOpen ? '关闭搜索' : '搜索当前主题'} aria-expanded={searchOpen} aria-controls="current-topic-search">{searchOpen ? <X size={20} /> : <Search size={20} />}</button>}

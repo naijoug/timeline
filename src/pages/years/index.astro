@@ -37,6 +37,7 @@ for (const year of [...years].reverse()) {
     </div>
     <h2>按世纪找年份</h2>
     <p>共 {years.length} 个年份含记录，部分年份只收录了跨年过程或约略纪年。</p>
+    <div class="centuries">
     {Array.from(centuries, ([century, list]) =>
       <details class="year-century">
         <summary>{century < 0 ? '公元前 ' : ''}{Math.abs(century)} 世纪 <span>{list.length} 个年份</span></summary>
@@ -45,5 +46,6 @@ for (const year of [...years].reverse()) {
         </nav>
       </details>
     )}
+    </div>
   </main>
 </Layout>

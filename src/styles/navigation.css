@@ -3,7 +3,7 @@
    scrolling from continuing after an explicit map or reading-position jump. */
 html:has(.navigation-root) { scroll-padding-top:var(--navigation-scroll-offset); scroll-behavior:auto; }
 html[data-sidebar='collapsed'] { --topic-nav-width:72px; }
-body:has(.topic-sidebar) { padding-left:var(--topic-nav-width); }
+body:has(.topic-sidebar) { padding-left:0; }
 /* One sticky layer keeps navigation reachable without a second scroll surface. */
 .navigation-root { position:sticky; top:0; z-index:50; flex-shrink:0; background:var(--paper-bg); }
 .topic-sidebar { position:fixed; inset:0 auto 0 0; width:var(--topic-nav-width); z-index:60; display:flex; flex-direction:column; background:var(--paper-ink); color:var(--paper-muted); padding:var(--navigation-safe-top) 12px max(18px,env(safe-area-inset-bottom,0px)); border-right:1px solid var(--paper-line); overflow-y:auto; overscroll-behavior:contain; }
@@ -88,4 +88,55 @@ html .header-topic>span { border:0; padding-left:0; font-size:12px; }
   html[data-sidebar='collapsed'] .sidebar-utilities .appearance-control { justify-content:center; padding:10px 0; }
   html[data-sidebar='collapsed'] .sidebar-utilities .appearance-control>span { display:none; }
   html[data-sidebar='collapsed'] .topic-navigation { padding-top:38px; }
+}
+
+
+/* Horizontal masthead at reading widths. The same links form the phone drawer. */
+.phone-logo,.sidebar-wordmark { align-items:center; gap:8px; font-family:var(--display-type); font-weight:700; font-size:27px; letter-spacing:-1px; }
+.sidebar-wordmark { display:inline-flex; }
+.phone-logo svg,.sidebar-wordmark svg { color:var(--accent); }
+.phone-logo { display:none; }
+@media(min-width:761px) {
+  html .navigation-root {
+    display:flex; align-items:center; gap:clamp(10px,1.8vw,34px);
+    padding:0 max(24px,calc((100vw - 1340px)/2)); border-bottom:1px solid var(--paper-line);
+  }
+  .navigation-root .topic-sidebar { display:contents; }
+  .navigation-root .sidebar-brand-row { padding:0; min-height:0; }
+  html .navigation-root .sidebar-long-brand { display:block; }
+  html .navigation-root :is(.sidebar-short-brand,.sidebar-caption,.header-topic,.sidebar-utilities span) { display:none; }
+  html .navigation-root .topic-navigation { flex-direction:row; align-items:center; gap:4px; padding:0; }
+  html .navigation-root .topic-navigation a {
+    font-size:14px; color:var(--paper-text); font-weight:500;
+    padding:9px clamp(8px,1vw,16px); min-height:42px; border-radius:8px;
+  }
+  .topic-navigation svg { display:none; }
+  html .navigation-root .topic-navigation a[aria-current=page] { box-shadow:none; background:var(--accent-wash); color:var(--accent); font-weight:650; }
+  html .navigation-root .sidebar-utilities { display:flex; align-items:center; padding:0; margin:0; order:3; gap:2px; }
+  .sidebar-utilities::before { display:none; }
+  html .navigation-root .sidebar-utilities :is(.appearance-control,a) { justify-content:center; width:42px; padding:0; }
+  html .navigation-root .sidebar-utilities .appearance-control>span { display:none; }
+  html .navigation-root > header.library-header { padding:0; margin-left:auto; height:68px; min-height:68px; border:0; gap:8px; flex:1; min-width:0; justify-content:end; }
+  .navigation-root .header-sidebar-toggle { order:2; }
+  html .navigation-root .library-header .atlas-search { padding:10px 14px; width:100%; max-width:340px; }
+  html .navigation-root .library-header .atlas-search input { font-size:14px; }
+  html[data-sidebar=collapsed] .navigation-root .topic-navigation a { width:44px; padding-inline:0; }
+  html[data-sidebar=collapsed] .topic-navigation svg { display:block; }
+}
+@media(min-width:761px) and (max-width:1100px) {
+  html .navigation-root { gap:8px; padding-inline:14px; }
+  html .navigation-root .topic-navigation a { padding-inline:8px; font-size:13px; }
+  .navigation-root .atlas-search kbd { display:none; }
+  .navigation-root .sidebar-wordmark { font-size:22px; }
+}
+@media(min-width:761px) and (max-width:935px) {
+  html .navigation-root:has(.atlas-search) .topic-navigation a span { display:none; }
+  html .navigation-root:has(.atlas-search) .topic-navigation svg { display:block; }
+  html .navigation-root:has(.atlas-search) .header-sidebar-toggle { display:none; }
+}
+@media(max-width:760px) {
+  .navigation-root[data-screen=home] .mobile-bar-title { display:none; }
+  .phone-logo { display:inline-flex; grid-column:1/3; grid-row:1; padding-left:6px; }
+  html .navigation-root > header.library-header { min-height:calc(58px + var(--navigation-safe-top)); padding-block:calc(7px + var(--navigation-safe-top)) 7px; }
+  .mobile-bar-title { font-family:var(--display-type); font-size:18px; }
 }

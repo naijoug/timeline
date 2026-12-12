@@ -20,15 +20,15 @@ test('mobile event summaries remain complete and the document remains the scroll
   assert.match(css, /\.chronicle-app\s*\{[^}]*height:auto;[^}]*overflow:visible;/);
   assert.match(css, /\.chronicle-event-scroll\s*\{[^}]*overflow:visible;/);
   assert.match(css, /html:root\s*\{\s*scroll-behavior:auto;\s*\}/, 'timeline auto scrolling must override the global :root smooth rule');
-  assert.match(css, /border-radius:7px 24px 7px 24px/);
+  assert.match(css, /\.mobile-timeline-guide \{ position:sticky/);
   assert.match(source('src/components/timeline/Explorer.tsx'), /<span className="mobile-event-summary">\{event\.summary\}<\/span>/);
 });
 
-test('homepage retains four distinct real topic links and mobile offers one readable column', () => {
+test('homepage retains four distinct real topic links and mobile retains a compact illustrated index', () => {
   const home = source('src/pages/index.astro');
   for (const path of ['/ai/', '/programming-languages/', '/china-history/', '/writers/']) assert.ok(home.includes(`path: '${path}'`));
   assert.match(home, /class="topic-card" href=\{sitePath\(topic\.path\)\}/);
-  assert.match(source('src/styles/library.css'), /grid-template-columns:minmax\(0,1fr\);/);
+  assert.match(source('src/styles/library.css'), /\.topic-cards \{ grid-template-columns:repeat\(2,minmax\(0,1fr\)\);/);
 });
 
 test('theme-color bootstrap and appearance changes match the actual paper backgrounds', () => {

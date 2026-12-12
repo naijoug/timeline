@@ -13,7 +13,7 @@ const { title = '全球 AI 时间线', description = '探索全球人工智能�
 ---
 <!doctype html>
 <html lang="zh-CN">
-  <head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="description" content={description} /><meta name="theme-color" content="#f7f7f7" /><title>{title} · timeline</title><link rel="icon" href={sitePath('/favicon.svg')} type="image/svg+xml" /><meta property="og:title" content={`${title} · timeline`} /><meta property="og:description" content={description} /><meta name="color-scheme" content="light dark" /><link rel="preload" href={firaCodeUrl} as="font" type="font/woff2" crossorigin="anonymous" />
+  <head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="description" content={description} /><meta name="theme-color" content="#faf8f2" /><title>{title} · timeline</title><link rel="icon" href={sitePath('/favicon.svg')} type="image/svg+xml" /><meta property="og:title" content={`${title} · timeline`} /><meta property="og:description" content={description} /><meta name="color-scheme" content="light dark" /><link rel="preload" href={firaCodeUrl} as="font" type="font/woff2" crossorigin="anonymous" />
     <script is:inline data-appearance-key={APPEARANCE_KEY}>
       const appearanceKey = document.currentScript?.getAttribute('data-appearance-key') || '';
       // Runs before body paint so saved dark mode never flashes the light palette.
@@ -22,7 +22,7 @@ const { title = '全球 AI 时间线', description = '探索全球人工智能�
       const theme = appearance === 'system' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : appearance;
       document.documentElement.dataset.appearance = appearance;
       document.documentElement.dataset.theme = theme;
-      document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#181818' : '#f7f7f7';
+      document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#18211f' : '#faf8f2';
     </script>
   </head>
   <body>

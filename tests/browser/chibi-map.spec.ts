@@ -95,7 +95,7 @@ test('Chibi map remains readable without JavaScript in the full project device c
     await figure.getByText('查看图示来源', { exact: true }).press('Enter');
     await expect(figure.locator('.map-evidence')).toHaveAttribute('open', '');
     await expect(page.locator('html')).not.toHaveAttribute('data-theme');
-    expect(await page.locator('body').evaluate(el => getComputedStyle(el).backgroundColor)).toBe('rgb(247, 247, 247)');
+    expect(await page.locator('body').evaluate(el => getComputedStyle(el).backgroundColor)).toBe('rgb(250, 248, 242)');
     await capture(page, info, `chibi-map-no-js-fallback-prefers-${colorScheme}`);
     await figure.getByText('查看图示来源', { exact: true }).press('Enter');
     await expect(figure.locator('.map-evidence')).not.toHaveAttribute('open');
