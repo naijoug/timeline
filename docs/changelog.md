@@ -1,5 +1,10 @@
 # 更新记录
 
+## 2026-12-12 PST
+
+- 新增双时间线同年对读、分享链接及 AI 与编程语言的演进导航，同步 Node.js 最低版本和 Pages 部署说明。[V8 计划](design-v8/plan.md) · [验收记录](design-v8/verification.md)
+- 调研 17 个 GitHub 知识时间线项目，按 Stars 排名，逐篇对照本站功能并归纳四个主题的改进方向。[排名、横向对比与纵向分析](research/README.md)
+
 ## 2026-12-11 12:31 UTC+8
 
 - AI 补录 Google Gemini Agent 与 Minis 全球企业正式开放、Meta Universal Brain Model 跨设备脑信号基础模型首批四档开放权重（保留 large 待发与 10 月预览边界）；中国历史周五轮转深化长平之战、垓下之战的《史记》一手史源对读并新增 2 条有据事件关系。[维护与巡查记录](logs/2026-12/maintenance-2026-12-11-1231.md)

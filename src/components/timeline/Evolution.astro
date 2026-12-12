@@ -1,0 +1,38 @@
+---
+import { ArrowRight } from 'lucide-react';
+import { dateBounds, formatTime } from '../../core/time';
+import type { Catalog } from '../../core/types';
+import { sitePath } from '../../lib/paths';
+
+interface Props { catalog: Catalog; eventId: string }
+const { catalog, eventId } = Astro.props;
+// The change panel links back to its baseline. Only explicit references
+// supply the reverse links, including separate branches from one baseline.
+const branches = catalog.events
+  .filter(event => event.change?.baselineEventId === eventId && event.id !== eventId)
+  .sort((a, b) => dateBounds(a.time.start)[0] - dateBounds(b.time.start)[0]);
+---
+{branches.length > 0 && <section class="evolution" aria-label="演进导航">
+  <h2>以此为基线的变化</h2>
+  <small class="evidence-locator">各条记录均与当前事件比较。打开详情可核对变化、局限与出处。</small>
+  <ul>
+    {branches.map(event => <li>
+      <a href={sitePath(`${catalog.topic.path}events/${event.id}/`)}>
+        <time>{formatTime(event.time)}</time>
+        <strong>{event.title}</strong>
+        <span>{event.change?.improvements[0] || event.summary}</span>
+        <ArrowRight size={17} aria-hidden="true" />
+      </a>
+    </li>)}
+  </ul>
+</section>}
+<style>
+  .evolution ul { list-style:none; margin:12px 0 0; padding:0; }
+  .evolution li { padding:0; margin:0; border-top:1px solid var(--paper-line); }
+  .evolution a { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:5px 12px; padding:16px 0; line-height:1.7; text-decoration:none; color:var(--paper-ink); overflow-wrap:anywhere; }
+  .evolution a:hover strong, .evolution a:focus-visible strong { text-decoration:underline; text-underline-offset:4px; }
+  .evolution time, .evolution span, .evolution strong { grid-column:1; }
+  .evolution time { font-size:12px; color:var(--paper-muted); }
+  .evolution span { font-size:14px; color:var(--paper-text); }
+  .evolution :global(svg) { grid-column:2; grid-row:1/4; align-self:center; }
+</style>

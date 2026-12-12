@@ -45,10 +45,10 @@ npm run test:hydration     # 生产脚本的 DOM 模拟回归
 仓库：`git@github.com:naijoug/timeline.git`。已适配项目站点的 `/timeline/` 子路径，包括导航、详情页、搜索表单、返回链接和静态资源。
 
 1. 在仓库 **Settings → Pages → Build and deployment → Source** 中选择 **GitHub Actions**。
-2. 在 **Actions → Deploy to GitHub Pages → Run workflow** 手动运行部署。
+2. 推送到 `main`（包括合并 PR）会触发部署。需要手动部署时，可在 **Actions → Deploy to GitHub Pages → Run workflow** 运行。
 3. 工作流成功后，站点预期位于 `https://naijoug.github.io/timeline/`。
 
-工作流只配置 `workflow_dispatch`：普通 push 不会自动发布，后续更新同样手动运行。GitHub 仓库是否允许使用 Pages 取决于仓库和账户设置；这里没有自动修改发布设置。
+[部署工作流](../.github/workflows/pages.yml)保留 `workflow_dispatch` 手动入口。推送到其他分支不会自动发布。GitHub 仓库是否允许使用 Pages 取决于仓库和账户设置。
 
 本地根路径仍是默认行为。验证 Pages 构建可以运行：
 

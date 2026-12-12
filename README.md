@@ -8,7 +8,7 @@
 
 ## 本地运行
 
-需要 Node.js 22.12+。
+需要 Node.js 22.19+。
 
 ```sh
 npm ci
