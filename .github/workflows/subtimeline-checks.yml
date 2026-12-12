@@ -2,14 +2,18 @@ name: Subtimeline checks
 on:
   pull_request:
     branches: [main]
+  # Candidate pushes support the owner's no-PR workflow; this never deploys.
+  push:
+    branches: ['maintenance/**']
 permissions:
   contents: read
 concurrency:
-  group: subtimeline-checks-${{ github.event.pull_request.number }}
+  group: subtimeline-checks-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 jobs:
   browser:
-    runs-on: ubuntu-latest
+    # Playwright 1.57 supports Ubuntu 24.04; ubuntu-latest may move to 26.04.
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
       ASTRO_TELEMETRY_DISABLED: 1
@@ -39,11 +43,20 @@ jobs:
           TIMELINE_BASE_PATH: /timeline
           TIMELINE_OUT_DIR: dist-pages
         run: npm run test:browser
-      - name: Keep browser evidence
+      # Keep each base-path archive below connector download limits as the suite grows.
+      - name: Keep root browser evidence
         if: always()
         uses: actions/upload-artifact@v5
         with:
-          name: subtimeline-browser-${{ github.sha }}
-          path: test-results/browser-*/
+          name: subtimeline-browser-root-${{ github.sha }}
+          path: test-results/browser-root/
+          retention-days: 7
+          if-no-files-found: warn
+      - name: Keep Pages browser evidence
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: subtimeline-browser-pages-${{ github.sha }}
+          path: test-results/browser-pages/
           retention-days: 7
           if-no-files-found: warn

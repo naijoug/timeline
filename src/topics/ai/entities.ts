@@ -1,3 +1,13 @@
+import { claudeMeetingsNov12Entities } from './claude-meetings-nov12';
+import { h3ImageEntities } from './minimax-h3-image';
+import { claudeWorkspaceNov10Entities } from './claude-workspace-nov10';
+import { googleNov10Entities } from './google-nov10';
+import { ernieEvolveEntities } from './ernie-evolve-research';
+import { groot2Entities } from './groot2-research';
+import { tpu8Entities } from './tpu8-system-configurations';
+import { qwenworkEntities } from './qwenwork-2-release';
+import { inkling2SmallEntities } from './inkling2-small-release';
+import { teammatesEntities } from './perplexity-teammates';
 import { hyplmEntities } from './hyplm-flash-release';
 import { antigravityScienceEntities } from './antigravity-science';
 import { hydrogenEntities } from './hydrogen-release';
@@ -11,6 +21,12 @@ import { instructionEntities } from './instruction-following';
 import { historicalEntities } from './historical-milestones';
 import { recentEntities } from './recent-updates';
 export const entities: Entity[] = [
+  ...h3ImageEntities, ...claudeMeetingsNov12Entities, ...claudeWorkspaceNov10Entities,
+  ...googleNov10Entities,
+  ...ernieEvolveEntities, ...groot2Entities,
+  ...tpu8Entities,
+  ...qwenworkEntities,
+  ...teammatesEntities, ...inkling2SmallEntities,
   ...hyplmEntities, ...antigravityScienceEntities,
   ...globalEntities,
   ...releaseEntities,

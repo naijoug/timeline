@@ -1,7 +1,9 @@
 name: Deploy to GitHub Pages
 
-# Publication is explicit: pushing source does not publish the site.
+# Deploy automatically on push to main, with manual dispatch kept as fallback.
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:

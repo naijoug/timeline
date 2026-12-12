@@ -1,0 +1,85 @@
+.reading-mode, .reading-mode [role=group], .reading-mode button {
+  display:flex;
+  align-items:center;
+}
+.reading-mode {
+  flex-wrap:wrap;
+  gap:4px 12px;
+  margin-top:16px;
+  color:var(--paper-text);
+  font-size:13px;
+}
+.reading-mode [role=group] {
+  padding:3px;
+  border-radius:12px;
+  background:var(--paper-surface);
+  border:1px solid var(--paper-line);
+}
+.reading-mode button {
+  justify-content:center;
+  gap:6px;
+  min-height:44px;
+  padding:0 14px;
+  border-radius:9px;
+}
+.reading-mode button[aria-pressed=true] {
+  background:var(--paper-ink);
+  color:var(--paper-inverse);
+}
+.reading-mode button:not([aria-pressed=true]):hover { background:var(--paper-selected); }
+.reading-mode [role=status] { color:var(--paper-muted); font-size:12px; }
+.reading-mode [role=status]:empty { display:none; }
+.reading-mode button:focus-visible, .comparison-grid a:focus-visible {
+  outline:2px solid var(--paper-focus);
+  outline-offset:2px;
+}
+
+.comparison-count { display:block; margin-top:4px; }
+.comparison-year { padding:8px 0 32px; scroll-margin-top:8px; }
+.comparison-year h2 {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin:0 0 16px;
+  font-size:23px;
+  font-weight:650;
+}
+.comparison-year h2::after { content:''; height:1px; flex:1; background:var(--paper-line); }
+.comparison-year .mobile-year-count { display:inline; font-size:12px; font-weight:400; color:var(--paper-muted); }
+.comparison-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:18px 24px;
+}
+.comparison-shared { grid-column:1/-1; }
+.comparison-grid h3 {
+  margin:0 0 10px;
+  font-size:14px;
+  font-weight:600;
+  line-height:1.6;
+  padding-left:10px;
+  border-left:3px solid var(--paper-ink);
+}
+.comparison-column:last-child h3 { border-color:var(--paper-dim); }
+.comparison-grid p {
+  margin:0;
+  padding:18px;
+  border:1px dashed var(--paper-line);
+  border-radius:12px;
+  font-size:13px;
+  color:var(--paper-muted);
+}
+.comparison-grid ol { padding:0; margin:0; list-style:none; display:grid; gap:12px; }
+.comparison-grid .comparison-event.chronicle-event { width:100%; min-width:0; margin:0; }
+.comparison-grid .chronicle-event::before, .comparison-grid .chronicle-node { display:none; }
+html .comparison-grid .chronicle-event .chronicle-event-button {
+  min-height:0;
+  padding:18px 20px;
+  border-radius:12px;
+}
+@media(max-width:760px) {
+  .comparison-grid { grid-template-columns:minmax(0,1fr); gap:16px; }
+  .reading-mode { gap:4px 8px; }
+  .reading-mode button { padding:0 9px; font-size:12px; }
+  .comparison-grid p { padding:10px 14px; }
+}

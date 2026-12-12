@@ -4,7 +4,7 @@
 
 ## 启动
 
-需要 Node.js 22.12+，推荐 Node.js 22 LTS。
+需要 Node.js 22.19+，推荐使用最新的 Node.js 22 LTS 补丁版。当前锁定依赖中的 Undici 要求 Node.js ≥22.19.0；仅满足 Astro 的 22.12 下限不足以覆盖完整依赖树。
 
 ```sh
 npm ci
@@ -45,10 +45,10 @@ npm run test:hydration     # 生产脚本的 DOM 模拟回归
 仓库：`git@github.com:naijoug/timeline.git`。已适配项目站点的 `/timeline/` 子路径，包括导航、详情页、搜索表单、返回链接和静态资源。
 
 1. 在仓库 **Settings → Pages → Build and deployment → Source** 中选择 **GitHub Actions**。
-2. 在 **Actions → Deploy to GitHub Pages → Run workflow** 手动运行部署。
+2. 推送到 `main`（包括合并 PR）会触发部署。需要手动部署时，可在 **Actions → Deploy to GitHub Pages → Run workflow** 运行。
 3. 工作流成功后，站点预期位于 `https://naijoug.github.io/timeline/`。
 
-工作流只配置 `workflow_dispatch`：普通 push 不会自动发布，后续更新同样手动运行。GitHub 仓库是否允许使用 Pages 取决于仓库和账户设置；这里没有自动修改发布设置。
+[部署工作流](../.github/workflows/pages.yml)保留 `workflow_dispatch` 手动入口。推送到其他分支不会自动发布。GitHub 仓库是否允许使用 Pages 取决于仓库和账户设置。
 
 本地根路径仍是默认行为。验证 Pages 构建可以运行：
 
@@ -164,3 +164,7 @@ AI 的全新主题入口默认 49 节点主线；有明确旧式筛选的 URL �
 `npm run build` 后，运行 `npx playwright install --with-deps chromium`、`npm run test:browser`。测试使用仅 localhost 的静态服务，不会发布站点。`TIMELINE_BASE_PATH` / `TIMELINE_OUT_DIR` 必须与构建一致。结果在 `test-results/browser-root` 或 `test-results/browser-pages`；截图用于实际视觉复核，不自动生成或批准 golden。
 
 PR 验收工作流只读、无 secrets、无部署；不要改为 `pull_request_target`。Pages 发布触发条件和权限不因验收工作流改变。CI 安装 Noto CJK 回退字体，使中文布局可检查。
+
+用户选择不建 PR 时，先将候选提交推送至 `maintenance/**` 分支，同一只读工作流也会执行完整验收。核对确切候选提交的检查与截图后，才非强推快进 `main`，再手动运行既有 Pages 发布并核对线上；不以提交成功替代验收。维护分支 push 不会部署，工作流权限仍为 `contents: read`。
+
+浏览器验收固定使用GitHub托管的`ubuntu-24.04`，与当前锁定Playwright1.57兼容。避免`ubuntu-latest`滚动到未受支持系统使安装先于测试失败；升级runner时应同时核查Playwright支持范围，不能跳过浏览器依赖或测试。Pages工作流与权限不因此改变。

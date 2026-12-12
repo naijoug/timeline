@@ -23,7 +23,7 @@ async function noOverflow(page:Page){expect(await page.evaluate(()=>document.doc
 
 test('curated main, union selection and native Back/Forward',async({page},info)=>{
   await page.goto(path('ai/'));await ready(page);
-  const cards=page.locator('.chronicle-event-button');await expect(cards).toHaveCount(53);
+  const cards=page.locator('.chronicle-event-button');await expect(cards).toHaveCount(62);
   await noOverflow(page);await capture(page,info,'ai-main');
   const mainUrl=page.url();
   await page.getByRole('checkbox',{name:'合并AI 模型发现与迭代',exact:true}).check();
@@ -33,9 +33,9 @@ test('curated main, union selection and native Back/Forward',async({page},info)=
     return new Set(catalog.timelines.filter((line:{id:string})=>['ai-milestones','ai-model-iterations'].includes(line.id)).flatMap((line:{entries:{eventId:string}[]})=>line.entries.map(entry=>entry.eventId))).size;
   });
   await expect(cards).toHaveCount(expected);expect(new Set(await cards.evaluateAll(els=>els.map(el=>(el as HTMLElement).dataset.eventId))).size).toBe(expected);
-  const mergedUrl=page.url();await page.goBack();await ready(page);await expect(page).toHaveURL(mainUrl);await expect(cards).toHaveCount(53);
+  const mergedUrl=page.url();await page.goBack();await ready(page);await expect(page).toHaveURL(mainUrl);await expect(cards).toHaveCount(62);
   await page.goForward();await ready(page);await expect(page).toHaveURL(mergedUrl);await expect(cards).toHaveCount(expected);
-  await page.getByRole('checkbox',{name:'合并AI 模型发现与迭代',exact:true}).uncheck();await expect(cards).toHaveCount(53);
+  await page.getByRole('checkbox',{name:'合并AI 模型发现与迭代',exact:true}).uncheck();await expect(cards).toHaveCount(62);
   await page.getByRole('checkbox',{name:'合并AI 模型发现与迭代',exact:true}).check();await expect(cards).toHaveCount(expected);
   const freshness=page.locator('.timeline-freshness a');
   const back=new URL((await freshness.getAttribute('href'))!,'http://127.0.0.1').searchParams.get('return')!;
@@ -73,7 +73,7 @@ test('independent model line preserves query, order, scroll and focus through de
 
 test('Agent, writer and historical-war routes retain membership and source-note navigation',async({page},info)=>{
   for(const [route,title,count] of [
-    ['ai/timelines/ai-agent-products/','AI Agent 产品',47],
+    ['ai/timelines/ai-agent-products/','AI Agent 产品',52],
     ['writers/authors/liu-cixin/','刘慈欣作品年谱',25],
     ['china-history/collections/wars-and-turning-points/','战役与战争转折',53],
   ] as const){
@@ -95,9 +95,23 @@ test('Agent, writer and historical-war routes retain membership and source-note 
     expect(await page.locator('#timeline-notes').evaluate(el=>(el as HTMLElement).inert)).toBe(false);
   }
   const noteLink=page.locator('#timeline-notes a[href*="/events/"]').first();
-  await noteLink.scrollIntoViewIfNeeded();await noteLink.click();await page.getByRole('link',{name:'返回时间线',exact:true}).waitFor();
-  expect((await page.getByRole('link',{name:'返回时间线',exact:true}).getAttribute('href'))).toContain('/writers/authors/liu-cixin/');
-  expect((await page.getByRole('link',{name:'返回时间线',exact:true}).getAttribute('href'))).toContain('#timeline-notes');
+  const expectedFilters={from:'1999',to:'2018',category:'all',all:'1',event:'',order:'asc',lines:'liu-cixin'};
+  await expect.poll(()=>Object.fromEntries(new URL(page.url()).searchParams)).toEqual(expectedFilters);
+  const readingSearch=new URL(page.url()).search;
+  await noteLink.scrollIntoViewIfNeeded();await noteLink.click();
+  await expect(page).toHaveURL(url=>url.pathname.startsWith(path('writers/events/')));
+  // Notes refresh their return query at activation, after Explorer serializes
+  // the hydrated filters. Inspect the URL actually followed, not the SSR href.
+  const destination=new URL(page.url()).searchParams.get('return');
+  expect(destination).not.toBeNull();
+  const returnUrl=new URL(destination!,page.url());
+  expect(returnUrl.pathname).toBe(path('writers/authors/liu-cixin/'));
+  expect(returnUrl.hash).toBe('#timeline-notes');
+  expect(Object.fromEntries(returnUrl.searchParams)).toEqual(expectedFilters);
+  expect(returnUrl.search).toBe(readingSearch);
+  // The static record initially renders the topic fallback. Wait for its deferred
+  // navigation script to resolve the return query, not merely for link visibility.
+  await expect(page.getByRole('link',{name:'返回时间线',exact:true})).toHaveAttribute('href',destination!);
   await page.getByRole('link',{name:'返回时间线',exact:true}).click();await ready(page);await expect(page).toHaveURL(/#timeline-notes$/);
 });
 

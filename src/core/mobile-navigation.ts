@@ -30,6 +30,7 @@ export function restoreReadingExplorer(search: string, catalog: ExplorerCatalog,
     else [state.from, state.to] = [state.to, state.from];
   }
   const all = timelineIds.length ? params.get('all') !== '0' : state.all;
+  if (timelineIds.length === 2 && params.get('view') === 'compare') state.compare = true;
   return { ...state, timelineIds, all, selected: '', order: params.get('order') === 'asc' ? 'asc' : params.get('order') === 'desc' ? 'desc' : catalog.topic.id === 'ai' ? 'desc' : 'asc' };
 }
 
@@ -97,6 +98,7 @@ export function readingExplorerQuery(state: ExplorerState, serialize: (state: Ex
   const params = new URLSearchParams(serialize(state));
   params.set('order', state.order || 'asc');
   if (state.timelineIds) {
+    if (state.compare && state.timelineIds.length === 2) params.set('view', 'compare');
     params.set('lines', state.timelineIds.length ? state.timelineIds.join(',') : 'all');
     // An explicit false is needed because independent lines open with every entry.
     if (state.timelineIds.length) params.set('all', state.all ? '1' : '0');

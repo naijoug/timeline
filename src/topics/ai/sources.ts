@@ -1,3 +1,28 @@
+import { aiBatch202612Sources } from './batches/2026-12';
+import { deepseekAppApiSources } from './deepseek-app-api';
+import { geminiHydrogenSources } from './gemini-hydrogen-release';
+import { claudeMeetingsNov12Sources } from './claude-meetings-nov12';
+import { h3ImageSources } from './minimax-h3-image';
+import { claudeWorkspaceNov10Sources } from './claude-workspace-nov10';
+import { googleNov10Sources } from './google-nov10';
+import { ernieEvolveSources } from './ernie-evolve-research';
+import { groot2Sources } from './groot2-research';
+import { tpu8Sources } from './tpu8-system-configurations';
+import { museEmberSources } from './muse-ember-release';
+import { seedream55Sources } from './seedream-55-release';
+import { claude52Sources } from './claude-52-release';
+import { qwenworkSources } from './qwenwork-2-release';
+import { agentMemorySources } from './agent-memory-components';
+import { museSpecializedSources } from './muse-specialized';
+import { cryptanalysisSources } from './deepmind-cryptanalysis';
+import { inkling2SmallSources } from './inkling2-small-release';
+import { teammatesSources } from './perplexity-teammates';
+import { images26Sources } from './images-26-release';
+import { geminiOmni12Sources } from './gemini-omni-12-release';
+import { ernie55BaseSources } from './ernie-55-base-release';
+import { gpt6CyberSources } from './gpt6-cyber-release';
+import { kimiK31WeightSources } from './kimi-k31-weights';
+import { hy4Sources } from './hy4-release';
 import { hyplmSources } from './hyplm-flash-release';
 import { antigravityScienceSources } from './antigravity-science';
 import { sensenova68Sources } from './sensenova-68-flash';
@@ -80,5 +105,5 @@ const baseSources: Source[] = [
   source('muse', 'How We Designed Muse', 'Muse / Meta', 'https://introducing.muse.ai/', '工程文章'),
   source('cue', 'Your personal agents, on Cue', 'Cue / Manus', 'https://cue.im/', '官方文档'),
 ];
-export const sources: Source[] = [...baseSources.map(s => ({ ...s, ...instructionSourceReviews[s.id], ...historicalSourceReviews[s.id] })), ...instructionSources, ...historicalSources, ...recentSources, ...verified2026Sources, ...carbonFusionSources, ...agenticWorkflowSources, ...mistralLarge4Sources, ...monitoringSources, ...longcat25Sources, ...gemini25LifecycleSources, ...hydrogenSources, ...sensenova68Sources, ...hyplmSources, ...antigravityScienceSources];
+export const sources: Source[] = [...aiBatch202612Sources, ...deepseekAppApiSources, ...baseSources.map(s => ({ ...s, ...instructionSourceReviews[s.id], ...historicalSourceReviews[s.id] })), ...instructionSources, ...historicalSources, ...recentSources, ...verified2026Sources, ...carbonFusionSources, ...agenticWorkflowSources, ...mistralLarge4Sources, ...monitoringSources, ...longcat25Sources, ...gemini25LifecycleSources, ...hydrogenSources, ...sensenova68Sources, ...hyplmSources, ...antigravityScienceSources, ...hy4Sources, ...kimiK31WeightSources, ...gpt6CyberSources, ...ernie55BaseSources, ...geminiOmni12Sources, ...images26Sources, ...teammatesSources, ...inkling2SmallSources, ...cryptanalysisSources, ...museSpecializedSources, ...agentMemorySources, ...qwenworkSources, ...claude52Sources, ...museEmberSources, ...seedream55Sources, ...tpu8Sources, ...ernieEvolveSources, ...groot2Sources, ...googleNov10Sources, ...h3ImageSources, ...geminiHydrogenSources, ...claudeMeetingsNov12Sources, ...claudeWorkspaceNov10Sources];
 export const sourceMap = Object.fromEntries(sources.map(s => [s.id, s]));
