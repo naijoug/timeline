@@ -55,3 +55,7 @@ html .topic-card:hover { border-color:var(--paper-line); }
   .topic-card-arrow { transition:transform .18s ease; }
   .topic-card:hover .topic-card-arrow { transform:translate(2px,-2px); }
 }
+.year-invite { display:inline-flex; gap:12px; align-items:center; min-height:44px; margin-top:14px; color:var(--paper-ink); font-size:14px; }
+.year-invite span { color:var(--paper-muted); font-size:12px; }
+.year-invite:hover strong { text-decoration:underline; text-underline-offset:4px; }
+.year-invite + .library-rule { margin-top:14px; }

@@ -279,3 +279,5 @@ html .record-content .event-record .copy-link { border-radius:10px; background:v
   body:has(.navigation-root[data-screen='record']) .record-content:has(.event-record) { padding-top:26px; }
   html .record-content .event-record .article-body section { scroll-margin-top:8px; }
 }
+.event-record .record-year { display:inline-flex; align-items:center; padding:7px 0; margin-left:14px; letter-spacing:0; text-decoration:underline; text-underline-offset:4px; color:var(--paper-text); }
+.event-record .record-era { letter-spacing:0; }

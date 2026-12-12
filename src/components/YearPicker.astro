@@ -1,0 +1,48 @@
+---
+import { ArrowRight } from 'lucide-react';
+import { sitePath } from '../lib/paths';
+import { years } from '../core/year-index.server';
+interface Props { year?: number }
+const { year } = Astro.props;
+---
+<form class="year-picker" data-years={years.join(',')} action={sitePath('/years/')} hidden>
+  <label for="year-input">查找年份</label>
+  <div>
+    <input id="year-input" name="year" placeholder="如 2024 或 前202" value={year} required maxlength="16" autocomplete="off" aria-describedby="year-feedback" />
+    <button type="submit">查看<ArrowRight size={16} aria-hidden="true"/></button>
+  </div>
+  <p id="year-feedback" role="status"></p>
+</form>
+<script>
+  import { parseYear } from '../core/year-index';
+  import { formatYear } from '../core/time';
+  const picker = document.querySelector<HTMLFormElement>('.year-picker');
+  if (picker) {
+    const years = picker.dataset.years!.split(',').map(Number);
+    const input = picker.querySelector('input')!;
+    const output = picker.querySelector('p')!;
+    picker.hidden = false;
+    input.addEventListener('input', () => output.replaceChildren());
+    picker.addEventListener('submit', event => {
+      event.preventDefault();
+      const year = parseYear(input.value);
+      if (year === undefined) {
+        output.textContent = '请输入非零整数年份，如 2024 或 前202。';
+        input.focus();
+        return;
+      }
+      if (years.includes(year)) {
+        location.assign(picker.action + year + '/');
+        return;
+      }
+      output.textContent = formatYear(year) + '暂无收录。可查看';
+      for (const nearby of [years.findLast(value => value < year), years.find(value => value > year)]) {
+        if (nearby === undefined) continue;
+        const link = document.createElement('a');
+        link.href = picker.action + nearby + '/';
+        link.textContent = formatYear(nearby);
+        output.append(' ', link);
+      }
+    });
+  }
+</script>

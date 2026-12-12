@@ -20,7 +20,7 @@ const related = events.filter(e => e.id !== event.id && e.change?.baselineEventI
 const coreEvent = aiCatalog.events.find(e => e.id === event.id)!;
 const evidenceIds = [...new Set([...eventSourceIds(coreEvent), ...relationsFor(aiCatalog,event.id).flatMap(r => r.sourceIds)])];
 ---
-<EventRecord topicPath="/ai/" topicTitle="AI 发展史" title={event.title} category={event.kind} date={displayDate(event)} summary={event.summary} significance={event.significance} subtitle={event.subtitle} milestone={event.milestone} note={event.limitation}
+<EventRecord year={coreEvent.time.start.year} topicPath="/ai/" topicTitle="AI 发展史" title={event.title} category={event.kind} date={displayDate(event)} summary={event.summary} significance={event.significance} subtitle={event.subtitle} milestone={event.milestone} note={event.limitation}
   details={aiEventDetails(event)}
   sources={evidenceIds.map(id=>sourceMap[id])}
   related={[...event.entityIds.map(id=>({title:entityMap[id].name,label:entityLabel(entityMap[id].type),href:entityHref(id)})), ...(aiCatalog.timelines || []).filter(c=>c.entries.map(entry => entry.eventId).includes(event.id)).map(c=>({title:c.title,label:'所属时间线',href:sitePath(c.path)}))]}

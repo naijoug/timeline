@@ -2,6 +2,7 @@
 
 ## 2026-12-12 PST
 
+- 新增「那一年」跨主题年份目录与静态年份页，支持公元前查询、跨年过程、有据关系与原位置返回。[V9 计划](design-v9/plan.md) · [验收记录](design-v9/verification.md)
 - 新增双时间线同年对读、分享链接及 AI 与编程语言的演进导航，同步 Node.js 最低版本和 Pages 部署说明。[V8 计划](design-v8/plan.md) · [验收记录](design-v8/verification.md)
 - 调研 17 个 GitHub 知识时间线项目，按 Stars 排名，逐篇对照本站功能并归纳四个主题的改进方向。[排名、横向对比与纵向分析](research/README.md)
 

@@ -2,7 +2,7 @@ import TopicIcon from './TopicIcon';
 import { sitePath } from '../lib/paths';
 import { topics } from '../core/topics';
 import { canUseParentHistoryBack, canUseTimelineHistoryBack, safeTimelineReturn, timelineReadingReturn } from '../core/mobile-navigation';
-import { Search, X, Grid2X2, Info, ArrowLeft, PanelLeftClose, PanelLeftOpen, Menu } from 'lucide-react';
+import { CalendarDays, Search, X, Grid2X2, Info, ArrowLeft, PanelLeftClose, PanelLeftOpen, Menu } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import '../styles/navigation.css';
 import AppearanceControl from './AppearanceControl';
@@ -22,6 +22,7 @@ export default function Header({ query, onQuery, active = 'timeline', topicTitle
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [backHref, setBackHref] = useState(screen === 'record' && active !== 'about' ? sitePath(topicPath) : sitePath(parentPath || '/'));
+  const hasTopicSearch = topicPath !== '/' && topicPath !== '/years/';
   const currentTopic = topics.find(t => t.path === topicPath);
   const mobileTitle = active === 'about' ? '关于 timeline' : screen === 'home' ? '探索时间线' : screen === 'record' ? '事件详情' : currentTopic?.title || topicTitle;
   const resolveBackHref = () => {
@@ -115,6 +116,7 @@ export default function Header({ query, onQuery, active = 'timeline', topicTitle
       <nav id="topic-navigation" className="topic-navigation" aria-label="所有主题">
         <a href={sitePath('/')} aria-current={topicPath === '/' && active !== 'about' ? 'page' : undefined} title="所有主题" aria-label="所有主题"><Grid2X2 size={19} /><span>所有主题</span></a>
         {topics.map(topic => <a key={topic.id} data-astro-prefetch="hover" href={sitePath(topic.path)} title={topic.title} aria-label={topic.title} aria-current={topicPath === topic.path && active !== 'about' ? 'page' : undefined}><TopicIcon icon={topic.icon} /><span>{topic.title}</span></a>)}
+        <a href={sitePath('/years/')} aria-current={topicPath === '/years/' ? 'page' : undefined} title="那一年" aria-label="那一年"><CalendarDays size={19}/><span>那一年</span></a>
       </nav>
       <div className="sidebar-utilities"><AppearanceControl showLabel /><a href={sitePath('/about/')} aria-current={active === 'about' ? 'page' : undefined} title="关于 timeline" aria-label="关于 timeline"><Info size={18} /><span>关于 timeline</span></a></div>
     </aside>
@@ -140,11 +142,11 @@ export default function Header({ query, onQuery, active = 'timeline', topicTitle
       <span className="mobile-bar-title">{mobileTitle}</span>
       <div className="header-topic"><a href={sitePath(topicPath)}>{active === 'about' ? '关于 timeline' : currentTopic?.title || topicTitle}</a>{currentTopic && active !== 'about' && <span>{currentTopic.subtitle}</span>}</div>
       <div className="mobile-header-actions">
-        {topicPath !== '/' && <button ref={searchToggle} type="button" className="mobile-search-toggle" onClick={searchOpen ? closeSearch : openSearch} aria-label={searchOpen ? '关闭搜索' : '搜索当前主题'} aria-expanded={searchOpen} aria-controls="current-topic-search">{searchOpen ? <X size={20} /> : <Search size={20} />}</button>}
+        {hasTopicSearch && <button ref={searchToggle} type="button" className="mobile-search-toggle" onClick={searchOpen ? closeSearch : openSearch} aria-label={searchOpen ? '关闭搜索' : '搜索当前主题'} aria-expanded={searchOpen} aria-controls="current-topic-search">{searchOpen ? <X size={20} /> : <Search size={20} />}</button>}
         <AppearanceControl />
         <button ref={menu} type="button" className="mobile-nav-open" onClick={() => { setSearchOpen(false); setMobileOpen(true); }} aria-label="打开主题导航" aria-expanded={mobileOpen} aria-controls="topic-sidebar" aria-haspopup="dialog"><Menu size={23} /></button>
       </div>
-      {topicPath !== '/' && <form id="current-topic-search" className="atlas-search" action={sitePath(searchPath || topicPath)} role="search" onSubmit={onQuery ? event => {
+      {hasTopicSearch && <form id="current-topic-search" className="atlas-search" action={sitePath(searchPath || topicPath)} role="search" onSubmit={onQuery ? event => {
         event.preventDefault();
         if (window.matchMedia('(max-width: 760px)').matches) closeSearch();
       } : undefined} onKeyDown={event => {

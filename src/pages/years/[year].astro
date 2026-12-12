@@ -1,0 +1,103 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header';
+import YearPicker from '../../components/YearPicker.astro';
+import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
+import { sitePath } from '../../lib/paths';
+import { byYear, catalogs, years, yearPath } from '../../core/year-index.server';
+import { yearRelations, yearStatus } from '../../core/year-index';
+import { eventRecordHref } from '../../core/mobile-navigation';
+import { formatYear, formatTime } from '../../core/time';
+import type { TimelineEvent } from '../../core/types';
+import '../../styles/years.css';
+
+export function getStaticPaths() {
+  return years.map((year, index) => ({ params: { year: String(year) }, props: { year, index } }));
+}
+const { year, index } = Astro.props;
+const groups = byYear.get(year)!;
+const sections = catalogs.map(catalog => {
+  const events = groups.get(catalog.topic.id) ?? [];
+  return { catalog, topic: catalog.topic, events, relations: yearRelations(catalog, events) };
+});
+const total = sections.reduce((sum, section) => sum + section.events.length, 0);
+const previous = years[index - 1], next = years[index + 1];
+const title = formatYear(year);
+const record = (path: string, anchor: string, id: string) =>
+  eventRecordHref(sitePath(`${path}events/${id}/`), sitePath(yearPath(year)) + '#' + anchor);
+---
+<Layout explorer title={title + ' · 那一年'} description={`${title}，${groups.size} 个主题共收录 ${total} 个事件。`}>
+  <Header client:load topicTitle="那一年" topicPath="/years/" parentPath="/years/" />
+  <main id="main" class="year-reader">
+    <a class="year-all" href={sitePath('/years/')}><ArrowLeft size={16}/>全部年份</a>
+    <div class="year-heading">
+      <div><h1>{title}</h1><p>{groups.size} 个主题 · {total} 个事件</p></div>
+      <YearPicker year={year} />
+    </div>
+    <nav class="year-neighbors" aria-label="相邻有记录年份">
+      {previous && <a rel="prev" href={sitePath(yearPath(previous))}><ArrowLeft size={15}/>{formatYear(previous)}</a>}
+      {next && <a rel="next" href={sitePath(yearPath(next))}>{formatYear(next)}<ArrowRight size={15}/></a>}
+    </nav>
+    <nav class="year-topics" aria-label="当年主题">
+      {sections.map(({ topic, events }) => events.length
+        ? <a href={'#' + topic.id}>{topic.title}<b>{events.length}</b></a>
+        : <span>{topic.title} · 未收录</span>)}
+    </nav>
+    <p>按事件原有纪年收录，含跨年过程。同年出现不代表存在因果关系。</p>
+    {sections.map(({ catalog, topic, events, relations }) => {
+      if (!events.length) return null;
+      const entry = (event: TimelineEvent) => {
+        const anchor = `entry-${topic.id}-${event.id}`;
+        const periods = catalog.periods.filter(p => event.periodIds.includes(p.id));
+        return <li><a id={anchor} class="year-event" href={record(topic.path, anchor, event.id)}>
+          <span><time>{formatTime(event.time)}</time><small>{yearStatus(event.time, year)}</small></span>
+          <div><strong>{event.title}</strong>{periods.length > 0 && <small>{periods.map(p => p.title).join(' · ')}</small>}</div>
+          <ArrowUpRight size={16} aria-hidden="true"/>
+        </a></li>;
+      };
+      return <section id={topic.id} class="year-section">
+        <h2>{topic.title} <span>{events.length}</span></h2>
+        <ul>{events.slice(0, 4).map(entry)}</ul>
+        {events.length > 4 && <details class="year-more">
+          <summary>其余 {events.length - 4} 个事件</summary>
+          <ul>{events.slice(4).map(entry)}</ul>
+        </details>}
+        {relations.length > 0 && <aside class="year-relations">
+          <h3>有据关系</h3>
+          {relations.map(({from, to, relation}) => <p>
+            <a href={'#entry-' + topic.id + '-' + from.id}>{from.title}</a> · {relation.label} · <a href={'#entry-' + topic.id + '-' + to.id}>{to.title}</a>
+            <small>原文定位 · {relation.locator}</small>
+            {relation.sourceIds.map(id => {
+              const source = catalog.sources.find(s => s.id === id)!;
+              return <small><a href={source.url} target="_blank" rel="noopener noreferrer">{source.title} ↗</a></small>;
+            })}
+          </p>)}
+        </aside>}
+      </section>;
+    })}
+  </main>
+</Layout>
+<script>
+  // Preserve the exact row on native Back, including entries in collapsed groups.
+  document.querySelectorAll<HTMLAnchorElement>('.year-event').forEach(entry => {
+    entry.addEventListener('click', event => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const url = location.pathname + '#' + entry.id;
+      history.replaceState(history.state, '', url);
+      try {
+        sessionStorage.setItem('timeline-mobile-position', JSON.stringify({ url, top: window.scrollY }));
+      } catch { /* The native URL anchor still works. */ }
+    });
+  });
+  function restoreEntry() {
+    if (!location.hash.startsWith('#entry-')) return;
+    const entry = document.getElementById(location.hash.slice(1));
+    if (!entry) return;
+    const more = entry.closest('details');
+    if (more) more.open = true;
+    entry.focus({ preventScroll: true });
+    entry.scrollIntoView({block: 'center', behavior: 'instant'});
+  }
+  window.addEventListener('pageshow', restoreEntry);
+  window.addEventListener('hashchange', restoreEntry);
+</script>

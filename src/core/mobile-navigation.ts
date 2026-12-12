@@ -55,12 +55,17 @@ export function recordContinuationHref(href: string, returnPath: string, origin:
   } catch { return null; }
 }
 
-/** Only return to an explorer within this topic; never to another detail or origin. */
+/** Accept the same topic or a strict year permalink under the same deployment base. */
 export function safeTimelineReturn(value: string | null, origin: string, topicPrefix: string): string | null {
   if (!value) return null;
   try {
     const url = new URL(value, origin);
-    if (url.origin !== origin || !url.pathname.startsWith(topicPrefix) || /\/events\/[^/]+(?:\/|$)/.test(url.pathname) || /\/models\/[^/]+\/[^/]+(?:\/|$)/.test(url.pathname)) return null;
+    if (url.origin !== origin) return null;
+    const yearPrefix = topicPrefix.replace(/[^/]+\/$/, 'years/');
+    if (url.pathname.startsWith(yearPrefix) && /^-?[1-9]\d{0,5}\/$/.test(url.pathname.slice(yearPrefix.length))) {
+      return !url.search && /^#entry-[a-zA-Z0-9_-]+$/.test(url.hash) ? url.pathname + url.hash : null;
+    }
+    if (!url.pathname.startsWith(topicPrefix) || /\/events\/[^/]+(?:\/|$)/.test(url.pathname) || /\/models\/[^/]+\/[^/]+(?:\/|$)/.test(url.pathname)) return null;
     return url.pathname + url.search + url.hash;
   } catch { return null; }
 }

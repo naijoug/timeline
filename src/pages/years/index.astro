@@ -1,0 +1,49 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header';
+import YearPicker from '../../components/YearPicker.astro';
+import { sitePath } from '../../lib/paths';
+import { byYear, years, yearPath } from '../../core/year-index.server';
+import { formatYear } from '../../core/time';
+import { ArrowUpRight } from 'lucide-react';
+import '../../styles/years.css';
+
+const featured = [2024, 2020, 2008, 1912, 758, -202].filter(year => byYear.has(year));
+const centuries = new Map<number, number[]>();
+for (const year of [...years].reverse()) {
+  const century = Math.sign(year) * Math.ceil(Math.abs(year) / 100);
+  if (!centuries.has(century)) centuries.set(century, []);
+  centuries.get(century)!.push(year);
+}
+---
+<Layout explorer title="那一年" description="选择一个年份，查看四个主题同年发生与持续的事件。">
+  <Header client:load topicTitle="那一年" topicPath="/years/" />
+  <main id="main" class="year-reader">
+    <div class="year-heading">
+      <div><h1>那一年</h1><p>跨越四个主题，看看同一年发生了什么。</p></div>
+      <YearPicker />
+    </div>
+    <h2>从这些年份开始</h2>
+    <div class="year-examples">
+      {featured.map(year => {
+        const groups = byYear.get(year)!;
+        const entries = [...groups.values()].flat();
+        return <a href={sitePath(yearPath(year))}>
+          <strong>{formatYear(year)}</strong><ArrowUpRight size={18} aria-hidden="true"/>
+          <span>{groups.size} 个主题 · {entries.length} 个事件</span>
+          <p>{(groups.size === 1 ? entries : [...groups.values()].map(list => list[0])).slice(0, 2).map(event => event.title).join(' / ')}</p>
+        </a>;
+      })}
+    </div>
+    <h2>按世纪找年份</h2>
+    <p>共 {years.length} 个年份含记录，部分年份只收录了跨年过程或约略纪年。</p>
+    {Array.from(centuries, ([century, list]) =>
+      <details class="year-century">
+        <summary>{century < 0 ? '公元前 ' : ''}{Math.abs(century)} 世纪 <span>{list.length} 个年份</span></summary>
+        <nav aria-label={`${century < 0 ? '公元前' : ''}${Math.abs(century)} 世纪`}>
+          {list.map(year => <a href={sitePath(yearPath(year))}>{formatYear(year)}</a>)}
+        </nav>
+      </details>
+    )}
+  </main>
+</Layout>
