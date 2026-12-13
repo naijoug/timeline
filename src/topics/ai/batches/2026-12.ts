@@ -1,3 +1,4 @@
+import { inkling2MiniBaseEvents, inkling2MiniBaseSources } from '../inkling2-mini-base';
 import type { Source, TimelineEvent } from '../types';
 
 const checkedAt = '2026-12-07';
@@ -21,6 +22,7 @@ const geminiTranscribe1BlogUrl = 'https://blog.google/innovation-and-ai/models-a
 const geminiTranscribe1CardUrl = 'https://deepmind.google/models/model-cards/gemini-transcribe-1/';
 
 export const aiBatch202612Sources: Source[] = [
+  ...inkling2MiniBaseSources,
   {
     id: 'gpt62-astra-sol-announcement',
     title: 'Introducing GPT-6.2 Astra and Sol',
@@ -192,6 +194,7 @@ export const aiBatch202612Sources: Source[] = [
 ];
 
 export const aiBatch202612Events: TimelineEvent[] = [
+  ...inkling2MiniBaseEvents,
   {
     id: 'gpt-6-2-astra-sol',
     date: '2026-11-17',
