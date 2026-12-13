@@ -7,6 +7,7 @@ import { chinaHistory } from "../src/topics/china-history/catalog";
 import { aiCatalog } from "../src/topics/ai/adapter";
 import { programmingLanguages } from "../src/topics/programming-languages/catalog";
 import { writersCatalog } from "../src/topics/writers/catalog";
+import { computingSystems } from "../src/topics/computing-systems/catalog";
 
 const errors = [
   ...validateCatalog(events, entities, sources, relations),
@@ -14,6 +15,7 @@ const errors = [
   ...validateCore(chinaHistory),
   ...validateCore(programmingLanguages),
   ...validateCore(writersCatalog),
+  ...validateCore(computingSystems),
 ];
 if (errors.length) {
   console.error(errors.join("\n"));
@@ -30,4 +32,7 @@ console.log(
 );
 console.log(
   `Writers validated: ${writersCatalog.periods.length} eras, ${writersCatalog.events.length} events, ${writersCatalog.entities.length} entities, ${writersCatalog.sources.length} sources.`,
+);
+console.log(
+  `Computing systems (incubating) validated: ${computingSystems.periods.length} eras, ${computingSystems.events.length} events, ${computingSystems.entities.length} entities, ${computingSystems.sources.length} sources, ${computingSystems.relations?.length || 0} event evidence relations.`,
 );

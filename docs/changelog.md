@@ -1,5 +1,9 @@
 # 更新记录
 
+## 2026-12-13 12:48 UTC+8
+
+- AI 补录 OpenAI GPT-6.3 Astra（原生音视频理解与 Persistent mode）及 Google DeepMind Gemini Transcribe 1 / Live 1 语音转写模型；周末轮转启动新主题 `computing-systems`（计算机系统与互联网基础设施）Phase 1 孵化，落盘 4 阶段骨架、首批 12 个一手来源里程碑（1970—2022）与 3 条关系并接入 `validate` 校验。[维护与孵化记录](logs/2026-12/maintenance-2026-12-13-1248.md) · [孵化方案](computing-systems-incubation.md)
+
 ## 2026-12-12 PST
 
 - V10 重构首页与阅读导航，增加跨主题搜索、年份预览、精简模式、随读年份目录和文章目录，保留同年对读与详情返回。[设计计划](design-v10/plan.md) · [改版对比与验收](design-v10/verification.md)

@@ -3,7 +3,9 @@ import type { Source, TimelineEvent } from '../types';
 const checkedAt = '2026-12-07';
 const checkedAtDec10 = '2026-12-10';
 const checkedAtDec11 = '2026-12-11';
+const checkedAtDec13 = '2026-12-13';
 const gpt62Url = 'https://openai.com/index/introducing-gpt-6-2-astra-sol/';
+const gpt63AstraUrl = 'https://openai.com/index/introducing-gpt-6-3-astra/';
 const gpt6AstraUrl = 'https://openai.com/index/gpt-6-astra/';
 const gemini4NeonUrl = 'https://deepmind.google/blog/introducing-gemini-4-neon/';
 const glm54Url = 'https://docs.z.ai/guides/llm/glm-5.4';
@@ -15,6 +17,8 @@ const nanoBanana3CardUrl = 'https://deepmind.google/models/model-cards/nano-bana
 const geminiAgentCloudBlogUrl = 'https://blog.google/intl/zh-tw/products/cloud/scaling-the-gemini-agent-for-every-business/';
 const sundarPichaiAuthorUrl = 'https://blog.google/authors/sundar-pichai/';
 const metaUniversalBrainHfUrl = 'https://huggingface.co/facebook/universal-brain-base';
+const geminiTranscribe1BlogUrl = 'https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/';
+const geminiTranscribe1CardUrl = 'https://deepmind.google/models/model-cards/gemini-transcribe-1/';
 
 export const aiBatch202612Sources: Source[] = [
   {
@@ -143,6 +147,47 @@ export const aiBatch202612Sources: Source[] = [
     checkedAt: checkedAtDec11,
     locator: '联合训练于 EEG/MEG/iEEG/fMRI/fNIRS 五种设备（11.3 万小时公开记录）；xtiny/tiny/small/base 四档已开放，universal-brain-large（308M）标注 coming soon',
     version: '2026-12-11 核查；保留 base/small/tiny/xtiny 已放出与 large 尚待发布边界。',
+  },
+  {
+    id: 'gemini-transcribe-1-blog',
+    title: 'Accurate, robust transcription for real-world audio',
+    publisher: 'Google · Parisa Haghani & Anton Beckerman',
+    url: geminiTranscribe1BlogUrl,
+    type: '官方公告',
+    publishedAt: '2026-12-10',
+    checkedAt: checkedAtDec13,
+    locator: 'Dec 10, 2026；Gemini Transcribe Live 1（88 语言流式、8kHz 电话、AA 2.6% WER）与 Gemini Transcribe 1（93 语言、8 小时批处理、8 说话人分离、AA 2.2% WER）',
+  },
+  {
+    id: 'gemini-transcribe-1-model-card',
+    title: 'Gemini Transcribe 1 & Gemini Transcribe Live 1 Model Card',
+    publisher: 'Google DeepMind',
+    url: geminiTranscribe1CardUrl,
+    type: '官方文档',
+    publishedAt: '2026-12-10',
+    checkedAt: checkedAtDec13,
+    locator: 'Published December 10, 2026；ASR 批处理 8 小时上限、词级时间戳与说话人分离规格',
+  },
+  {
+    id: 'gpt63-astra-announcement',
+    title: 'Introducing GPT-6.3 Astra',
+    publisher: 'OpenAI',
+    url: gpt63AstraUrl,
+    type: '官方公告',
+    publishedAt: '2026-12-11',
+    checkedAt: checkedAtDec13,
+    locator: 'Dec 11, 2026；原生音视频理解、Codex/Responses API Persistent mode、AA Intelligence Index v5.0.2（64.0 / 57.2 medium）、Terminal-Bench-Science 0.1（78.9%）、API 价格沿用 $8/$0.40/$40',
+  },
+  {
+    id: 'gpt6-astra-dec11-update',
+    title: 'GPT-6 Astra: A new generation of intelligence (Dec 11 update notice)',
+    publisher: 'OpenAI',
+    url: gpt6AstraUrl,
+    type: '官方公告',
+    publishedAt: '2026-12-11',
+    checkedAt: checkedAtDec13,
+    locator: 'Update on December 11, 2026: Learn about GPT-6.3 Astra',
+    version: '用于交叉确认 GPT-6.3 Astra 的官方发布日期，不覆盖 GPT-6 Astra 原始发布日期。',
   },
 ];
 
@@ -589,6 +634,121 @@ export const aiBatch202612Events: TimelineEvent[] = [
         match: '核对五类脑信号设备覆盖范围、各档参数规模与 universal-brain-large 的发布状态边界。',
         locator: 'Model Details & Checkpoints',
         scopeNote: '核读 Hugging Face 官方模型卡；未下载权重或运行 NeuralBench 复测。',
+      },
+    ],
+  },
+  {
+    id: 'gemini-transcribe-1-release',
+    date: '2026-12-10',
+    dateLabel: '2026年12月10日（官方博客与模型卡发布日）',
+    title: 'Google DeepMind 发布 Gemini Transcribe 1 与 Gemini Transcribe Live 1',
+    subtitle: 'Gemini Audio 新命名体系首批语音转写模型 · 88/93 语言 · 流式代理与 8 小时批处理',
+    summary: 'Google DeepMind 发布新一代语音转写模型 Gemini Transcribe Live 1 与 Gemini Transcribe 1，均支持最多 1,000 个自定义词表：Live 1 面向 88 种语言的低延迟流式语音代理与 8kHz 电话音频；Transcribe 1 面向 93 种语言、最长 8 小时的预录批处理转写，支持词级时间戳与 15 分钟内最多 8 人说话人分离。',
+    significance: '编辑解读：专用语音转写正从通用大模型附带能力独立为面向电话流式代理与长音频批处理的两条生产级专门路线，并启用独立的 Gemini Audio 命名序列。',
+    limitation: '本条记录 Google AI Studio 与 Gemini API 托管模型发布，非开放权重；Voice Arena、Artificial Analysis 与 SVQ 评测成绩及客户证言均来自官方发布页披露，其中说话人分离（最多 8 人）明确限定于 15 分钟以内音频，本站未独立实测噪声识别或延迟表现。',
+    company: 'Google DeepMind',
+    kind: '模型发布',
+    tracks: ['models'],
+    entityIds: ['gemini'],
+    sourceIds: ['gemini-transcribe-1-blog', 'gemini-transcribe-1-model-card'],
+    tags: ['Gemini', '语音转写', 'ASR', '流式语音', 'API'],
+    milestone: false,
+    change: {
+      baseline: 'Gemini 3.5 Transcribe 与 Gemini 3.5 Transcribe Live',
+      improvements: [
+        '启用 Gemini Audio 新命名体系，区分实时流式（Live 1）与长音频批处理（Transcribe 1）两条工作流',
+        'Artificial Analysis 非流式 WER 降至 2.2%（前代为 2.6%），流式 WER 达 2.6%，并支持最高 1,000 个自定义词表偏置',
+        '覆盖 88（流式）/ 93（批处理）种语言，支持自动语种标签、8 小时批处理、词级时间戳与 15 分钟内最多 8 人说话人分离',
+      ],
+      tradeoffs: '仅通过托管 API 与 Google AI Studio 提供，不开放权重；说话人分离存在 15 分钟时长前提，复杂远场与重叠说话效果仍取决于真实录音信噪比。',
+      evidence: '厂商报告',
+      sourceIds: ['gemini-transcribe-1-blog', 'gemini-transcribe-1-model-card'],
+    },
+    details: [
+      {
+        label: '双档分工：流式语音代理 vs 长音频批处理',
+        text: '官方公告明确两款模型分工：Gemini Transcribe Live 1 面向 8kHz 电话与嘈杂环境下的级联实时语音代理，支持 88 种语言与字母数字短回复；Gemini Transcribe 1 面向最长 8 小时的预录批处理转写，覆盖 93 种语言并提供词级时间戳及 15 分钟内最多 8 人说话人分离。',
+        sourceIds: ['gemini-transcribe-1-blog', 'gemini-transcribe-1-model-card'],
+        locator: 'Gemini Transcribe Live 1 & Gemini Transcribe 1 核心能力与模型卡说明',
+      },
+      {
+        label: '评测基线与边界：区分厂商披露指标与真实声学环境',
+        text: 'Google 披露在 Artificial Analysis 上，Gemini Transcribe 1 非流式 WER 从前代 Gemini 3.5 Transcribe 的 2.6% 降至 2.2%，Live 1 流式 WER 为 2.6% 并在 Voice Arena 流式 WER 与实体准确率位居榜首。以上指标均为厂商公告口径，不替代具体电话信道与方言场景的实测。',
+        sourceIds: ['gemini-transcribe-1-blog'],
+        locator: 'Higher precision across real-world audio；Consistent accuracy across languages and accents',
+      },
+    ],
+    recommendedResources: [
+      {
+        id: 'gemini-transcribe-1-reading',
+        title: 'Accurate, robust transcription for real-world audio',
+        creator: 'Parisa Haghani & Anton Beckerman',
+        series: 'Google 官方博客',
+        kind: 'article',
+        url: geminiTranscribe1BlogUrl,
+        publishedAt: '2026-12-10',
+        checkedAt: checkedAtDec13,
+        match: '核对 Live 1 与批处理版的语言覆盖、自定义词表上限及相较 Gemini 3.5 Transcribe 的 WER 变化。',
+        locator: 'Overview & Benchmarks',
+        scopeNote: '核读官方博客与 DeepMind 模型卡摘要；未调用 API 实测语音转写。',
+      },
+    ],
+  },
+  {
+    id: 'gpt-6-3-astra-release',
+    date: '2026-12-11',
+    dateLabel: '2026年12月11日（官方公告日，由 GPT-6 Astra 更新索引交叉确认）',
+    title: 'OpenAI 发布 GPT-6.3 Astra：原生音视频理解与长时持久模式',
+    subtitle: '首次直接感知动态画面与声音 · Codex/API Persistent mode · 沿用 $8/$0.40/$40 定价',
+    summary: 'OpenAI 发布新一代旗舰模型 GPT-6.3 Astra，在编程、视觉设计与专业工作上较 GPT-6.2 Astra 进一步提升，首次原生支持直接感知动态视频画面与音频声音，并在 Codex 与 Responses API 中引入可连续自主运行数小时至超过一天的 Persistent mode，同时保持每百万 token 输入 $8、缓存输入 $0.40、输出 $40 的 API 定价不变。',
+    significance: '编辑解读：旗舰模型正同时向“原生视听动作联合理解”和“跨小时级自主迭代的持久化执行模式”延伸，单任务端到端成本效率成为与分数并列的核心指标。',
+    limitation: '本条记录托管产品（ChatGPT、Codex）与 API（Responses API、Agents API）发布，不是开放权重。AA Intelligence Index v5.0.2、Terminal-Bench 4.1、Terminal-Bench-Science 0.1、Vals Code Migration v1.1 与 855 组网站盲评均为厂商公告披露结果；Persistent mode 长时间自主运行仍受权限审批、沙盒安全与任务成本约束，本站未调用模型或独立复测。',
+    company: 'OpenAI',
+    kind: '模型发布',
+    tracks: ['models'],
+    entityIds: ['gpt'],
+    sourceIds: ['gpt63-astra-announcement', 'gpt6-astra-dec11-update'],
+    tags: ['GPT-6', '多模态', '音视频理解', 'Persistent mode', 'API'],
+    milestone: true,
+    change: {
+      baseline: 'GPT-6.2 Astra（2026年11月17日发布）',
+      baselineEventId: 'gpt-6-2-astra-sol',
+      improvements: [
+        '首次支持直接感知动态画面与声音，联合理解语音、音频与动作细节，并开放至 ChatGPT、Codex、Responses API 与 Agents API',
+        '在 Codex 与 Responses API 推出 Persistent mode，允许单次请求持续自主迭代数小时甚至超过一天',
+        '保持 $8 / $0.40（缓存）/ $40 每百万 token 的 API 定价不变，厂商报告在 AA Intelligence Index v5.0.2 达 64.0 分（中档 effort 57.2 分、$1.01/任务）及 Terminal-Bench-Science 0.1 达 78.9%',
+      ],
+      tradeoffs: '仅开放托管产品与 API，非开放权重；Persistent mode 延长单任务耗时与总 token 消耗，且长程自主执行的权限边界与审慎停顿机制仍需工程护栏控制。',
+      evidence: '厂商报告',
+      sourceIds: ['gpt63-astra-announcement', 'gpt6-astra-dec11-update'],
+    },
+    details: [
+      {
+        label: '新能力：原生视听动作理解与 Persistent mode',
+        text: 'OpenAI 公告指出，GPT-6.3 Astra 首次能够直接感知视频动作与声音，捕捉纯转写文本或静帧图像会遗漏的线索；同时在 Codex 和 Responses API 中新增 Persistent mode，让模型在单次任务中可持续工作数小时乃至超过一天，并在每次尝试后反思修正结果。',
+        sourceIds: ['gpt63-astra-announcement'],
+        locator: 'Visual and audio intelligence；Persistent mode',
+      },
+      {
+        label: '评测、成本与日期边界：沿用 GPT-6.2 定价',
+        text: 'API 价格维持每百万 token 输入 $8、缓存输入 $0.40、输出 $40 不变。厂商披露其在 AA Intelligence Index v5.0.2 取得 64.0 分（中档 effort 为 57.2 分、每任务 $1.01，较 Gemini 4 Neon 的 $1.90 低 47%）、Vals Code Migration v1.1 达 89.6%、Terminal-Bench-Science 0.1 达 78.9%；在 855 组网站构建评测中近五分之四对比偏好 GPT-6.3 Astra 胜过 GPT-6.2 Astra。发布日期由 GPT-6 Astra 页面 2026-12-11 更新索引交叉确认。',
+        sourceIds: ['gpt63-astra-announcement', 'gpt6-astra-dec11-update'],
+        locator: 'Benchmarks；Pricing and availability；Dec 11 update notice',
+      },
+    ],
+    recommendedResources: [
+      {
+        id: 'gpt63-astra-reading',
+        title: 'Introducing GPT-6.3 Astra',
+        creator: 'OpenAI',
+        series: 'OpenAI 官方公告',
+        kind: 'article',
+        url: gpt63AstraUrl,
+        publishedAt: '2026-12-11',
+        checkedAt: checkedAtDec13,
+        match: '对照 GPT-6.2 Astra 阅读，重点核对原生音视频理解接口、Persistent mode 适用边界与中档 effort 单任务成本。',
+        locator: 'Visual and audio intelligence；Persistent mode；Pricing and availability',
+        scopeNote: '核读官方公告正文与交叉索引；未调用模型或独立复测持久模式与榜单指标。',
       },
     ],
   },
