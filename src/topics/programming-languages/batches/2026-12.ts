@@ -2,6 +2,7 @@ import type { EventRelation, Source, TimelineEvent } from '../../../core/types';
 
 export const plBatch202612CheckedAt = '2026-12-07';
 export const plBatch20261210CheckedAt = '2026-12-10';
+export const plBatch20261214CheckedAt = '2026-12-14';
 
 const source = (
   id: string,
@@ -22,6 +23,16 @@ const sourceDec10 = (
   locator: string,
   extra: Partial<Source> = {},
 ): Source => ({ id, title, publisher, url, type, locator, checkedAt: plBatch20261210CheckedAt, ...extra });
+
+const sourceDec14 = (
+  id: string,
+  title: string,
+  publisher: string,
+  url: string,
+  type: string,
+  locator: string,
+  extra: Partial<Source> = {},
+): Source => ({ id, title, publisher, url, type, locator, checkedAt: plBatch20261214CheckedAt, ...extra });
 
 export const plBatch202612Sources: Source[] = [
   source(
@@ -149,6 +160,42 @@ export const plBatch202612Sources: Source[] = [
     '正式标准',
     '17th edition, June 2026；Math.sumPrecise、Iterator.concat、Array.fromAsync、Error.isError、Uint8Array Base64/Hex 与 JSON.rawJSON',
     { publishedAt: '2026-06' },
+  ),
+  sourceDec14(
+    'kotlin22-whatsnew',
+    "What's new in Kotlin 2.2.0",
+    'JetBrains · Kotlin Documentation',
+    'https://kotlinlang.org/docs/whatsnew22.html',
+    '官方文档',
+    'Released: June 23, 2025；guard conditions、non-local break/continue、multi-dollar interpolation 稳定；context parameters 预览；LLVM 19 与统一告警管理',
+    { publishedAt: '2025-06-23' },
+  ),
+  sourceDec14(
+    'kotlin23-whatsnew',
+    "What's new in Kotlin 2.3.0",
+    'JetBrains · Kotlin Documentation',
+    'https://kotlinlang.org/docs/whatsnew23.html',
+    '官方文档',
+    'Released: December 16, 2025；nested type aliases、when 数据流穷尽检查稳定；Kotlin/Native 发布构建最高提速 40%、Wasm 产物缩减与 UUID v4/v7',
+    { publishedAt: '2025-12-16' },
+  ),
+  sourceDec14(
+    'swift62-release',
+    'Swift 6.2 Released',
+    'Holly Borla · Swift.org',
+    'https://www.swift.org/blog/swift-6.2-released/',
+    '官方发布公告',
+    'September 15, 2025；默认单线程主 Actor 隔离选项、调用方上下文 async 演进、@concurrent 显式并发标注、迁移工具链与 Swift Testing Exit Testing/Attachments',
+    { publishedAt: '2025-09-15' },
+  ),
+  sourceDec14(
+    'isocpp-cpp26-keynote',
+    'CppCon 2026 Keynote: C++: Growing in a World of Efficiency, Safety, and AI',
+    'Herb Sutter · Standard C++ Foundation (isocpp.org)',
+    'https://isocpp.org/blog/2026/09/cppcon-2026-keynote-cpp-growing-in-a-world-of-efficiency-safety-and-ai-herb',
+    '标准委员会主席报告',
+    '2026-09-03 披露 ISO C++ 委员会于 2026 年 3 月完成 C++26 技术定稿（反射、首批内存安全加固、std::simd、std::execution），并将 UB 目录与安全 profiles 推向 C++29',
+    { publishedAt: '2026-09-03' },
   ),
 ];
 
@@ -426,6 +473,126 @@ export const plBatch202612Events: TimelineEvent[] = [
       sourceIds: ['es2026-spec'],
     },
   },
+  {
+    id: 'kotlin-22',
+    title: 'Kotlin 2.2.0 发布：守卫条件稳定与上下文参数预览',
+    time: { kind: 'point', start: { year: 2025, month: 6, day: 23 } },
+    category: 'release',
+    periodIds: ['modern-safety'],
+    entityIds: ['kotlin'],
+    summary: 'JetBrains 发布 Kotlin 2.2.0，将 when 守卫条件（guard conditions）、非局部 break/continue 与多美元符字符串插值提升为稳定特性，引入上下文参数（context parameters）预览、统一编译器告警管理、Kotlin/Native LLVM 19 升级以及稳定的 Base64 与 HexFormat 标准库 API。',
+    significance: '编辑解读：在 Kotlin 2.0 切换至 K2 编译器之后，2.2.0 开始集中兑现新前端带来的语言表达力增强与跨平台（JVM/Native/Wasm/JS）工具链统一治理。',
+    note: '本条按官方文档所列发布日 2025-06-23 记载；context parameters 在 2.2.0 中明确属于 Preview 阶段，不与稳定特性混写。',
+    sourceIds: ['kotlin22-whatsnew'],
+    tags: ['Kotlin 2.2', 'guard conditions', 'context parameters', 'LLVM 19'],
+    milestone: true,
+    change: {
+      baseline: 'Kotlin 2.0（K2 编译器首发）与 2.1 系列',
+      baselineEventId: 'kotlin-2',
+      improvements: [
+        'guard conditions、非局部 break/continue 与多美元符字符串插值正式稳定，context parameters 进入预览',
+        '提供统一编译器告警管理、Gradle 二进制兼容性校验支持以及标准库稳定的 Base64 与 HexFormat API',
+        'Kotlin/Native 升级至 LLVM 19 并增强内存监控调优，Kotlin/Wasm 拆分目标并支持按项目配置 Binaryen',
+      ],
+      tradeoffs: 'context parameters 仍处预览阶段且可能调整；Kotlin/JVM 接口默认方法生成策略调整需关注既有二进制接口兼容性。',
+      evidence: 'Kotlin 2.2.0 官方文档',
+      sourceIds: ['kotlin22-whatsnew'],
+    },
+  },
+  {
+    id: 'swift-62',
+    title: 'Swift 6.2 发布：更易上手的数据竞争安全并发模型',
+    time: { kind: 'point', start: { year: 2025, month: 9, day: 15 } },
+    category: 'release',
+    periodIds: ['modern-safety'],
+    entityIds: ['swift'],
+    summary: 'Swift 6.2 正式发布，针对 Swift 6 严格并发迁移门槛推出默认主 Actor 单线程隔离选项、调用方上下文执行 async 函数的演进特性、显式开启并发的 @concurrent 标注与自动化迁移工具链，同时为 Swift Testing 增加 Exit Testing、测试附件与原始标识符名称。',
+    significance: '编辑解读：语言团队直面严格并发模式在日常应用代码中的标注负担，把“默认单线程安全、按需用 @concurrent 显式并发”确立为渐进式并发设计原则。',
+    note: '本条按 Swift.org 官方公告日 2025-09-15 记载；默认主 Actor 隔离与调用方上下文 async 均通过编译选项或 upcoming feature 渐进启用，而非强行破坏既有代码。',
+    sourceIds: ['swift62-release'],
+    tags: ['Swift 6.2', '并发安全', '@concurrent', 'Swift Testing'],
+    milestone: true,
+    change: {
+      baseline: 'Swift 6.0（2024-09-17 严格数据竞争安全语言模式）与 Swift 6.1',
+      baselineEventId: 'swift-6',
+      improvements: [
+        '新增默认将模块隔离到 @MainActor 的单线程默认选项，显著减少脚本与 UI 代码的并发标注样板',
+        '引入 @concurrent 显式并发标注与调用方上下文执行 async 函数的迁移路径，配套自动化诊断与 fix-it 迁移工具',
+        'Swift Testing 新增独立进程 Exit Testing、测试结果 Attachments 附件以及原生 Live DocC 实时预览',
+      ],
+      tradeoffs: '部分新并发语义需显式启用 upcoming feature 并配合迁移工具调整旧代码；跨平台与旧工具链混用时需注意源码兼容开关。',
+      evidence: 'Swift.org 官方发布公告',
+      sourceIds: ['swift62-release'],
+    },
+    details: [
+      {
+        label: '渐进并发设计：默认串行，显式并发',
+        text: 'Swift 6.2 官方公告指出，过去 nonisolated async 方法会自动切到全局并发执行器，导致普通类类型在严格并发下频繁报错；6.2 提供默认主 Actor 隔离与调用方上下文 async 演进选项，并用 @concurrent 明确标出需要并发执行的代码边界。',
+        sourceIds: ['swift62-release'],
+        locator: 'Approachable concurrency（Single-threaded by default / Intuitive async functions / @concurrent）',
+      },
+    ],
+  },
+  {
+    id: 'kotlin-23',
+    title: 'Kotlin 2.3.0 发布：嵌套类型别名稳定与 Native/Wasm 提速瘦身',
+    time: { kind: 'point', start: { year: 2025, month: 12, day: 16 } },
+    category: 'release',
+    periodIds: ['modern-safety'],
+    entityIds: ['kotlin'],
+    summary: 'JetBrains 发布 Kotlin 2.3.0，稳定嵌套类型别名与基于数据流的 when 穷尽性检查，为 Kotlin/Native 发布构建带来最高约 40% 提速并默认导出 Objective-C Block 参数名，同时将 Wasm 产物最高缩减 13% 并增强 UUID v4/v7 与可空解析 API。',
+    significance: '编辑解读：Kotlin 多平台（尤其是面向 iOS 的 Kotlin/Native 与 WebAssembly）正从“可用”转向聚焦发布构建耗时、互操作体验与产物体积优化。',
+    note: '官方说明中 Kotlin/Native 最高 40% 构建提速与 Wasm 最高 13% 体积缩减均为 JetBrains 基准结果，实际幅度取决于项目规模与编译选项；context-sensitive resolution 在 2.3.0 中仍为 Experimental。',
+    sourceIds: ['kotlin23-whatsnew'],
+    tags: ['Kotlin 2.3', 'Kotlin/Native', 'Wasm', '类型系统', 'UUID v7'],
+    milestone: true,
+    change: {
+      baseline: 'Kotlin 2.2.0（2025-06-23 发布）',
+      baselineEventId: 'kotlin-22',
+      improvements: [
+        '嵌套类型别名（nested type aliases）与基于数据流的 when 穷尽检查正式稳定',
+        'Kotlin/Native 发布链接任务（如 linkReleaseFrameworkIosArm64）最高提速 40%，Objective-C 导出 Block 默认保留显式参数名',
+        'Kotlin/Wasm 产物体积最高缩减 13%，标准库 UUID 新增 v4/v7 生成、指定时间戳 v7 及无效输入返回 null 的解析 API',
+      ],
+      tradeoffs: 'context-sensitive resolution 仍属实验特性；构建提速与 Wasm 瘦身比例依具体项目结构而异。',
+      evidence: 'Kotlin 2.3.0 官方文档',
+      sourceIds: ['kotlin23-whatsnew'],
+    },
+  },
+  {
+    id: 'cpp-26-tech-complete',
+    title: 'ISO C++ 委员会完成 C++26 技术定稿：静态反射与首批安全加固',
+    time: { kind: 'point', start: { year: 2026, month: 3 } },
+    category: 'standard',
+    periodIds: ['modern-safety'],
+    entityIds: ['cpp'],
+    summary: 'ISO C++ 标准委员会于 2026 年 3 月完成 C++26 标准技术定稿，将编译期反射（reflection）、首批内存安全加固措施以及 std::simd 与 std::execution 等高性能标准库能力纳入标准技术内容，随后在 2026 年 6 月开启 C++29 工作草案投票。',
+    significance: '编辑解读：C++ 在保持底层内存布局与确定性性能优势的同时，终于把长期呼声最高的静态反射和首批系统级安全加固落入国际标准，并与 C++29 的完整安全 profiles 路线形成衔接。',
+    note: '本条记录 2026 年 3 月 ISO C++ 委员会完成 C++26 技术工作（technical completion）这一关键里程碑，区分于最终 ISO 正式出版日及各主流编译器（GCC/Clang/MSVC）全量实现进度；核心语言未定义行为（UB）全量目录附录与可移植安全 profiles 草案目标指向 C++29。',
+    sourceIds: ['isocpp-cpp26-keynote'],
+    tags: ['C++26', '静态反射', '内存安全', 'std::simd', 'std::execution'],
+    milestone: true,
+    change: {
+      baseline: 'C++23 与本站前序已收录节点 C++20（模块、概念、协程、ranges）',
+      baselineEventId: 'cpp-20',
+      improvements: [
+        '纳入编译期静态反射（reflection），显著减少序列化与元编程宏样板',
+        '落地首批语言与标准库内存安全加固措施',
+        '标准库新增 std::simd 向量化抽象与 std::execution 异步执行框架',
+      ],
+      tradeoffs: '2026 年 3 月为委员会技术定稿而非全部编译器即刻完整支持；更系统的可移植内存安全 profiles 与全量 UB 目录仍延至 C++29 草案继续推进。',
+      evidence: 'Standard C++ Foundation（Herb Sutter CppCon 2026 主题报告）',
+      sourceIds: ['isocpp-cpp26-keynote'],
+    },
+    details: [
+      {
+        label: 'C++26 技术定稿与 C++29 安全路线边界',
+        text: 'ISO C++ 委员会主席 Herb Sutter 在 isocpp.org 发布的 CppCon 2026 报告摘要中确认，委员会于 2026 年 3 月完成 C++26 技术工作（含反射、首批内存安全加固、std::simd 与 std::execution），并于 6 月向 C++29 工作草案合入首批提案（包括编目所有核心语言 UB 的新附录及原型中的安全 profiles）。',
+        sourceIds: ['isocpp-cpp26-keynote'],
+        locator: 'Summary of the talk（March 2026 C++26 technical completion & C++29 working draft）',
+      },
+    ],
+  },
 ];
 
 export const plBatch202612Relations: EventRelation[] = [
@@ -454,5 +621,21 @@ export const plBatch202612Relations: EventRelation[] = [
     label: '在 ES2025 迭代器辅助方法之上继续补齐 Iterator.concat 与 Array.fromAsync',
     sourceIds: ['es2025-spec', 'es2026-spec'],
     locator: 'ECMA-262 16th & 17th editions：Iterator 与异步迭代构造演进',
+  },
+  {
+    id: 'swift62-concurrency-from-swift6',
+    fromEventId: 'swift-62',
+    toEventId: 'swift-6',
+    label: '在 Swift 6 严格数据竞争安全之上引入默认单线程隔离与 @concurrent 显式并发',
+    sourceIds: ['swift62-release'],
+    locator: 'Swift 6.2 lowers the barrier to concurrent programming（Single-threaded by default & @concurrent）',
+  },
+  {
+    id: 'kotlin23-follows-kotlin22',
+    fromEventId: 'kotlin-23',
+    toEventId: 'kotlin-22',
+    label: '延续 K2 编译器路线，稳定嵌套类型别名并进一步优化 Native 与 Wasm 构建产物',
+    sourceIds: ['kotlin22-whatsnew', 'kotlin23-whatsnew'],
+    locator: 'Kotlin 2.2.0 与 Kotlin 2.3.0 官方更新说明',
   },
 ];
