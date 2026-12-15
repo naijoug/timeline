@@ -20,7 +20,15 @@ const metaUniversalBrainHfUrl = 'https://huggingface.co/facebook/universal-brain
 const geminiTranscribe1BlogUrl = 'https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/';
 const geminiTranscribe1CardUrl = 'https://deepmind.google/models/model-cards/gemini-transcribe-1/';
 
+const seed3dBlogUrl = 'https://seed.bytedance.com/zh/blog/introducing-seed3d-3-0-finer-detail-more-control';
+const seed3dProjectUrl = 'https://seed.bytedance.com/en/seed3d_3_0';
+const seed3dScenarioUrl = 'https://docs.scenario.com/get-started/generation/3d-model-generation/3d-model-generation-bytedance';
+const seed3dCheckedAt = '2026-12-15';
+
 export const aiBatch202612Sources: Source[] = [
+  { id: 'seed3d-30-announcement', title: 'Seed3D 3.0 正式发布', publisher: '字节跳动 Seed', url: seed3dBlogUrl, type: '官方公告', publishedAt: '2026-12-14', checkedAt: seed3dCheckedAt, locator: '正式发布；几何、纹理与部件精修；即梦与火山引擎入口' },
+  { id: 'seed3d-30-project', title: 'Seed3D 3.0', publisher: 'ByteDance Seed', url: seed3dProjectUrl, type: '官方文档', checkedAt: seed3dCheckedAt, locator: '能力介绍及厂商演示；不代表权重或 API 开放' },
+  { id: 'seed3d-30-scenario', title: 'Scenario API：Seed3D 3.0', publisher: 'Scenario', url: seed3dScenarioUrl, type: '官方文档', checkedAt: seed3dCheckedAt, locator: 'ByteDance · Seed3D 3.0；model_byteplus-seed3d-3-0；输入视角、几何精度档与输出格式', version: 'Scenario 自身渠道文档，页面标最近更新 2026-12-11；该日期不是 Seed 官方发布日，也不证明火山方舟 API 已开放。' },
   {
     id: 'gpt62-astra-sol-announcement',
     title: 'Introducing GPT-6.2 Astra and Sol',
@@ -192,6 +200,27 @@ export const aiBatch202612Sources: Source[] = [
 ];
 
 export const aiBatch202612Events: TimelineEvent[] = [
+  {
+    id: 'seed3d-3-0-release',
+    date: '2026-12-14',
+    dateLabel: '2026年12月14日（Seed 官方公告日期）',
+    title: 'Seed3D 3.0 发布：多视角参考与部件级精修',
+    subtitle: 'Seed 公告确认即梦上线；火山引擎 API 为后续计划',
+    summary: '字节跳动 Seed 发布 Seed3D 3.0，支持用 1–6 张参考图生成 3D 资产，并对部件做局部精修。公告称几何最高支持 4K、纹理可选 4K 或 8K；两者不是同一个精度指标。',
+    significance: '编辑分析：设计师可以先用较低档位对齐轮廓，再补充容易生成错的背面视角，只对需要特写的部件提高精度。能否用于生产仍要逐件检查网格、比例及目标软件的导入效果。',
+    limitation: '能力与示例来自厂商，未实测模型、账户可用性、成本或拓扑质量。Seed 公告说火山引擎 API 后续提供；Scenario 文档列出该平台自己的接口标识，不等于火山引擎生产 API 或开放权重已经可用。',
+    company: '字节跳动', kind: '模型发布', tracks: ['models'], entityIds: ['seed3d'],
+    sourceIds: ['seed3d-30-announcement', 'seed3d-30-project', 'seed3d-30-scenario'],
+    tags: ['3D 生成', '即梦', '多视角', '局部编辑'], milestone: true,
+    change: { baseline: 'Seed3D 2.0（厂商用作前代对照）', improvements: ['增加多视角参考与部件级精修', '提供五档几何生成精度与 4K/8K 纹理选项'], tradeoffs: '较高档位面向细节需求；实际质量、耗时与成本需逐场景验证。', evidence: '厂商报告', sourceIds: ['seed3d-30-announcement'] },
+    details: [
+      { label: '多视角与精度是两类控制', text: '多视角参考用于补充单张图看不到的结构。官方称提供五档几何生成精度与两档纹理分辨率；最高档不应被理解为每件资产都能还原同等细节。', sourceIds: ['seed3d-30-announcement', 'seed3d-30-project'], locator: '几何生成与纹理改善；多视角输入' },
+      { label: '三种接入状态不能混读', text: '即梦上线来自 Seed 的公告。火山引擎尚按公告列为后续计划。Scenario 文档提供其自身生成接口的模型 ID、正视图必填和另外五个可选视角，并列出 GLB、OBJ 等输出；未实际发起生成调用，不据此断言地区可用性、授权或价格。', sourceIds: ['seed3d-30-announcement', 'seed3d-30-scenario'], locator: '体验入口；Scenario Seed3D 3.0 参数表' },
+    ],
+    recommendedResources: [
+      { id: 'seed3d-30-project-reading', title: 'Seed3D 3.0 项目介绍', creator: 'ByteDance Seed', kind: 'article', url: seed3dProjectUrl, checkedAt: seed3dCheckedAt, match: '对照多视角输入和部件精修的厂商示例，观察哪些结构在输入中已有依据。', scopeNote: '厂商精选示例，不是独立测评。' },
+    ],
+  },
   {
     id: 'gpt-6-2-astra-sol',
     date: '2026-11-17',

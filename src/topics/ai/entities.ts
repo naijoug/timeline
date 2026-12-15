@@ -21,6 +21,7 @@ import { instructionEntities } from './instruction-following';
 import { historicalEntities } from './historical-milestones';
 import { recentEntities } from './recent-updates';
 export const entities: Entity[] = [
+  { id: 'seed3d', name: 'Seed3D', type: 'family', company: '字节跳动', description: '字节跳动 Seed 的三维资产生成系列。', tags: ['3D 生成'], sourceIds: ['seed3d-30-announcement'] },
   ...h3ImageEntities, ...claudeMeetingsNov12Entities, ...claudeWorkspaceNov10Entities,
   ...googleNov10Entities,
   ...ernieEvolveEntities, ...groot2Entities,
