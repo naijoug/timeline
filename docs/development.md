@@ -138,7 +138,7 @@ Fira Code Latin variable WOFF2 来自 `@fontsource-variable/fira-code@5.3.0` 的
 
 ## 主题导航性能
 
-首页首次输入关键词或打开带 `find` 的链接时，按需获取 `src/pages/library-index.json.ts` 生成的静态索引。标题、主题、标签、实体与时期名称参与搜索，纯年份可打开「那一年」。首页搜索与主题内的 `q` 分开，旧版首页参数仍进入 AI 年表。新增主题还需在 `src/core/year-index.server.ts` 注册目录，更新首页图文入口并在 `public/editions/` 提供对应 WebP 题图。
+首页首次输入关键词或打开带 `find` 的链接时，按需获取 `src/pages/library-index.json.ts` 生成的静态索引。标题、主题、标签、实体与时期名称参与搜索。索引第 2 版增加起止年份，首页按 `?v=2` 请求以避开旧结构缓存。纯年份显示当年事件及「那一年」入口，跨年事件按起止年份都计入。年份可与关键词组合，如「三体 2008」。型号兼容连字符、空格和连写，保留 C++、C# 与版本小数点。首页搜索与主题内的 `q` 分开，旧版首页参数仍进入 AI 年表。新增主题还需在 `src/core/year-index.server.ts` 注册目录，更新首页图文入口并在 `public/editions/` 提供对应 WebP 题图。
 
 主题入口与事件入口保留原生链接和静态首屏。完整档案不再随主题时间线重复进入客户端；轻量 JSON 索引放在可阅读内容之后，并为主题链接启用按意图预取。性能测量、边界与回归覆盖见 [导航性能报告](performance-navigation.md)。
 

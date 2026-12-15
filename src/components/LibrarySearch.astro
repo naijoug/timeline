@@ -2,7 +2,7 @@
 import { Search, X, ArrowRight } from 'lucide-react';
 import { sitePath } from '../lib/paths';
 ---
-<div class="library-search" data-index={sitePath('/library-index.json')} hidden>
+<div class="library-search" data-index={sitePath('/library-index.json?v=2')} hidden>
   <form role="search" class="lookup">
     <Search size={21} aria-hidden="true"/>
     <input id="find" type="search" aria-label="搜索全部主题" placeholder="搜索事件、人物、作品或年份" autocomplete="off" maxlength="100" />
@@ -72,19 +72,22 @@ import { sitePath } from '../lib/paths';
       const index = await data;
       if (token !== revision) return;
       const { year, matches } = lookup(index, query);
-      if (year) list.append(result(formatYear(year), '那一年 · 跨主题阅读', '/years/' + year + '/'));
+      if (year) list.append(result(formatYear(year), '打开年份页 · 跨主题阅读', '/years/' + year + '/'));
       if (restore && location.hash.startsWith('#hit-')) {
         const position = matches.findIndex(entry => '#hit-' + entry.path.split('/').filter(Boolean).join('-') === location.hash);
         if (position >= limit) limit = position + 1;
       }
       for (const entry of matches.slice(0, limit)) list.append(result(entry.title, entry.topic + ' · ' + entry.date, entry.path));
       more.hidden = matches.length <= limit;
+      more.textContent = `显示更多结果（剩余 ${Math.max(0, matches.length - limit)} 条）`;
       if (restore && location.hash.startsWith('#hit-')) {
         const hit = document.getElementById(location.hash.slice(1));
         hit?.focus({preventScroll:true});
         hit?.scrollIntoView({block:'center',behavior:'instant'});
       }
-      status.textContent = list.childElementCount ? `${matches.length + Number(!!year)} 条结果` : '没有匹配内容。可以换个词，或按主题和年份浏览。';
+      status.textContent = matches.length
+        ? `${new Set(matches.map(entry => entry.topic)).size} 个主题 · ${matches.length} 个事件`
+        : '没有匹配内容。试试「三体 2008」或「前202」。';
     } catch {
       data = undefined;
       if (token === revision) status.textContent = '暂时无法读取索引，请按回车重试。';
@@ -95,8 +98,10 @@ import { sitePath } from '../lib/paths';
   form.addEventListener('submit', async event => {
     event.preventDefault();
     if (!input.value.trim()) { input.focus(); return; }
-    await render();
-    list.querySelector('a')?.click();
+    const run = render();
+    const submission = revision;
+    await run;
+    if (submission === revision) list.querySelector('a')?.click();
   });
   root.querySelectorAll<HTMLButtonElement>('.suggestions button').forEach(button =>
     button.addEventListener('click', () => { input.value = button.textContent!; limit = 6; render(); input.focus(); }));
@@ -107,7 +112,7 @@ import { sitePath } from '../lib/paths';
     list.querySelectorAll('a')[start]?.focus();
   });
   document.addEventListener('keydown', event => {
-    if (root.closest('[inert]')) return;
+    if (event.isComposing || root.closest('[inert]')) return;
     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
       event.preventDefault(); input.focus(); input.select();
     }

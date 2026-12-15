@@ -1,3 +1,4 @@
+import { normalizeText, searchQuery } from "./search-query";
 import type { ExplorerCatalog, ExplorerEvent, TimelineView } from "./types";
 import {
   civilYear,
@@ -55,7 +56,7 @@ export function selectEvents<Event extends ExplorerEvent>(
   view: TimelineView,
 ): Event[] {
   const periods = view.period ? descendants(catalog, view.period) : undefined;
-  const q = view.q.trim().normalize("NFKC").toLocaleLowerCase();
+  const query = view.q.trim() ? searchQuery(view.q) : undefined;
   const names = new Map(catalog.entities.map((e) => [e.id, e.name]));
   return catalog.events
     .filter(
@@ -64,17 +65,12 @@ export function selectEvents<Event extends ExplorerEvent>(
         (!periods || e.periodIds.some((id) => periods.has(id))) &&
         (!view.category || e.category === view.category) &&
         (view.all || e.milestone) &&
-        (!q ||
-          [
-            e.title,
-            e.summary,
-            ...e.tags,
-            ...e.entityIds.map((id) => names.get(id) || id),
-          ]
-            .join(" ")
-            .normalize("NFKC")
-            .toLocaleLowerCase()
-            .includes(q)),
+        (!query || query.score(
+          e.title,
+          normalizeText([e.summary, ...e.tags, ...e.entityIds.map(id => names.get(id) || id)].join(" ")),
+          e.time.start.year,
+          e.time.end?.year,
+        ) >= 0),
     )
     .sort(
       (a, b) =>

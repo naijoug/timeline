@@ -52,3 +52,22 @@ html .chronicle-app .overview-heading.has-line-title h1 { white-space:normal; ov
 
 /* Let the shared sticky header cover the static, source-rich notes too. */
 html .timeline-page-shell .chronicle-app { display:contents; }
+
+.paths-toggle { display:none; }
+@media(max-width:760px) {
+  .timeline-navigation .subtimeline-options { scrollbar-width:none; padding-bottom:0; }
+  .timeline-navigation .show-paths { display:grid; grid-template-columns:minmax(0,1fr); gap:5px; }
+  .show-paths .timeline-option a { flex:1; justify-content:space-between; }
+  .show-paths .timeline-option small { padding-inline:6px; }
+  .timeline-navigation-heading .paths-toggle:not([hidden]) {
+    display:flex; align-items:center; min-height:38px; padding:0 3px;
+    color:var(--accent); font-size:13px; font-weight:550;
+  }
+  .timeline-navigation-heading .paths-toggle::after { content:''; width:6px; height:6px; margin:-3px 3px 0 8px; border:solid currentColor; border-width:0 1.5px 1.5px 0; transform:rotate(45deg); }
+  .timeline-navigation-heading .paths-toggle[aria-expanded=true]::after { transform:rotate(225deg); margin-top:3px; }
+  .timeline-navigation-heading span { font-size:12px; }
+  .timeline-option label { width:44px; justify-content:center; }
+  .timeline-option a { min-height:44px; }
+  .timeline-scope-note,.timeline-notes-link { margin-block:0; }
+  .timeline-scope-note summary { cursor:pointer; line-height:36px; }
+}

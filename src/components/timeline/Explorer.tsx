@@ -33,6 +33,7 @@ export default function Explorer({ catalog, initialPeriod = '', initialCategory 
   const restoredPosition = useRef(false);
   const restoredInitialState = useRef(false);
   const explorerRoot = useRef<HTMLDivElement>(null);
+  const [showPaths, setShowPaths] = useState(false);
   const [rangeOpen, setRangeOpen] = useState(false);
   const timelineOptions = useRef<HTMLDivElement>(null);
   const timelineSelectionKey = (state.timelineIds || []).join(',');
@@ -41,7 +42,7 @@ export default function Explorer({ catalog, initialPeriod = '', initialCategory 
   const filterTrigger = useRef<HTMLButtonElement>(null);
   const closeFilters = () => { setRangeOpen(false); requestAnimationFrame(() => filterTrigger.current?.focus({ preventScroll: true })); };
   const guide = useRef<HTMLDivElement>(null);
-  const pendingScroll = useRef<{ id: string; top: number } | null>(null);
+  const pendingScroll = useRef<'results' | { id: string; top: number } | null>(null);
   const prepareScroll = (keepPlace: boolean) => {
     const top = guide.current?.getBoundingClientRect().bottom;
     const contents = explorerRoot.current?.querySelector<HTMLElement>('.chronology');
@@ -57,6 +58,18 @@ export default function Explorer({ catalog, initialPeriod = '', initialCategory 
     const position = pendingScroll.current;
     if (!position) return;
     pendingScroll.current = null;
+    if (position === 'results') {
+      // The modal restores its locked document position on unmount. Only
+      // position the results once that cleanup has run.
+      const frame = requestAnimationFrame(() => {
+        const toolbar = guide.current;
+        if (!toolbar) return;
+        const inset = explorerRoot.current?.querySelector('.navigation-root')?.getBoundingClientRect().bottom || 0;
+        const target = explorerRoot.current?.querySelector('.chronicle-filter-status') ?? toolbar;
+        window.scrollTo({ top: window.scrollY + target.getBoundingClientRect().top - inset, behavior: 'instant' });
+      });
+      return () => cancelAnimationFrame(frame);
+    }
     const frame = requestAnimationFrame(() => {
       const row = position.id ? document.getElementById(position.id) : explorerRoot.current?.querySelector('.chronology');
       if (row) window.scrollBy({ top: row.getBoundingClientRect().top - position.top, behavior: 'instant' });
@@ -64,8 +77,9 @@ export default function Explorer({ catalog, initialPeriod = '', initialCategory 
     return () => cancelAnimationFrame(frame);
   }, [state]);
   const update = (patch: Partial<ExplorerState>) => {
-    prepareScroll('compact' in patch);
-    if (patch.order && location.hash.startsWith('#year-')) {
+    if (patch.q?.trim()) pendingScroll.current = 'results';
+    else prepareScroll('compact' in patch);
+    if (!('compact' in patch) && /^#(?:year|event)-/.test(location.hash)) {
       history.replaceState(history.state, '', location.pathname + location.search);
     }
     setState(s => ({ ...s, ...patch }));
@@ -107,7 +121,7 @@ export default function Explorer({ catalog, initialPeriod = '', initialCategory 
       setSelectionRestoreVersion(version => version + 1);
       setState(next); setReady(true);
     };
-    const pop = () => { setRangeOpen(false); restoredPosition.current = false; restore(); };
+    const pop = () => { setRangeOpen(false); setShowPaths(false); restoredPosition.current = false; restore(); };
     if (!restoredInitialState.current) { restoredInitialState.current = true; restore(true); }
     window.addEventListener('popstate', pop);
     return () => window.removeEventListener('popstate', pop);
@@ -134,7 +148,7 @@ export default function Explorer({ catalog, initialPeriod = '', initialCategory 
     // Only the horizontal rail moves, instantly (including reduced-motion mode).
     // Filter edits and manual rail scrolling do not retrigger this selection effect.
     if (left !== undefined) options.scrollTo({ left, behavior: 'instant' });
-  }, [ready, timelineSelectionKey, selectionRestoreVersion]);
+  }, [ready, timelineSelectionKey, selectionRestoreVersion, showPaths]);
   useEffect(() => {
     if (!ready || restoredPosition.current) return;
     restoredPosition.current = true;
@@ -184,7 +198,12 @@ export default function Explorer({ catalog, initialPeriod = '', initialCategory 
   }, [results, compareYear]);
   const commonYears = years.filter(group => group.comparison?.both).length;
   const sourceCount = new Set(results.flatMap(e => e.sourceIds)).size;
-  const filteredOutside = state.q ? explorerEvents(catalog, clearExplorerFilters(catalog, state, true), presentation).length : 0;
+  const emptySearch = !results.length && !!state.q.trim();
+  const relaxed = clearExplorerFilters(catalog, state, true);
+  const fullTopic = clearExplorerFilters(catalog, { ...state, timelineIds: [], compare: false }, true);
+  const relaxedCount = emptySearch ? explorerEvents(catalog, relaxed, presentation).length : 0;
+  const topicCount = emptySearch && lines.length && !relaxedCount
+    ? explorerEvents(catalog, fullTopic, presentation).length : 0;
   const rememberReturn = (event?: ExplorerEvent, view = state, anchor = '') => {
     const url = returnPath(event, view) + anchor;
     if (event || anchor) history.replaceState({ ...history.state, timelinePosition: { url, top: window.scrollY, filters: rangeOpen } }, '', url);
@@ -196,7 +215,11 @@ export default function Explorer({ catalog, initialPeriod = '', initialCategory 
   const applyFilters = (next: ExplorerState) => {
     // Period landing pages imply a fixed period; leave that route when changing it.
     if (initialPeriod && next.period !== initialPeriod) location.href = sitePath(topic.path) + query(next);
-    else setState(next);
+    else {
+      pendingScroll.current = 'results';
+      if (/^#(?:year|event)-/.test(location.hash)) history.replaceState(history.state, '', location.pathname + location.search);
+      setState(next);
+    }
   };
   const chooseTimelines = (ids: string[]) => {
     const timelineIds = normalizedTimelineIds(catalog, ids);
@@ -219,9 +242,7 @@ export default function Explorer({ catalog, initialPeriod = '', initialCategory 
     history.replaceState(history.state, '', `#${section.id}`);
     section.scrollIntoView({ behavior: 'instant', block: 'start' });
   };
-  const searchAll = () => {
-    applyFilters(clearExplorerFilters(catalog, state, true));
-  };
+
   const renderEvent = (event: ExplorerEvent) => <li id={`event-${event.id}`} key={event.id} className={`chronicle-event ${compareYear ? 'comparison-event' : ''} ${eventIsKey(event) ? 'is-milestone' : ''}`}>
     <a href={eventHref(event)} data-event-id={event.id} className="chronicle-event-button" aria-label={`${date(event)} ${title(event)}，阅读事件详情`} onClick={e => {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -255,8 +276,13 @@ export default function Explorer({ catalog, initialPeriod = '', initialCategory 
           <img className="edition-art" alt="" src={sitePath('/editions/' + ({ 'china-history':'china', 'programming-languages':'languages' }[topic.id] || topic.id) + '.webp')} />
         </div>
         {!!catalog.timelines?.length && <section className="timeline-navigation" aria-label="子时间线">
-          <div className="timeline-navigation-heading"><h2>阅读路径</h2><span>点名称单独读，勾选两条可对读</span><a className={!lines.length ? 'is-active' : ''} aria-current={!lines.length ? 'true' : undefined} href={sitePath(topic.path) + '?lines=all&all=1'} onClick={event => { if (!ready || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return; event.preventDefault(); chooseTimelines([]); }}>全部事件 · {events.length}</a></div>
-          <div ref={timelineOptions} className="subtimeline-options">{catalog.timelines.map(line => <div className={`timeline-option ${state.timelineIds?.includes(line.id) ? 'is-selected' : ''}`} key={line.id}>
+          <div className="timeline-navigation-heading">
+            <h2>阅读路径</h2>
+            <button type="button" className="paths-toggle" hidden={!ready} aria-expanded={showPaths} aria-controls="reading-paths" onClick={() => setShowPaths(open => !open)}>
+              {showPaths ? '收起路径' : `全部 ${catalog.timelines.length} 条路径`}
+            </button>
+            <span>点名称单独读，勾选两条可对读</span><a className={!lines.length ? 'is-active' : ''} aria-current={!lines.length ? 'true' : undefined} href={sitePath(topic.path) + '?lines=all&all=1'} onClick={event => { if (!ready || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return; event.preventDefault(); chooseTimelines([]); }}>全部事件 · {events.length}</a></div>
+          <div id="reading-paths" ref={timelineOptions} className={showPaths ? 'subtimeline-options show-paths' : 'subtimeline-options'}>{catalog.timelines.map(line => <div className={`timeline-option ${state.timelineIds?.includes(line.id) ? 'is-selected' : ''}`} key={line.id}>
             <label><input type="checkbox" aria-label={`合并${line.title}`} checked={!!state.timelineIds?.includes(line.id)} disabled={!ready} onChange={event => chooseTimelines(event.target.checked ? [...(state.timelineIds || []), line.id] : (state.timelineIds || []).filter(id => id !== line.id))}/></label>
             <a href={sitePath(line.path)} aria-label={`独立阅读${line.title}`}>{line.title}<small>{line.entries.length}</small></a>
           </div>)}</div>
@@ -268,7 +294,7 @@ export default function Explorer({ catalog, initialPeriod = '', initialCategory 
         </section>}
 
       </section>
-      {topic.id === 'ai' && !initialTimelineId && newestEvent && <div className="timeline-freshness" id="timeline-freshness"><span>最新已收录 · {date(newestEvent)}</span><a href={eventRecordHref(info(newestEvent).href || sitePath(`${topic.path}events/${newestEvent.id}/`), returnPath() + '#timeline-freshness')} onClick={e => { if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) rememberReturn(undefined, state, '#timeline-freshness'); }}>{title(newestEvent)}<ArrowRight size={15} /></a><small>精选事件持续补充，并非全部发布清单。</small></div>}
+      {topic.id === 'ai' && !initialTimelineId && !activeFilters.length && !compareYear && newestEvent && <div className="timeline-freshness" id="timeline-freshness"><span>最新已收录 · {formatTime(newestEvent.time)}</span><a href={eventRecordHref(info(newestEvent).href || sitePath(`${topic.path}events/${newestEvent.id}/`), returnPath() + '#timeline-freshness')} onClick={e => { if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) rememberReturn(undefined, state, '#timeline-freshness'); }}>{title(newestEvent)}<ArrowRight size={15} /></a><small>精选事件持续补充，并非全部发布清单。</small></div>}
       <div className="chronicle-workspace">
         <section className="chronicle-board" aria-label="关键事件时间线">
           {!!activeFilters.length && <div className="chronicle-filter-status" aria-label="已选筛选条件"><div className="filter-chips">{activeFilters.map(filter => <button key={filter.id} className="filter-chip" onClick={filter.clear} aria-label={`移除${filter.label}筛选`}><span>{filter.label}</span><X size={13} aria-hidden="true" /></button>)}</div><button className="filter-clear-all" onClick={resetFilters}>清除全部</button></div>}
@@ -277,14 +303,14 @@ export default function Explorer({ catalog, initialPeriod = '', initialCategory 
           <div className="mobile-timeline-guide" ref={guide}>
             <div className="chronicle-range-actions"><button ref={filterTrigger} aria-label="时间与范围筛选" aria-expanded={rangeOpen} aria-controls="chronicle-filters" className={rangeOpen ? 'active' : ''} aria-haspopup="dialog" onClick={() => setRangeOpen(true)}><SlidersHorizontal size={17} /><span className="mobile-filter-label">筛选{activeFilters.length ? ` · ${activeFilters.length}` : ''}</span></button></div>
             <span aria-live="polite">{results.length} 个{state.all ? '事件' : '关键节点'}
-              {compareYear && <span className="comparison-count">{commonYears ? `${commonYears} 个年份两线均有记录` : '当前结果没有重合年份'}</span>}
+              {compareYear && results.length > 0 && <span className="comparison-count">{commonYears ? `${commonYears} 个年份两线均有记录` : '当前结果没有重合年份'}</span>}
             </span>
             <button className="compact-toggle" aria-pressed={!!state.compact} onClick={() => update({ compact: !state.compact })}><AlignJustify size={16}/>精简</button>
             <label className="timeline-order"><span className="sr-only">排列顺序</span><select aria-label="排列顺序" value={state.order || 'asc'} onChange={e => update({ order: e.target.value as 'asc' | 'desc' })}><option value="desc">最新在前</option><option value="asc">从早到晚</option></select></label>
-            <label className="timeline-year-jump"><span className="sr-only">跳转年份</span><select aria-label="跳转年份" value="" onChange={e => jumpToYear(e.target.value)}><option value="">跳转年份</option>
+            <label className="timeline-year-jump"><span className="sr-only">跳转年份</span><select aria-label="跳转年份" disabled={!years.length} value="" onChange={e => jumpToYear(e.target.value)}><option value="">跳转年份</option>
               {years.map(group => <option key={group.year} value={group.year}>{formatYear(group.year)}{group.comparison?.both && ' · 两线均有'}</option>)}
             </select></label>
-            <button onClick={() => { const latest = state.order === 'desc' ? results[0] : results.at(-1); if (latest) document.getElementById(`event-${latest.id}`)?.scrollIntoView({ behavior: 'instant', block: 'start' }); }}>到最新<ArrowRight size={14} /></button>
+            <button disabled={!results.length} onClick={() => { const latest = state.order === 'desc' ? results[0] : results.at(-1); if (latest) document.getElementById(`event-${latest.id}`)?.scrollIntoView({ behavior: 'instant', block: 'start' }); }}>到最新<ArrowRight size={14} /></button>
           </div>
           <div className={`chronology ${state.compact ? 'is-compact' : ''}`}>
           {years.length > 1 && <YearIndex years={years} jump={jumpToYear}/>}
@@ -293,7 +319,18 @@ export default function Explorer({ catalog, initialPeriod = '', initialCategory 
               <h2><a href={sitePath(`/years/${group.year}/`)} title="查看跨主题同年事件">{formatYear(group.year)}<ArrowUpRight size={15}/></a><span className="mobile-year-count">{group.events.length} 个节点</span></h2>
               {group.comparison ? <ComparisonYear {...group.comparison} renderEvent={renderEvent}/> : <ol>{group.events.map(renderEvent)}</ol>}
             </section>)}
-            {!results.length && <div className="chronicle-empty"><SearchX size={28} /><h2>{currentPeriod?.coverage === 'outline' ? '这个时期的事件正在补充' : '没有匹配的事件'}</h2><p>{filteredOutside ? `放宽其他筛选后有 ${filteredOutside} 条匹配记录。` : '可调整类别、关键词或时间范围；未收录不代表没有重要事件。'}</p><button onClick={searchAll}>{lines.length ? '放宽本线筛选' : '搜索完整历史'}</button><button onClick={resetFilters}>清除全部筛选</button></div>}
+            {!results.length && <div className="chronicle-empty">
+              <SearchX size={26} aria-hidden="true"/>
+              <h2>{emptySearch ? '当前范围没有匹配的事件' : currentPeriod?.coverage === 'outline' ? '这个时期的事件正在补充' : '没有匹配的事件'}</h2>
+              {relaxedCount > 0
+                ? <button className="search-recovery" onClick={() => applyFilters(relaxed)}>保留关键词，查看 {relaxedCount} 条结果</button>
+                : topicCount > 0
+                  ? <a className="search-recovery" href={sitePath(topic.path) + query(fullTopic)}>在整个主题中查看 {topicCount} 条结果</a>
+                  : emptySearch
+                    ? <a className="search-recovery" href={sitePath('/') + '?' + new URLSearchParams({find: state.q})}>在全部主题中搜索</a>
+                    : <p>可调整类别或时间范围。未收录不代表没有重要事件。</p>}
+              <button onClick={resetFilters}>清除全部筛选</button>
+            </div>}
           </div>
           </div>
           <div className="chronicle-count" aria-live="polite">当前 {results.length}{lines.length ? ` / 所选线路 ${membership.size}` : ` / 全库 ${events.length}`} 个事件<span>·</span>{sourceCount} 份来源</div>

@@ -1,5 +1,6 @@
 import { catalogs, years } from '../core/year-index.server';
-import { normalizeText, type LibraryIndex } from '../core/library-search';
+import { normalizeText } from '../core/search-query';
+import type { LibraryIndex } from '../core/library-search';
 import { dateBounds, formatTime } from '../core/time';
 
 export function GET() {
@@ -12,6 +13,8 @@ export function GET() {
         topic: topic.title,
         path: topic.path + 'events/' + event.id + '/',
         date: formatTime(event.time),
+        start: event.time.start.year,
+        end: event.time.end?.year,
         terms: normalizeText([topic.title, ...event.tags, ...event.entityIds.map(id => names.get(id)),
           ...event.periodIds.map(id => names.get(id))].join(' ')),
       }));

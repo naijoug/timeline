@@ -110,3 +110,22 @@ html .comparison-grid .chronicle-event-button { grid-template-columns:minmax(0,1
 /* Reserve only the masthead above sticky buttons. Year and event links
    include the extra toolbar clearance in their own scroll margins. */
 html:root:has(.chronology) { scroll-padding-top:var(--navigation-header-height); }
+
+.chronicle-empty .search-recovery {
+  display:inline-flex; align-items:center; justify-content:center; min-height:44px;
+  padding:9px 15px; border-radius:9px; background:var(--paper-ink); color:var(--paper-inverse); font-size:14px;
+}
+.mobile-timeline-guide :disabled { opacity:.52; cursor:default; }
+.chronicle-board .chronicle-empty { padding:32px 14px; }
+.chronicle-board .chronicle-empty h2 { font-size:17px; }
+.chronicle-board .chronicle-empty button:not(.search-recovery) { min-height:44px; }
+@media(max-width:760px) {
+  .chronicle-app .history-overview { padding:14px 0 6px; }
+  .chronicle-app .timeline-navigation { margin-top:10px; }
+  .chronicle-app .timeline-navigation-heading { gap:2px 10px; margin-bottom:6px; }
+  .chronicle-app .timeline-freshness { padding:8px 0; }
+  .chronicle-app .timeline-freshness a { line-height:1.5; }
+  .chronicle-app .timeline-freshness svg { flex:none; }
+  .chronicle-app .reading-mode { margin-top:2px; }
+  .mobile-timeline-guide .comparison-count { margin-left:8px; }
+}

@@ -28,3 +28,30 @@ test('search returns require an entry anchor and stay within the deployment path
     assert.equal(safe(invalid), null);
   }
 });
+
+test('calendar searches match year pages including spans, BCE and combined title/author queries', async () => {
+  const {byYear} = await import('../src/core/year-index.server');
+  const data = await GET().json() as LibraryIndex;
+  for (const year of [-202, 758, 2008, 2020, 2024]) {
+    const expected = [...byYear.get(year)!].flatMap(([key, events]) => events.map(e => `/${key}/events/${e.id}/`));
+    const result = lookup(data, year < 0 ? '公元前 202 年' : String(year));
+    assert.equal(result.year, year);
+    assert.deepEqual(result.matches.map(m => m.path).sort(), expected.sort());
+  }
+  for (const input of ['2008 三体', '三体 2008', '刘慈欣 2008年 三体']) {
+    const hit = lookup(data, input);
+    assert.equal(hit.year, undefined);
+    assert.equal(hit.matches.length, 2);
+    assert.ok(hit.matches.every(entry => entry.start === 2008 && entry.title.includes('三体')));
+  }
+});
+
+test('model spelling, literal edition names and language punctuation remain distinguishable', async () => {
+  const data = await GET().json() as LibraryIndex;
+  for (const input of ['GPT4o', 'GPT 4o', 'ＧＰＴ－４ｏ', 'GPT-4o']) {
+    assert.equal(lookup(data, input).matches[0].title, 'GPT-4o');
+  }
+  assert.ok(lookup(data,'Rust 2024').matches.some(hit => hit.title.includes('Rust 2024') && hit.start === 2025));
+  assert.ok(lookup(data,'C++26').matches.some(hit => hit.title.includes('C++26')));
+  assert.ok(lookup(data,'C#').matches.every(hit => !hit.title.includes('C++')));
+});
