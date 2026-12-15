@@ -12,7 +12,7 @@ import { eventLane, isKeyEvent, chinaCompanies } from '../src/topics/ai/config';
 
 test('cumulative release data preserves Hy4, Kimi and GPT-6 Cyber nodes', () => {
   assert.equal(events.length, 339);
-  assert.equal(sources.length, 455);
+  assert.equal(sources.length, 456);
   assert.equal(new Set(events.map(event => event.id)).size, events.length);
   assert.equal(new Set(sources.map(source => source.id)).size, sources.length);
   const models = timelineEvents(aiCatalog, ['ai-model-iterations']);
@@ -48,4 +48,13 @@ test('generated coverage preserves the distinction between Kimi announcement and
     assert.match(text, /不代表完整下载或推理验证/);
     assert.ok(!text.includes('完整权重计划于 11 月 4 日前发布，不记录为已经开放。'));
   }
+});
+
+test('Seed3D separates allowlisted CLI from public API and part refinement', () => {
+  const event = events.find(item => item.id === 'seed3d-3-0-release')!;
+  assert.ok(event.sourceIds.includes('seed3d-30-studio-cli'));
+  const cli = sources.find(source => source.id === 'seed3d-30-studio-cli')!;
+  assert.match(cli.locator || '', /白名单.*多视角/);
+  assert.match(event.subtitle || '', /通用 API 尚未证实开放/);
+  assert.ok(event.details?.some(section => section.text.includes('不据此推断 CLI 支持部件精修')));
 });
