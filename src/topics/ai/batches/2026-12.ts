@@ -22,6 +22,25 @@ const geminiTranscribe1CardUrl = 'https://deepmind.google/models/model-cards/gem
 
 export const aiBatch202612Sources: Source[] = [
   {
+    id: 'openai-skydive-announcement',
+    title: 'Meet Skydive',
+    publisher: 'OpenAI',
+    url: 'https://openai.com/index/meet-skydive/',
+    type: '官方公告',
+    publishedAt: '2026-12-14',
+    checkedAt: '2026-12-15',
+    locator: 'How Skydive works；A new era of computing；Privacy；Availability',
+  },
+  {
+    id: 'openai-skydive-help',
+    title: 'Using Skydive on your Mac',
+    publisher: 'OpenAI Help Center',
+    url: 'https://help.openai.com/en/articles/20001745-using-skydive-on-your-mac',
+    type: '官方文档',
+    checkedAt: '2026-12-15',
+    locator: 'Availability；Set up Skydive；Take over or stop a task',
+  },
+  {
     id: 'gpt62-astra-sol-announcement',
     title: 'Introducing GPT-6.2 Astra and Sol',
     publisher: 'OpenAI',
@@ -192,6 +211,30 @@ export const aiBatch202612Sources: Source[] = [
 ];
 
 export const aiBatch202612Events: TimelineEvent[] = [
+  {
+    id: 'openai-skydive-rollout',
+    date: '2026-12-14',
+    dateLabel: '2026年12月14日（OpenAI 公告日）',
+    title: 'OpenAI 推出 Skydive：实时协作操作 Mac',
+    summary: 'Skydive 在 ChatGPT macOS 客户端内读取用户授权的屏幕，接收文本或语音，可在屏幕上标注，也能通过独立权限执行点击和输入。首批向欧洲经济区、英国及瑞士以外的 Pro 用户，以及全球符合条件的 Business Premium 席位分批推出。',
+    significance: '编辑总结：变化在于用户能边看边调整操作，而不是把一项事务交给后台后只能等待结果。评估此类工具时，接管是否顺手、关键动作是否可审查，与模型的操作速度同样重要。',
+    limitation: '这是 macOS 客户端产品功能，不是新的公开模型、API 或开放权重。Windows 与上述地区 Pro 扩围仍属于计划；本站没有在个人设备试用或独立复测。',
+    company: 'OpenAI',
+    kind: '产品发布',
+    tracks: ['history', 'products'],
+    entityIds: ['gpt', 'agent'],
+    sourceIds: ['openai-skydive-announcement', 'openai-skydive-help'],
+    tags: ['计算机操作', '桌面 Agent', 'macOS', '实时协作'],
+    milestone: true,
+    details: [
+      { label: '权限与配额', text: '屏幕录制与点击输入使用不同的系统权限；语音可选。执行或监听使用现有 ChatGPT 与 Codex 共享额度，并非额外赠送额度。Plus 与 Business Standard 首发不含该功能。', sourceIds: ['openai-skydive-announcement', 'openai-skydive-help'], locator: 'How Skydive works；Availability；Set up Skydive' },
+      { label: '厂商评测：动作反应与任务用时不是同一个指标', text: 'OpenAI 在指定的 GPT-6.1 Terra 基线比较中报告，看到新画面至点击的反应 Default 快 17 倍、Fastest 快 26 倍；其 OSWorld 2.1 测试任务约由 11 分钟缩为 2 分钟。不是任意 Mac 软件或端到端工作流的保证。', sourceIds: ['openai-skydive-announcement'], locator: 'A new era of computing' },
+      { label: '数据边界', text: 'OpenAI 称不保留屏幕图像、视频或麦克风音频；安全检查触发时，可能保留指令文本、画面文字摘要和操作记录。不要把不存原始媒体理解为没有数据传输或没有任何记录。', sourceIds: ['openai-skydive-announcement'], locator: 'A faster safety stack, built for Skydive' },
+    ],
+    recommendedResources: [
+      { id: 'skydive-official-demo', title: 'Meet Skydive：产品演示', creator: 'OpenAI', series: 'OpenAI 官方产品公告', kind: 'article', url: 'https://openai.com/index/meet-skydive/', publishedAt: '2026-12-14', checkedAt: '2026-12-15', match: '读 How Skydive works 并查看同页产品演示，了解屏幕标注、语音与输入之间如何切换。', locator: 'Skydive product demo；How Skydive works', scopeNote: '以官方页面里的演示和文字为依据，未在个人电脑执行样例。' },
+    ],
+  },
   {
     id: 'gpt-6-2-astra-sol',
     date: '2026-11-17',

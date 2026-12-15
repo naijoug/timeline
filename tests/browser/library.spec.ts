@@ -74,3 +74,19 @@ test('changing density halfway through preserves the first visible record and or
   await expect(page.locator('.chronicle-year').first()).toBeInViewport();
   await expect(page.locator('.chronicle-year').first()).toHaveAttribute('id','year-1943');
 });
+
+
+test('spaced BCE with a keyword finds its event and gets back to the same search result', async ({ page }, info) => {
+  await page.goto('./');
+  const search = page.getByRole('searchbox', { name: '搜索全部主题' });
+  const query = '公元前 202 年 垓下';
+  await search.fill(query);
+  const hit = page.locator('#hit-china-history-events-gaixia');
+  await expect(hit).toBeVisible();
+  await page.screenshot({ path: info.outputPath('spaced-bce-search.png') });
+  await hit.click();
+  await expect(page).toHaveURL(/china-history\/events\/gaixia\//);
+  await page.getByRole('link', { name: '返回搜索结果', exact: true }).click();
+  await expect(search).toHaveValue(query);
+  await expect(hit).toBeFocused();
+});

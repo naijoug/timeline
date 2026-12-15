@@ -6,6 +6,7 @@ export const aiTimelines: TimelineDefinition[] = [
     description: '从思想与方法，到模型和任务型产品的精选阅读主线。',
     note: '编辑精选的阅读主线，串联思想、方法、模型与产品转折；不等于全部重大事件，也不自动汇总所有子时间线。',
     entries: [
+      { eventId: 'openai-skydive-rollout', importance: 'key', context: '从截图轮询转向直播画面下的实时桌面协作；仅限首批 macOS 席位，性能为指定基线的厂商报告。' },
       { eventId: 'minimax-h3-image-weights', importance: 'key', context: '图像生成与编辑权重已公开；原帖UTC日期、博客日期、社区许可与厂商速度报告分开。' },
       { eventId: 'muse-ember-release', importance: 'key', context: '高效模型与Wonder定位分开；长上下文价格阈值、API模式与权重状态逐项核对。' },
       { eventId: 'seedream-5-5-release', importance: 'key', context: '透明素材与连续编辑属于厂商演示；产品逐步上线，5.5 Pro仍为后续计划。' },
@@ -291,6 +292,7 @@ export const aiTimelines: TimelineDefinition[] = [
     description: '面向任务执行的 Agent 产品、开源工具与功能演进。',
     note: '研究预览、公开测试、正式开放保留各自阶段；不是所有对话产品或 Agent 研究论文的合集。ChatGPT 2022 首发不视为 Agent 产品发布。',
     entries: [
+      { eventId: 'openai-skydive-rollout', importance: 'key', context: '从截图轮询转向直播画面下的实时桌面协作；仅限首批 macOS 席位，性能为指定基线的厂商报告。' },
       { eventId: 'deepseek-app-api-release', importance: 'supporting', context: '开发者会话编排基础设施，保留技术分类；不是新模型或终端 App 首发。' },
       {"eventId": "claude-meetings-beta", "importance": "supporting", "context": "Google Meet 的逐步 beta，不是 GA 或全量开放。"},
       { eventId: 'qwenwork-2-release', importance: 'key', context: '2.0.0版本汇总，协作与事件触发连接跨端任务；保留此前功能日期与远控权限边界。' },

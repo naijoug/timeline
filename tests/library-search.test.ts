@@ -55,3 +55,16 @@ test('model spelling, literal edition names and language punctuation remain dist
   assert.ok(lookup(data,'C++26').matches.some(hit => hit.title.includes('C++26')));
   assert.ok(lookup(data,'C#').matches.every(hit => !hit.title.includes('C++')));
 });
+
+
+test('spaced civil years can be combined with keywords without consuming model versions', async () => {
+  const index = await GET().json() as LibraryIndex;
+  for (const query of ['垓下 公元前 202 年', '公元前 202 年 垓下', '垓下 前 ２０２ 年', '垓下 公元前202年']) {
+    const result = lookup(index, query);
+    assert.equal(result.year, undefined, query);
+    assert.ok(result.matches.some(hit => hit.path.endsWith('/gaixia/')), query);
+    assert.ok(result.matches.every(hit => hit.start <= -202 && (hit.end ?? hit.start) >= -202), query);
+  }
+  assert.ok(!lookup(index, '垓下 公元 202 年').matches.some(hit => hit.path.endsWith('/gaixia/')));
+  assert.ok(lookup(index, 'GPT 2').matches.some(hit => hit.path === '/ai/events/gpt-2/'));
+});
