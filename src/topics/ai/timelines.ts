@@ -8,7 +8,7 @@ export const aiTimelines: TimelineDefinition[] = [
     entries: [
       { eventId: 'minimax-h3-image-weights', importance: 'key', context: '图像生成与编辑权重已公开；原帖UTC日期、博客日期、社区许可与厂商速度报告分开。' },
       { eventId: 'muse-ember-release', importance: 'key', context: '高效模型与Wonder定位分开；长上下文价格阈值、API模式与权重状态逐项核对。' },
-      { eventId: 'seed3d-3-0-release', importance: 'key', context: '多视角参考与部件精修进入创作产品，即梦上线与后续火山引擎 API 分开。' },
+      { eventId: 'seed3d-3-0-release', importance: 'key', context: '多视角参考与部件精修进入创作产品，即梦上线、Studio CLI 白名单与后续通用 API 分开。' },
       { eventId: 'seedream-5-5-release', importance: 'key', context: '透明素材与连续编辑属于厂商演示；产品逐步上线，5.5 Pro仍为后续计划。' },
       { eventId: 'claude-fable-mythos-5-2', importance: 'key', context: '同一底层模型的能力与成本升级；Fable广泛上线，Mythos验证项目准入，厂商评测不等于独立实测。' },
       { eventId: 'qwenwork-2-release', importance: 'key', context: '2.0.0版本汇总，协作与事件触发连接跨端任务；保留此前功能日期与远控权限边界。' },
@@ -81,7 +81,7 @@ export const aiTimelines: TimelineDefinition[] = [
       { eventId: 'gemini-4-carbon-wider-access', importance: 'supporting', context: '10月28日受限公告之后的访问阶段：付费API与Ultra逐步上线，研究与网络防御仍有资格限制。' },
       { eventId: 'gemini-robotics-25-partner-rollout', importance: 'supporting', context: 'VLA动作模型向机器人伙伴投放；与ER高层推理及云公开预览分开，不代表公开API或权重。' },
       { eventId: 'muse-ember-release', importance: 'key', context: '高效模型与Wonder定位分开；长上下文价格阈值、API模式与权重状态逐项核对。' },
-      { eventId: 'seed3d-3-0-release', importance: 'key', context: '多视角参考与部件精修进入创作产品，即梦上线与后续火山引擎 API 分开。' },
+      { eventId: 'seed3d-3-0-release', importance: 'key', context: '多视角参考与部件精修进入创作产品，即梦上线、Studio CLI 白名单与后续通用 API 分开。' },
       { eventId: 'seedream-5-5-release', importance: 'key', context: '透明素材与连续编辑属于厂商演示；产品逐步上线，5.5 Pro仍为后续计划。' },
       { eventId: 'claude-fable-mythos-5-2', importance: 'key', context: '同一底层模型的能力与成本升级；Fable广泛上线，Mythos验证项目准入，厂商评测不等于独立实测。' },
       { eventId: 'nvidia-groot2-research', importance: 'supporting', context: '世界动作模型研究公告，联合预测视频与动作；代码计划12月提供，权重与许可未核验。' },
