@@ -20,7 +20,28 @@ const metaUniversalBrainHfUrl = 'https://huggingface.co/facebook/universal-brain
 const geminiTranscribe1BlogUrl = 'https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/';
 const geminiTranscribe1CardUrl = 'https://deepmind.google/models/model-cards/gemini-transcribe-1/';
 
+const livoiceCard = 'https://huggingface.co/tencent/LIVoice-Simul-4B';
+const livoiceRevision = 'f06809360da60768f3f6fc252ba06efaff371f47';
+const livoiceRepo = 'https://github.com/Tencent/LIVoice-Simul';
+const livoiceReport = `${livoiceRepo}/blob/${livoiceRevision}/docs/LIVoice-Simul_Technical_Report.pdf`;
+
 export const aiBatch202612Sources: Source[] = [
+  {
+    id: 'livoice-simul-4b-card', title: 'LIVoice-Simul-4B', publisher: '腾讯 · Hugging Face',
+    url: livoiceCard, type: '官方文档', checkedAt: '2026-12-16',
+    locator: '门控提示；Supported Languages and Directions；Evaluation；License',
+    version: '模型卡版本 320d1a026829f1296b85879c106fd808f31384db；文件元数据可见，未申请访问或下载。',
+  },
+  {
+    id: 'livoice-simul-code', title: 'LIVoice-Simul · inference and deployment', publisher: '腾讯 · GitHub',
+    url: `${livoiceRepo}/tree/${livoiceRevision}`, type: '官方文档', checkedAt: '2026-12-16',
+    locator: '实时 WebSocket 推理；许可证及第三方组件说明', version: livoiceRevision,
+  },
+  {
+    id: 'livoice-simul-report-publish', title: 'LIVoice-Simul · technical report documentation update', publisher: '腾讯 · GitHub',
+    url: `${livoiceRepo}/commit/${livoiceRevision}`, type: '官方文档', publishedAt: '2026-12-15', checkedAt: '2026-12-16',
+    locator: '12 月 15 日 11:42:47 UTC 的文档提交；以该日期记录报告入口，不推定首次开放时刻。',
+  },
   {
     id: 'gpt62-astra-sol-announcement',
     title: 'Introducing GPT-6.2 Astra and Sol',
@@ -192,6 +213,35 @@ export const aiBatch202612Sources: Source[] = [
 ];
 
 export const aiBatch202612Events: TimelineEvent[] = [
+  {
+    id: 'tencent-livoice-simul-4b',
+    date: '2026-12-15',
+    dateLabel: '2026年12月15日（官方技术报告入口更新日）',
+    title: '腾讯 LIVoice-Simul：端到端流式语音同传',
+    subtitle: '四种语言、十个翻译方向 · 推理代码公开，权重需同意访问条件',
+    company: '腾讯', kind: '模型资料公开', tracks: ['models'], entityIds: [], milestone: false,
+    summary: '腾讯公开 LIVoice-Simul 的流式推理代码与技术报告入口。已列出的 4B 合并权重支持中、英、日、韩四种语言中的五对语言，能随音频输入逐步生成译文与 24 kHz 语音。',
+    significance: '编辑解读：这个方案把何时输出译文和何时开始说话放在同一条流式链路中。公开部署代码让开发者能检查音频分块及单会话资源需求，但不等于已验证生产延迟或规模。',
+    limitation: '权重仓库设置访问门槛，文件可见不等于可匿名下载。未核实托管 API、独立 0.6B 权重下载或本站实测；材料标注 Apache-2.0 并另列欧盟使用说明及第三方条款。',
+    sourceIds: ['livoice-simul-4b-card', 'livoice-simul-code', 'livoice-simul-report-publish'],
+    tags: ['语音到语音', '同声传译', '流式推理', '权重访问受限'],
+    change: {
+      baseline: '对照此前腾讯 Hy-SimulMT 中英同传及外接 TTS 方案；不主张本项目是同一模型的升级或性能可直接对比。',
+      baselineEventId: 'hy-simulmt-open-weights',
+      improvements: ['以音频分块输入，增量生成译文和 24 kHz 语音', '支持五对语言的十个方向，不含日↔韩', '提供可自行部署的实时 WebSocket 服务'],
+      tradeoffs: '默认 1,920 ms 是输入分块长度，不是首段语音延迟。厂商评测的本地延迟与对照云服务端到端延迟不完全等价。',
+      evidence: '厂商报告', sourceIds: ['livoice-simul-4b-card', 'livoice-simul-code'],
+    },
+    details: [
+      { label: '时间与获取：报告入口、代码与权重分开', text: 'Hugging Face 仓库元数据显示 12 月 14 日创建，12 月 15 日模型卡版本下的文件目录列有三个 safetensors 分片；权重下载要接受访问条件。12 月 15 日另有 GitHub 文档提交加入技术报告入口，因此本条以该日标记，不把仓库创建时间当作无条件开放或产品上线。', sourceIds: ['livoice-simul-4b-card', 'livoice-simul-report-publish'], locator: '公开模型元数据；GitHub 技术报告入口提交' },
+      { label: '范围：4B 是理解模块，不是整套模型参数', text: '模型卡将 4B 指向 Thinker，整套合并权重还包括音频编码与语音生成等组件。五对语言为中英、中日、中韩、英日和英韩，均双向；没有日语和韩语直接互译。论文标题提及 0.6B，但不代表本次已发布独立 0.6B 权重。', sourceIds: ['livoice-simul-4b-card', 'livoice-simul-code'], locator: 'Model Description; Supported Language Directions; technical report abstract' },
+      { label: '厂商评测：本地计算与云端端到端口径不一致', text: '腾讯在 FLEURS 的十个方向汇报翻译质量及首音指标，并说明本地测试与云服务的网络、服务器耗时口径不同；不能据此断言生产环境延迟胜过其他产品。参考部署为一块支持 BF16 的 NVIDIA GPU 服务一个会话，不是并发容量测试。', sourceIds: ['livoice-simul-4b-card', 'livoice-simul-code'], locator: 'Evaluation; Real-Time Service' },
+      { label: '编辑分析：先量首音，再量长期滞后', text: '在会议或直播中，开场先听到一句不代表之后跟得上。选型时宜对同一音源、设备和网络分别记首段可听译音、长句中的累积滞后、断句遗漏和静默；想保留说话人音色时还要单独评估授权与误识别影响。', editorial: true, sourceIds: ['livoice-simul-4b-card', 'livoice-simul-code'], locator: '编辑归纳，依据报告的首音与 GAP 定义及官方部署边界' },
+    ],
+    recommendedResources: [
+      { id: 'livoice-simul-report-reading', title: 'LIVoice-Simul Technical Report', creator: '腾讯 LIVoice-Simul 团队', series: 'GitHub · 官方技术报告', kind: 'article', url: livoiceReport, publishedAt: '2026-12-15', checkedAt: '2026-12-16', match: '与模型卡的 FLEURS 表、首音测量说明对读，分辨输入分块长度、首音与持续同传滞后。', scopeNote: '已核对摘要和首音／连续性评测定义，未独立复测；不把报告中的小尺寸变体当作已可独立下载。', locator: 'Abstract; FluentS2STBench and Grammar-Aware Pause Score (GAP)' },
+    ],
+  },
   {
     id: 'gpt-6-2-astra-sol',
     date: '2026-11-17',

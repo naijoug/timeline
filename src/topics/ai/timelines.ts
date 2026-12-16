@@ -277,6 +277,7 @@ export const aiTimelines: TimelineDefinition[] = [
       {"eventId": "nanbeige43-33b-weights", "importance": "supporting"},
       {"eventId": "seed-recycler-research", "importance": "supporting"},
       {"eventId": "hy-simulmt-open-weights", "importance": "supporting"},
+      {"eventId": "tencent-livoice-simul-4b", "importance": "supporting", "context": "语音流式直出；代码公开，权重访问有门槛。"},
       {"eventId": "openai-gpt-6-1-terra", "importance": "supporting"},
       {"eventId": "gemini-robotics-er2-cloud-preview", "importance": "supporting"},
       {"eventId": "genie-4-research-preview", "importance": "supporting"},
