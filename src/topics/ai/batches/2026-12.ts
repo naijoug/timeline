@@ -22,6 +22,34 @@ const geminiTranscribe1CardUrl = 'https://deepmind.google/models/model-cards/gem
 
 export const aiBatch202612Sources: Source[] = [
   {
+    id: 'gemini-decision-2-announcement',
+    title: 'Gemini Decision 2: A frontier decision model',
+    publisher: 'Google DeepMind · Felix Yu、Sarah McCarthy',
+    url: 'https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/',
+    type: '官方公告',
+    publishedAt: '2026-12-15',
+    checkedAt: '2026-12-16',
+    locator: '首段、Faster and more accurate 与 Early Access 案例',
+  },
+  {
+    id: 'gemini-decision-2-cloud-docs',
+    title: 'Gemini Decision 2 | Gemini platform',
+    publisher: 'Google Cloud',
+    url: 'https://docs.cloud.google.com/gemini/platform/models/gemini/decision',
+    type: '官方文档',
+    checkedAt: '2026-12-16',
+    locator: 'Preview、计费口径、Token limits、Capabilities',
+  },
+  {
+    id: 'gemini-decisions-api-cloud-overview',
+    title: 'Decisions API overview',
+    publisher: 'Google Cloud',
+    url: 'https://docs.cloud.google.com/gemini/platform/models/capabilities/decisions',
+    type: '官方文档',
+    checkedAt: '2026-12-16',
+    locator: 'Single-pass question batching、Preview limitations 与 Data handling',
+  },
+  {
     id: 'gpt62-astra-sol-announcement',
     title: 'Introducing GPT-6.2 Astra and Sol',
     publisher: 'OpenAI',
@@ -192,6 +220,68 @@ export const aiBatch202612Sources: Source[] = [
 ];
 
 export const aiBatch202612Events: TimelineEvent[] = [
+  {
+    id: 'gemini-decision-2-release',
+    date: '2026-12-15',
+    dateLabel: '2026年12月15日（Google 官方公告日期）',
+    title: 'Google DeepMind 发布 Gemini Decision 2：多模态固定选项判定',
+    subtitle: '一份输入回答多道判定题 · 输出为概率 · 区分开发者入口和企业预览',
+    summary: 'Google DeepMind 发布 Gemini Decision 2。它根据文本、图片、音频、视频或 PDF，对事先给定的是非题、选择题或评分题返回选项概率，而非生成解释文本。Google 宣布 Google AI Studio 的 Gemini Decisions API 可用，Gemini for business 为公开预览；Google Cloud 技术文档仍标为 Preview。',
+    significance: '编辑分析：同一份材料要做多项分类时，预先定义选项可以省去每题重复上传与解析生成文本的步骤。真正影响能否上线的是本业务阈值下的误判和漏判，而不是单看概率数值或榜单名次。',
+    limitation: '此为托管接口，不是开放权重。Google Cloud 预览的已公布能力不包括批推理，单次提交多题不等于离线批处理。预览不承诺所标地区的数据驻留；没有调用真实账户，也未测延迟、准确率或费用。',
+    company: 'Google DeepMind',
+    kind: '模型发布',
+    tracks: ['models', 'products'],
+    entityIds: ['gemini'],
+    sourceIds: ['gemini-decision-2-announcement', 'gemini-decision-2-cloud-docs', 'gemini-decisions-api-cloud-overview'],
+    tags: ['Gemini', '决策模型', '多模态', '概率校准', 'API'],
+    milestone: true,
+    change: {
+      baseline: 'Gemini Decision 1',
+      improvements: [
+        'Google 报告在原生多模态和长上下文判定中提高准确率，并降低端到端延迟。',
+        '每百万输入 token 的公告价格仍为 0.10 美元；不收输出 token 费。',
+      ],
+      tradeoffs: '固定选项判定不提供开放式解释；托管预览的能力与数据管理约束仍需单独审核。',
+      evidence: '厂商报告',
+      sourceIds: ['gemini-decision-2-announcement', 'gemini-decision-2-cloud-docs'],
+    },
+    details: [
+      {
+        label: '请求与定价：多题共享同一输入',
+        text: 'Google Cloud 文档列出每请求 1 到 1,000 道题、输入上限 262,144 token，账单统计共享材料和所有题目的输入 token，不收输出 token 费用。Google 发布公告标价每百万输入 token 0.10 美元；不把此公告价格推广为所有配额档位的报价。',
+        sourceIds: ['gemini-decision-2-announcement', 'gemini-decision-2-cloud-docs'],
+        locator: '公告定价；模型文档的 Token limits 与计费说明',
+      },
+      {
+        label: '评测和预览：快，不等于任何任务都更准',
+        text: 'Google 引用 Artificial Analysis Decision Index 的 79 分，并报告 120 至 170 毫秒端到端延迟；这是公告引用的基准与延迟描述，不是服务承诺。预览期多模态派生数据的缓存另有规定，需在接入前核对实际数据路径和处理条件。',
+        sourceIds: ['gemini-decision-2-announcement', 'gemini-decisions-api-cloud-overview'],
+        locator: 'Faster and more accurate；Preview limits and data handling',
+      },
+      {
+        label: '编辑分析：先找低置信案例，而不直接自动判定',
+        text: '可先用人工标注的反例评估首选与次选概率接近、素材不齐或多题互相矛盾时的误判。高成本或可逆性低的动作保留人工复核，不把选项概率当成对事实的证明。',
+        editorial: true,
+        sourceIds: ['gemini-decisions-api-cloud-overview'],
+        locator: 'Calibrated probability distributions',
+      },
+    ],
+    recommendedResources: [
+      {
+        id: 'gemini-decisions-api-cloud-reading',
+        title: 'Decisions API overview',
+        creator: 'Google Cloud',
+        series: 'Gemini platform 文档',
+        kind: 'article',
+        url: 'https://docs.cloud.google.com/gemini/platform/models/capabilities/decisions',
+        checkedAt: '2026-12-16',
+        match: '适合核对共享输入、题型、概率字段和预览期的数据处理限制。',
+        locator: 'Key capabilities；Question types and response fields；Preview limitations',
+        scopeNote: '核读公开技术文档，未调用账户或实测业务阈值。',
+      },
+    ],
+  },
   {
     id: 'gpt-6-2-astra-sol',
     date: '2026-11-17',

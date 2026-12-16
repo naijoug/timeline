@@ -11,16 +11,16 @@ import { validateCatalog } from '../src/core/validate';
 import { eventLane, isKeyEvent, chinaCompanies } from '../src/topics/ai/config';
 
 test('cumulative release data preserves Hy4, Kimi and GPT-6 Cyber nodes', () => {
-  assert.equal(events.length, 338);
-  assert.equal(sources.length, 452);
+  assert.equal(events.length, 339);
+  assert.equal(sources.length, 455);
   assert.equal(new Set(events.map(event => event.id)).size, events.length);
   assert.equal(new Set(sources.map(source => source.id)).size, sources.length);
   const models = timelineEvents(aiCatalog, ['ai-model-iterations']);
-  assert.equal(models.length, 209);
-  for (const id of ['tencent-hy4-release', 'kimi-k3-1-pro-weights-confirmed', 'gpt-6-cyber-restricted-release', 'ernie-5-5-flash-base', 'gemini-omni-1-2-flash-ga', 'openai-images-2-6-release', 'muse-ember-release', 'seedream-5-5-release']) {
+  assert.equal(models.length, 210);
+  for (const id of ['tencent-hy4-release', 'kimi-k3-1-pro-weights-confirmed', 'gpt-6-cyber-restricted-release', 'ernie-5-5-flash-base', 'gemini-omni-1-2-flash-ga', 'openai-images-2-6-release', 'muse-ember-release', 'seedream-5-5-release', 'gemini-decision-2-release']) {
     assert.equal(models.filter(event => event.id === id).length, 1);
   }
-  assert.equal(events.filter(event => eventLane(event) === 'models').length, 200);
+  assert.equal(events.filter(event => eventLane(event) === 'models').length, 201);
   assert.equal(events.filter(event => eventLane(event) === 'models' && chinaCompanies.has(event.company || '')).length, 81);
   for (const id of ['baidu-ernie-evolve-research', 'nvidia-groot2-research']) {
     assert.equal(events.filter(event => event.id === id).length, 1);
@@ -48,4 +48,15 @@ test('generated coverage preserves the distinction between Kimi announcement and
     assert.match(text, /不代表完整下载或推理验证/);
     assert.ok(!text.includes('完整权重计划于 11 月 4 日前发布，不记录为已经开放。'));
   }
+});
+
+test('Gemini Decision 2 distinguishes fixed options and preview availability from GA', () => {
+  const decision = events.find(event => event.id === 'gemini-decision-2-release');
+  assert.ok(decision);
+  assert.equal(decision.date, '2026-12-15');
+  assert.match(decision.summary, /选项概率/);
+  assert.match(decision.summary, /企业|Gemini for business/);
+  assert.match(decision.limitation, /预览不承诺/);
+  assert.ok(decision.details?.some(section => section.editorial));
+  assert.ok(decision.sourceIds.includes('gemini-decisions-api-cloud-overview'));
 });
