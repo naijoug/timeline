@@ -9,7 +9,9 @@ export default defineConfig({
   // Keep the existing acceptance deadlines and complete dual-viewport coverage.
   globalTimeout: 420_000,
   expect: { timeout: 10_000 },
-  workers: 1,
+  // Test files use isolated contexts and per-test artifact paths. Keep local runs
+  // serial; use two workers on CI without changing deadlines or test selection.
+  workers: process.env.CI ? 2 : 1,
   retries: 0,
   reporter: [
     ['list'],
