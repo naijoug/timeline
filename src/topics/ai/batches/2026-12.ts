@@ -25,7 +25,23 @@ const livoiceRevision = 'f06809360da60768f3f6fc252ba06efaff371f47';
 const livoiceRepo = 'https://github.com/Tencent/LIVoice-Simul';
 const livoiceReport = `${livoiceRepo}/blob/${livoiceRevision}/docs/LIVoice-Simul_Technical_Report.pdf`;
 
+const seed22LaunchUrl = 'https://docs.volcengine.com/docs/ark/model-release-announcement?lang=zh';
+const seed22GuideUrl = 'https://docs.volcengine.com/docs/ark/coze-seed-2-2-turbo?lang=zh';
+const forceDec16Url = 'https://www.volcengine.com/event/force-2612';
+
+const muse2Research = 'https://research.meta.ai/blog/muse-video2-and-image2';
+const muse2News = 'https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/';
+const muse2VideoDocs = 'https://dev.meta.ai/docs/muse-video';
+const muse2ImageDocs = 'https://dev.meta.ai/docs/muse-image';
+
 export const aiBatch202612Sources: Source[] = [
+  { id: 'meta-muse2-research', title: 'Muse Video 2 and Muse Image 2', publisher: 'Meta AI Research', url: muse2Research, type: '官方公告', checkedAt: '2026-12-16', locator: '模型能力、创作者案例与 API 定价' },
+  { id: 'meta-muse2-product', title: 'Introducing Muse Image 2, Muse Video 2 and New AI Features', publisher: 'Meta Newsroom', url: muse2News, type: '官方公告', checkedAt: '2026-12-16', locator: '12 月 16 日公告及各产品入口' },
+  { id: 'meta-muse2-video-api', title: 'Muse Video — Meta Model API', publisher: 'Meta for Developers', url: muse2VideoDocs, type: '官方文档', checkedAt: '2026-12-16', locator: '异步生成、参考素材、续接及数据保留' },
+  { id: 'meta-muse2-image-api', title: 'Muse Image — Meta Model API', publisher: 'Meta for Developers', url: muse2ImageDocs, type: '官方文档', checkedAt: '2026-12-16', locator: '图像生成与编辑、模型 ID 及数据保留' },
+  { id: 'ark-seed22-release-log', title: '模型发布公告：Seed 2.2 Turbo 与 Coze 2.2 Turbo', publisher: '火山引擎 · 火山方舟', url: seed22LaunchUrl, type: '官方公告', checkedAt: '2026-12-16', locator: '2026 年 12 月发布记录；两个模型 ID 均标为新发布' },
+  { id: 'ark-seed22-coze-guide', title: 'Doubao-Seed-2.2-Turbo 与 Coze-2.2-Turbo 使用指南', publisher: '火山引擎 · 火山方舟', url: seed22GuideUrl, type: '官方文档', checkedAt: '2026-12-16', locator: '关键 API 参数、音频理解、图片理解；页面标注 12 月 16 日 21:04:18 更新，不是首次调用时间' },
+  { id: 'ark-force-2026-shanghai', title: '2026 火山引擎 FORCE 原动力大会 · 上海', publisher: '火山引擎', url: forceDec16Url, type: '官方公告', checkedAt: '2026-12-16', locator: '活动日程：12 月 16–18 日，上海世博中心；该页不是 API 开通证明' },
   { id: 'kling45-fal-release', title: 'Kling 4.5 on fal', publisher: 'fal · 托管平台', url: 'https://fal.ai/kling-4.5', type: '官方公告', publishedAt: '2026-12-14', checkedAt: '2026-12-16', locator: 'Kling 4.5 FAQ；渠道、时长、音轨和版本比较' },
   { id: 'kling45-fal-text', title: 'Kling 4.5 Preview Text to Video API', publisher: 'fal · API 文档', url: 'https://fal.ai/models/kling/v4.5-preview/text-to-video/api', type: '官方文档', checkedAt: '2026-12-16', locator: 'Input: duration、resolution；Output: draft_id、draft_expires_at' },
   { id: 'kling45-fal-image', title: 'Kling 4.5 Preview Image to Video API', publisher: 'fal · API 文档', url: 'https://fal.ai/models/kling/v4.5-preview/image-to-video/api', type: '官方文档', checkedAt: '2026-12-16', locator: 'Input: start_image_url、end_image_url；Output: draft_id' },
@@ -217,6 +233,56 @@ export const aiBatch202612Sources: Source[] = [
 ];
 
 export const aiBatch202612Events: TimelineEvent[] = [
+  {
+    id: 'meta-muse-video-image-2', date: '2026-12-16', dateLabel: '2026年12月16日（Meta 官方公告日）',
+    title: 'Meta 发布 Muse Video 2 与 Muse Image 2',
+    subtitle: '最长 30 秒带同步音频的视频镜头 · 视频异步任务 / 图像同步接口',
+    summary: 'Meta 同日公布 Muse Video 2 与 Muse Image 2，并给出 Meta Model API 接入文档。视频模型支持最长 30 秒的带音频单段视频；Muse 应用可以分场景生成、拼接和延长。图像模型通过独立接口生成或编辑图像。',
+    significance: '编辑解读：对创作团队，更有意义的是按镜头重做和拼接，而不是把多场景成片误算为一个长视频请求。集成时应分别核对异步任务、素材成本和数据保留政策。',
+    limitation: '托管 API 与应用功能，不是开放权重。应用可见性和 API 账户权限以实际入口为准；Meta 的创作者案例使用了其他工具，不能据此归因到单模型。本站未调用计费接口。',
+    company: 'Meta', kind: '模型发布', tracks: ['models'], entityIds: ['muse-models', 'muse'], milestone: true,
+    sourceIds: ['meta-muse2-research', 'meta-muse2-product', 'meta-muse2-video-api', 'meta-muse2-image-api'],
+    tags: ['视频生成', '图像生成', '创作工具', 'API'],
+    change: {
+      baseline: 'Meta 既有 Muse 创作产品与托管模型接入',
+      improvements: ['带同步音频的最长 30 秒视频单段，并可在 Muse 应用编排多个场景', '分别提供视频异步任务与图像同步生成、编辑接口'],
+      tradeoffs: '视频与图像的数据保留政策不同；多场景成片依赖应用编排，并非单任务承诺。',
+      evidence: '厂商报告', sourceIds: ['meta-muse2-research', 'meta-muse2-video-api', 'meta-muse2-image-api'],
+    },
+    details: [
+      { label: '应用编排与视频 API 的边界', text: 'muse-video-2.0 通过 /v1/videos 创建异步任务，再查询结果；支持图像、视频、音频参考或续接前一视频。最长 30 秒是单段能力；Muse 应用另有场景拼接和延长，不代表 API 一个任务即可生成任意长度影片。Instagram、Edits 和 WhatsApp 的相关入口各有不同，不能互相推断。', sourceIds: ['meta-muse2-video-api', 'meta-muse2-product'], locator: 'API 生成与续接；应用功能清单' },
+      { label: '图像接口与数据保留不同', text: 'muse-image-2.0 使用同步 Images 生成与编辑接口，编辑最多支持 10 张输入图。Meta 文档将图像接口列为支持零数据保留（ZDR），视频接口不在该范围；具体账号适用性须另核。研究公告标价为图像每张 0.01 美元，输入和输出视频按每秒 0.08 美元计，属于官方公示价格，未核验账单。', sourceIds: ['meta-muse2-image-api', 'meta-muse2-video-api', 'meta-muse2-research'], locator: '图像编辑参数、ZDR 与公告 API 标价' },
+    ],
+    recommendedResources: [{ id: 'meta-muse2-keepers', title: 'The Keepers of Odds and Ends', creator: 'Henry Daubrez', series: 'Meta AI Research 官方创作者案例', kind: 'article', url: muse2Research, publishedAt: '2026-12-16', checkedAt: '2026-12-16', match: '观察分镜、角色与风格如何贯穿成片，并对照视频接口的单段边界。', locator: '创作者案例：The Keepers of Odds and Ends', scopeNote: '官方稿包含案例，创作者使用了其他工具；不作为单模型独立测试。' }],
+  },
+  {
+    id: 'doubao-seed-22-turbo-ark',
+    date: '2026-12-16',
+    dateLabel: '2026年12月16日（FORCE 发布；方舟指南更新）',
+    title: '豆包 Seed 2.2 Turbo 与扣子 Coze 2.2 Turbo 进入火山方舟',
+    subtitle: '同列两款托管模型 · 音频理解 · 思考档位迁移',
+    company: '字节跳动', kind: '托管 API 发布', tracks: ['models'], entityIds: [], milestone: false,
+    summary: '火山方舟将豆包 Seed 2.2 Turbo 与扣子 Coze 2.2 Turbo 列为新发布模型。两款各有独立的 API 模型 ID，官方指南同时说明了音频理解及新的思考配置。',
+    significance: '编辑解读：选型时先看迁移成本。即使只改模型 ID，相同请求若省略思考档位，也未必与旧模型使用相同的推理配置。',
+    limitation: '这是火山方舟托管接口的发布记录，不是开放权重，也不代表所有账户或地区已开通；未用账户实调，未验证速度、费用或企业场景表现。音频理解指输入能力，不是原生音频输出。',
+    sourceIds: ['ark-seed22-release-log', 'ark-seed22-coze-guide', 'ark-force-2026-shanghai'],
+    tags: ['豆包', 'Seed 2.2 Turbo', 'Coze 2.2 Turbo', '火山方舟', '音频理解', 'Agent'],
+    change: {
+      baseline: '对照方舟同一指南的历史模型 API 参数，不以不同平台的榜单分数为基线。',
+      improvements: ['两款模型共用一份参数迁移指南', '提供音频输入理解', '以显式档位控制思考长度'],
+      tradeoffs: '默认为 high，关闭思考用 none；图片 detail 档位和上传限制也需重新检查。',
+      evidence: '厂商报告', sourceIds: ['ark-seed22-coze-guide'],
+    },
+    details: [
+      { label: '发布经过：同一场发布，两条方舟模型 ID', text: '12 月 16 日上海 FORCE 大会开幕，方舟 12 月发布记录分列 doubao-seed-2-2-turbo-261215 和 coze-2-2-turbo-261215，后者为 Coze 系列首款模型。指南在当晚更新；模型 ID 的版本后缀和文档更新时间都不等于首次可调用时刻。', sourceIds: ['ark-seed22-release-log', 'ark-seed22-coze-guide', 'ark-force-2026-shanghai'], locator: '官方活动日程、方舟发布列表及指南更新时间' },
+      { label: 'API 迁移：显式指定思考档位', text: '新指南列出 low、high、max，省略时默认为 high，none 关闭思考。Chat API 使用 reasoning_effort，Responses API 使用 reasoning.effort，Messages API 则使用 output_config.effort。旧请求的字段位置、兼容映射和图片 detail 默认值应分别核对。', sourceIds: ['ark-seed22-coze-guide'], locator: '关键 API 参数 / 调节思考长度 / 图片理解' },
+      { label: '能力与证据边界', text: '官方把 Seed 2.2 Turbo 面向通用 Agent、办公和知识工作，而 Coze 2.2 Turbo 面向企业开发和流程自动化。二者均有音频理解文档；部署吞吐、成本优势和客户案例是厂商陈述，不是本站对相同任务的独立实测。', sourceIds: ['ark-seed22-release-log', 'ark-seed22-coze-guide'], locator: '模型定位与音频理解' },
+      { label: '编辑分析：先测兼容，再比较效率', text: '用一组既有工单或办公任务，固定输入、工具和思考档位，检查工具参数、结果结构和重试；分开记录首响应、完成时间和总 token。默认档位变更后，不宜只拿旧账单与新账单直接同比。', editorial: true, sourceIds: ['ark-seed22-coze-guide'], locator: '根据官方参数差异提出验收建议，不是运行结果' },
+    ],
+    recommendedResources: [
+      { id: 'ark-seed22-parameter-migration', title: 'Doubao-Seed-2.2-Turbo 与 Coze-2.2-Turbo 使用指南', creator: '火山方舟文档团队', series: '火山引擎 · 火山方舟', kind: 'article', url: seed22GuideUrl, checkedAt: '2026-12-16', match: '直接对照三种 API 的思考字段，再看图片 detail 和音频输入限制。', scopeNote: '已核读真实文档；未执行带凭据或计费的请求。', locator: '关键 API 参数；模型使用说明' },
+    ],
+  },
   {
     id: 'kling-45-fal-preview',
     date: '2026-12-14',
