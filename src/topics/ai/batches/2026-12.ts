@@ -26,6 +26,10 @@ const livoiceRepo = 'https://github.com/Tencent/LIVoice-Simul';
 const livoiceReport = `${livoiceRepo}/blob/${livoiceRevision}/docs/LIVoice-Simul_Technical_Report.pdf`;
 
 export const aiBatch202612Sources: Source[] = [
+  { id: 'kling45-fal-release', title: 'Kling 4.5 on fal', publisher: 'fal · 托管平台', url: 'https://fal.ai/kling-4.5', type: '官方公告', publishedAt: '2026-12-14', checkedAt: '2026-12-16', locator: 'Kling 4.5 FAQ；渠道、时长、音轨和版本比较' },
+  { id: 'kling45-fal-text', title: 'Kling 4.5 Preview Text to Video API', publisher: 'fal · API 文档', url: 'https://fal.ai/models/kling/v4.5-preview/text-to-video/api', type: '官方文档', checkedAt: '2026-12-16', locator: 'Input: duration、resolution；Output: draft_id、draft_expires_at' },
+  { id: 'kling45-fal-image', title: 'Kling 4.5 Preview Image to Video API', publisher: 'fal · API 文档', url: 'https://fal.ai/models/kling/v4.5-preview/image-to-video/api', type: '官方文档', checkedAt: '2026-12-16', locator: 'Input: start_image_url、end_image_url；Output: draft_id' },
+  { id: 'kling45-fal-draft', title: 'Kling 4.5 Preview Draft to Video API', publisher: 'fal · API 文档', url: 'https://fal.ai/models/kling/v4.5-preview/draft-to-video/api', type: '官方文档', checkedAt: '2026-12-16', locator: 'Input: draft_id 须来自同一账户、未超过 14 天' },
   {
     id: 'livoice-simul-4b-card', title: 'LIVoice-Simul-4B', publisher: '腾讯 · Hugging Face',
     url: livoiceCard, type: '官方文档', checkedAt: '2026-12-16',
@@ -213,6 +217,34 @@ export const aiBatch202612Sources: Source[] = [
 ];
 
 export const aiBatch202612Events: TimelineEvent[] = [
+  {
+    id: 'kling-45-fal-preview',
+    date: '2026-12-14',
+    dateLabel: '2026年12月14日（fal 预览上架）',
+    title: '可灵 Kling 4.5：fal 上架视频生成预览',
+    subtitle: '3–45 秒 · 可先审 480p 草稿，再转 1080p',
+    company: '快手', kind: '合作平台 API 预览', tracks: ['models'], entityIds: [], milestone: false,
+    summary: 'fal 为可灵 Kling 4.5 Preview 提供文生视频、图生视频和草稿转成片三个托管 API。生成片段长度为 3–45 秒，文生和图生都可选择 1080p 输出或 480p 草稿。',
+    significance: '编辑解读：草稿生成与确认成片分成两次调用，给团队留下先审构图、节奏和镜头动作、再处理最终版本的机会。45 秒只是时长上限，不是质量指标。',
+    limitation: '这是 fal 的预览上架，不是快手全渠道正式发布。未核实可灵自有平台的开放范围或开放权重，也未运行付费生成、对比画质或测量节省金额。',
+    sourceIds: ['kling45-fal-release', 'kling45-fal-text', 'kling45-fal-image', 'kling45-fal-draft'],
+    tags: ['可灵', 'AI 视频', '草稿工作流', 'API 预览'],
+    change: {
+      baseline: 'fal 发布页的同平台 Kling 4.0 托管接口对照，不假定不同渠道规格相同。',
+      improvements: ['时长上限由 30 秒升至 45 秒', '480p 草稿与 1080p 成片分步提交'],
+      tradeoffs: '同账户草稿有 14 天有效期；4.0 的独立参考生成和视频编辑仍未进入这版预览。',
+      evidence: '厂商报告', sourceIds: ['kling45-fal-release', 'kling45-fal-draft'],
+    },
+    details: [
+      { label: '发布范围：fal 的托管接口，不代表全渠道 GA', text: 'fal 的发布页将预览上架记为 12 月 14 日，并列出三个接口。它将当前预览的单次时长上限列为 45 秒，较同平台 4.0 对照的 30 秒更长；4.0 有的独立参考生成和视频编辑接口并未纳入这次预览。', sourceIds: ['kling45-fal-release'], locator: '对照表及 Kling 4.5 FAQ' },
+      { label: '可核验的两步流程', text: '先以 480p 生成草稿；结果带 draft_id 及以毫秒 Unix 时间表示的 draft_expires_at。提交成片时，草稿标识须来自同一账户且不超过 14 天；通过独立接口返回 1080p 视频。草稿标识不是生成请求的队列 ID，也不是视频文件地址。', sourceIds: ['kling45-fal-text', 'kling45-fal-draft'], locator: 'Schema / Output；Draft to Video 输入与 Queue' },
+      { label: '输入边界与平台主张', text: '图生视频文档提供首帧与尾帧输入，但首尾帧控制不等同多参考图工作流。fal 展示长镜头和原生音轨示例，并宣称纹理及物理表现改善；这些示例不能证明草稿与成片逐帧一致。', sourceIds: ['kling45-fal-image', 'kling45-fal-release'], locator: 'Image API Schema；对照表及示例' },
+      { label: '编辑分析：把审稿通过绑定到具体草稿', text: '可把草稿标识、版本和到期时间放在同一条素材记录，避免审完上一版却送出下一版。验收时应对同一镜头并排核对关键物体、动作和音轨，再决定能否纳入常规交付。', editorial: true, sourceIds: ['kling45-fal-text', 'kling45-fal-draft'], locator: '编辑归纳，依据草稿标识及过期语义' },
+    ],
+    recommendedResources: [
+      { id: 'kling45-inspect-draft-api', title: 'Kling 4.5 Preview Draft to Video API', creator: 'fal', series: 'fal · API 文档', kind: 'article', url: 'https://fal.ai/models/kling/v4.5-preview/draft-to-video/api', checkedAt: '2026-12-16', match: '与文生视频输出字段对读，区分审稿视频文件和提交成片用的草稿标识。', scopeNote: '核对文档及平台示例，未实际提交生成或转换。', locator: 'Input Schema: draft_id' },
+    ],
+  },
   {
     id: 'tencent-livoice-simul-4b',
     date: '2026-12-15',

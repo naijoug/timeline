@@ -24,6 +24,7 @@ export const chinaCompanies = new Set([
   "MiniMax",
   "百度",
   "腾讯",
+  "快手",
   "字节跳动",
   "华为",
   "阶跃星辰",
