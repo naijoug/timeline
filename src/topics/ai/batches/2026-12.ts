@@ -25,7 +25,14 @@ const livoiceRevision = 'f06809360da60768f3f6fc252ba06efaff371f47';
 const livoiceRepo = 'https://github.com/Tencent/LIVoice-Simul';
 const livoiceReport = `${livoiceRepo}/blob/${livoiceRevision}/docs/LIVoice-Simul_Technical_Report.pdf`;
 
+const seed22LaunchUrl = 'https://docs.volcengine.com/docs/ark/model-release-announcement?lang=zh';
+const seed22GuideUrl = 'https://docs.volcengine.com/docs/ark/coze-seed-2-2-turbo?lang=zh';
+const forceDec16Url = 'https://www.volcengine.com/event/force-2612';
+
 export const aiBatch202612Sources: Source[] = [
+  { id: 'ark-seed22-release-log', title: '模型发布公告：Seed 2.2 Turbo 与 Coze 2.2 Turbo', publisher: '火山引擎 · 火山方舟', url: seed22LaunchUrl, type: '官方公告', checkedAt: '2026-12-16', locator: '2026 年 12 月发布记录；两个模型 ID 均标为新发布' },
+  { id: 'ark-seed22-coze-guide', title: 'Doubao-Seed-2.2-Turbo 与 Coze-2.2-Turbo 使用指南', publisher: '火山引擎 · 火山方舟', url: seed22GuideUrl, type: '官方文档', checkedAt: '2026-12-16', locator: '关键 API 参数、音频理解、图片理解；页面标注 12 月 16 日 21:04:18 更新，不是首次调用时间' },
+  { id: 'ark-force-2026-shanghai', title: '2026 火山引擎 FORCE 原动力大会 · 上海', publisher: '火山引擎', url: forceDec16Url, type: '官方公告', checkedAt: '2026-12-16', locator: '活动日程：12 月 16–18 日，上海世博中心；该页不是 API 开通证明' },
   { id: 'kling45-fal-release', title: 'Kling 4.5 on fal', publisher: 'fal · 托管平台', url: 'https://fal.ai/kling-4.5', type: '官方公告', publishedAt: '2026-12-14', checkedAt: '2026-12-16', locator: 'Kling 4.5 FAQ；渠道、时长、音轨和版本比较' },
   { id: 'kling45-fal-text', title: 'Kling 4.5 Preview Text to Video API', publisher: 'fal · API 文档', url: 'https://fal.ai/models/kling/v4.5-preview/text-to-video/api', type: '官方文档', checkedAt: '2026-12-16', locator: 'Input: duration、resolution；Output: draft_id、draft_expires_at' },
   { id: 'kling45-fal-image', title: 'Kling 4.5 Preview Image to Video API', publisher: 'fal · API 文档', url: 'https://fal.ai/models/kling/v4.5-preview/image-to-video/api', type: '官方文档', checkedAt: '2026-12-16', locator: 'Input: start_image_url、end_image_url；Output: draft_id' },
@@ -217,6 +224,34 @@ export const aiBatch202612Sources: Source[] = [
 ];
 
 export const aiBatch202612Events: TimelineEvent[] = [
+  {
+    id: 'doubao-seed-22-turbo-ark',
+    date: '2026-12-16',
+    dateLabel: '2026年12月16日（FORCE 发布；方舟指南更新）',
+    title: '豆包 Seed 2.2 Turbo 与扣子 Coze 2.2 Turbo 进入火山方舟',
+    subtitle: '同列两款托管模型 · 音频理解 · 思考档位迁移',
+    company: '字节跳动', kind: '托管 API 发布', tracks: ['models'], entityIds: [], milestone: false,
+    summary: '火山方舟将豆包 Seed 2.2 Turbo 与扣子 Coze 2.2 Turbo 列为新发布模型。两款各有独立的 API 模型 ID，官方指南同时说明了音频理解及新的思考配置。',
+    significance: '编辑解读：选型时先看迁移成本。即使只改模型 ID，相同请求若省略思考档位，也未必与旧模型使用相同的推理配置。',
+    limitation: '这是火山方舟托管接口的发布记录，不是开放权重，也不代表所有账户或地区已开通；未用账户实调，未验证速度、费用或企业场景表现。音频理解指输入能力，不是原生音频输出。',
+    sourceIds: ['ark-seed22-release-log', 'ark-seed22-coze-guide', 'ark-force-2026-shanghai'],
+    tags: ['豆包', 'Seed 2.2 Turbo', 'Coze 2.2 Turbo', '火山方舟', '音频理解', 'Agent'],
+    change: {
+      baseline: '对照方舟同一指南的历史模型 API 参数，不以不同平台的榜单分数为基线。',
+      improvements: ['两款模型共用一份参数迁移指南', '提供音频输入理解', '以显式档位控制思考长度'],
+      tradeoffs: '默认为 high，关闭思考用 none；图片 detail 档位和上传限制也需重新检查。',
+      evidence: '厂商报告', sourceIds: ['ark-seed22-coze-guide'],
+    },
+    details: [
+      { label: '发布经过：同一场发布，两条方舟模型 ID', text: '12 月 16 日上海 FORCE 大会开幕，方舟 12 月发布记录分列 doubao-seed-2-2-turbo-261215 和 coze-2-2-turbo-261215，后者为 Coze 系列首款模型。指南在当晚更新；模型 ID 的版本后缀和文档更新时间都不等于首次可调用时刻。', sourceIds: ['ark-seed22-release-log', 'ark-seed22-coze-guide', 'ark-force-2026-shanghai'], locator: '官方活动日程、方舟发布列表及指南更新时间' },
+      { label: 'API 迁移：显式指定思考档位', text: '新指南列出 low、high、max，省略时默认为 high，none 关闭思考。Chat API 使用 reasoning_effort，Responses API 使用 reasoning.effort，Messages API 则使用 output_config.effort。旧请求的字段位置、兼容映射和图片 detail 默认值应分别核对。', sourceIds: ['ark-seed22-coze-guide'], locator: '关键 API 参数 / 调节思考长度 / 图片理解' },
+      { label: '能力与证据边界', text: '官方把 Seed 2.2 Turbo 面向通用 Agent、办公和知识工作，而 Coze 2.2 Turbo 面向企业开发和流程自动化。二者均有音频理解文档；部署吞吐、成本优势和客户案例是厂商陈述，不是本站对相同任务的独立实测。', sourceIds: ['ark-seed22-release-log', 'ark-seed22-coze-guide'], locator: '模型定位与音频理解' },
+      { label: '编辑分析：先测兼容，再比较效率', text: '用一组既有工单或办公任务，固定输入、工具和思考档位，检查工具参数、结果结构和重试；分开记录首响应、完成时间和总 token。默认档位变更后，不宜只拿旧账单与新账单直接同比。', editorial: true, sourceIds: ['ark-seed22-coze-guide'], locator: '根据官方参数差异提出验收建议，不是运行结果' },
+    ],
+    recommendedResources: [
+      { id: 'ark-seed22-parameter-migration', title: 'Doubao-Seed-2.2-Turbo 与 Coze-2.2-Turbo 使用指南', creator: '火山方舟文档团队', series: '火山引擎 · 火山方舟', kind: 'article', url: seed22GuideUrl, checkedAt: '2026-12-16', match: '直接对照三种 API 的思考字段，再看图片 detail 和音频输入限制。', scopeNote: '已核读真实文档；未执行带凭据或计费的请求。', locator: '关键 API 参数；模型使用说明' },
+    ],
+  },
   {
     id: 'kling-45-fal-preview',
     date: '2026-12-14',

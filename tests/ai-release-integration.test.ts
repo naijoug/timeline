@@ -11,17 +11,17 @@ import { validateCatalog } from '../src/core/validate';
 import { eventLane, isKeyEvent, chinaCompanies } from '../src/topics/ai/config';
 
 test('cumulative release data preserves Hy4, Kimi and GPT-6 Cyber nodes', () => {
-  assert.equal(events.length, 340);
-  assert.equal(sources.length, 459);
+  assert.equal(events.length, 341);
+  assert.equal(sources.length, 462);
   assert.equal(new Set(events.map(event => event.id)).size, events.length);
   assert.equal(new Set(sources.map(source => source.id)).size, sources.length);
   const models = timelineEvents(aiCatalog, ['ai-model-iterations']);
-  assert.equal(models.length, 211);
+  assert.equal(models.length, 212);
   for (const id of ['tencent-hy4-release', 'kimi-k3-1-pro-weights-confirmed', 'gpt-6-cyber-restricted-release', 'ernie-5-5-flash-base', 'gemini-omni-1-2-flash-ga', 'openai-images-2-6-release', 'muse-ember-release', 'seedream-5-5-release']) {
     assert.equal(models.filter(event => event.id === id).length, 1);
   }
-  assert.equal(events.filter(event => eventLane(event) === 'models').length, 202);
-  assert.equal(events.filter(event => eventLane(event) === 'models' && chinaCompanies.has(event.company || '')).length, 83);
+  assert.equal(events.filter(event => eventLane(event) === 'models').length, 203);
+  assert.equal(events.filter(event => eventLane(event) === 'models' && chinaCompanies.has(event.company || '')).length, 84);
   for (const id of ['baidu-ernie-evolve-research', 'nvidia-groot2-research']) {
     assert.equal(events.filter(event => event.id === id).length, 1);
   }
@@ -58,4 +58,15 @@ test('Kling preview identifies the host and separates the draft from a final ren
   assert.ok(event.details!.some(detail => detail.text.includes('同一账户且不超过 14 天')));
   assert.ok(event.details!.some(detail => detail.editorial));
   assert.ok(sources.some(source => source.id === 'kling45-fal-draft' && source.url.endsWith('/draft-to-video/api')));
+});
+
+test('Seed 2.2 Turbo keeps the two Ark IDs and documents migration without claiming open weights', () => {
+  const event = timelineEvents(aiCatalog, ['ai-model-iterations']).find(item => item.id === 'doubao-seed-22-turbo-ark')!;
+  assert.equal(event.time.start.day, 16);
+  const raw = events.find(item => item.id === event.id)!;
+  assert.match(raw.limitation!, /不是开放权重/);
+  assert.match(raw.limitation!, /不是原生音频输出/);
+  assert.ok(raw.details?.some(row => row.text.includes('doubao-seed-2-2-turbo-261215') && row.text.includes('coze-2-2-turbo-261215')));
+  assert.ok(raw.details?.some(row => row.text.includes('默认为 high') && row.text.includes('output_config.effort')));
+  assert.ok(raw.details?.some(row => row.editorial));
 });

@@ -244,6 +244,7 @@ export const aiTimelines: TimelineDefinition[] = [
       {"eventId": "claude-fable-mythos-5", "importance": "supporting"},
       {"eventId": "glm-5-2", "importance": "supporting"},
       {"eventId": "seed-2-1", "importance": "supporting"},
+      { eventId: "doubao-seed-22-turbo-ark", importance: "supporting", context: "火山方舟托管 API；区分两款模型、音频输入和思考参数迁移。" },
       {"eventId": "sonnet-5", "importance": "supporting"},
       {"eventId": "grok-4-5", "importance": "supporting"},
       {"eventId": "seedream-5-pro", "importance": "supporting"},
