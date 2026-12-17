@@ -40,6 +40,9 @@ const geminiLiveCard = 'https://deepmind.google/models/model-cards/gemini-live-1
 const geminiDuplexCard = 'https://deepmind.google/models/model-cards/gemini-live-duplex-1/';
 
 export const aiBatch202612Sources: Source[] = [
+  { id: 'seed-world-ark-release', title: '火山方舟模型发布公告：Doubao-Seed-World-1.0', publisher: '火山引擎', url: 'https://docs.volcengine.com/docs/ark/model-release-announcement?lang=zh&model=doubao-seed-world-1-0-preview-261215&month=202612', type: '官方公告', checkedAt: '2026-12-17', locator: '202612；新发布（邀测）' },
+  { id: 'seed-world-ark-model-list', title: '火山方舟模型列表：世界生成能力（beta）', publisher: '火山引擎', url: 'https://docs.volcengine.com/docs/ark/model-list?lang=zh', type: '官方文档', checkedAt: '2026-12-17', locator: '世界生成能力（beta）；能力支持、输出规格与限流' },
+  { id: 'seed-world-ark-guide', title: 'Doubao-Seed-World-1.0 接入教程', publisher: '火山引擎', url: 'https://docs.volcengine.com/docs/ark/seed-world-1-0?lang=zh', type: '官方文档', checkedAt: '2026-12-17', locator: '核心概念；交互流程；输出产物' },
   { id: 'gemini-live-1-duplex-announcement', title: 'Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1', publisher: 'Google', url: geminiLiveAnnouncement, type: '官方公告', checkedAt: '2026-12-17', locator: 'Introducing Gemini Live 1 and Gemini Live Duplex 1；开发入口与移动端推送' },
   { id: 'gemini-live-interactions-reference', title: 'Live Interactions API', publisher: 'Google AI Studio', url: geminiLiveInteractions, type: '官方文档', checkedAt: '2026-12-17', locator: 'Supported models；Choose a transport；Limitations' },
   { id: 'gemini-live-1-model-card', title: 'Gemini Live 1 model card', publisher: 'Google DeepMind', url: geminiLiveCard, type: '官方文档', checkedAt: '2026-12-17', locator: '模型用途、评估及限制' },
@@ -242,6 +245,29 @@ export const aiBatch202612Sources: Source[] = [
 ];
 
 export const aiBatch202612Events: TimelineEvent[] = [
+  {
+    id: 'doubao-seed-world-10-ark-preview', date: '2026-12-16', dateLabel: '2026年12月16日（火山方舟发布列表更新日）',
+    title: '豆包 Seed-World 1.0 进入火山方舟邀测',
+    subtitle: '实时交互世界模型 · 单次最长 60 秒 · 导出视频与交互记录',
+    summary: '火山方舟在 12 月发布列表中将 Seed-World 1.0 标为邀测。开发文档支持从文本、首帧图或两者创建世界，再在会话中用键鼠、文本或拖拽改变画面。调用 API 需要申请权限，并非全量开放。',
+    significance: '编辑解读：比起一次性生成一段视频，这里新增的是用户操作可以改变后续画面。适合验证虚拟导览或互动叙事的短回合；若目标是把场景交给游戏引擎继续编辑，不能把会话录像或交互记录当作可编辑资产。',
+    limitation: '已核验的是官方托管邀测与文档所列交付物。未核验开放权重、实际获批账号、交互延迟、长程一致性或任意场景中的物理准确性。',
+    company: '字节跳动', kind: '托管 API 邀测', tracks: ['models'], entityIds: [], milestone: true,
+    sourceIds: ['seed-world-ark-release', 'seed-world-ark-model-list', 'seed-world-ark-guide'],
+    tags: ['豆包', 'Seed-World', '世界模型', '实时交互', '火山方舟', '邀测'],
+    change: {
+      baseline: '对照方舟面向视频成片的生成任务；不是同模型跑分基线。',
+      improvements: ['用户可在实时会话中操作并改变后续画面', '可在同一世界定义下发起独立新会话'],
+      tradeoffs: '单次会话最长 60 秒；交付物为视频与事件记录，不能据此宣称能导出可编辑的三维场景。',
+      evidence: '厂商报告', sourceIds: ['seed-world-ark-model-list', 'seed-world-ark-guide'],
+    },
+    details: [
+      { label: '发布口径：邀测，不是全量开放', text: '12 月 16 日更新的方舟发布列表将 doubao-seed-world-1-0-preview-261215 列为邀测，模型清单说明须通过客户经理申请。模型 ID 后缀不是首个账户开通时刻，这里仅记录可核查的文档日期。', sourceIds: ['seed-world-ark-release', 'seed-world-ark-model-list'], locator: '12 月发布公告、最近更新时间与模型列表说明' },
+      { label: '交互和导出是两件事', text: '创建世界时可输入文本和首帧图，进入会话后才有实时视频流，可通过键鼠、文字或拖拽调整。单次会话最长 60 秒，结束后文档列出 720p、16:9、24 fps 的 MP4 和 JSONL 交互记录；没有列出可编辑场景格式。', sourceIds: ['seed-world-ark-model-list', 'seed-world-ark-guide'], locator: '输出规格；世界与会话；交互流程' },
+      { label: '编辑分析：先比较同一起点下的两条路线', text: '可用同一初始世界创建两个独立会话，给不同操作，分别核对响应变化、物体连续性和录像与事件记录是否对应。单次展示只能说明这一回合，不足以证明普遍的物理或长期状态一致性。', editorial: true, sourceIds: ['seed-world-ark-guide'], locator: '基于独立会话和事件记录提出验收方法，未调用接口' },
+    ],
+    recommendedResources: [{ id: 'seed-world-ark-guide-reading', title: 'Doubao-Seed-World-1.0 接入教程', creator: '火山方舟文档团队', series: '火山引擎 · 火山方舟', kind: 'article', url: 'https://docs.volcengine.com/docs/ark/seed-world-1-0?lang=zh', checkedAt: '2026-12-17', match: '沿世界定义、实时会话和导出流程阅读，辨别交互入口与成片的差别。', scopeNote: '这是厂商文档，不是独立产品实测。', locator: '核心概念；输出产物' }],
+  },
   {
     id: 'gemini-live-1-duplex-1',
     date: '2026-12-16',

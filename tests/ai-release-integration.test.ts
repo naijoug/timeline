@@ -11,17 +11,17 @@ import { validateCatalog } from '../src/core/validate';
 import { eventLane, isKeyEvent, chinaCompanies } from '../src/topics/ai/config';
 
 test('cumulative release data preserves Hy4, Kimi and GPT-6 Cyber nodes', () => {
-  assert.equal(events.length, 343);
-  assert.equal(sources.length, 470);
+  assert.equal(events.length, 344);
+  assert.equal(sources.length, 473);
   assert.equal(new Set(events.map(event => event.id)).size, events.length);
   assert.equal(new Set(sources.map(source => source.id)).size, sources.length);
   const models = timelineEvents(aiCatalog, ['ai-model-iterations']);
-  assert.equal(models.length, 214);
+  assert.equal(models.length, 215);
   for (const id of ['tencent-hy4-release', 'kimi-k3-1-pro-weights-confirmed', 'gpt-6-cyber-restricted-release', 'ernie-5-5-flash-base', 'gemini-omni-1-2-flash-ga', 'openai-images-2-6-release', 'muse-ember-release', 'seedream-5-5-release']) {
     assert.equal(models.filter(event => event.id === id).length, 1);
   }
-  assert.equal(events.filter(event => eventLane(event) === 'models').length, 205);
-  assert.equal(events.filter(event => eventLane(event) === 'models' && chinaCompanies.has(event.company || '')).length, 84);
+  assert.equal(events.filter(event => eventLane(event) === 'models').length, 206);
+  assert.equal(events.filter(event => eventLane(event) === 'models' && chinaCompanies.has(event.company || '')).length, 85);
   for (const id of ['baidu-ernie-evolve-research', 'nvidia-groot2-research']) {
     assert.equal(events.filter(event => event.id === id).length, 1);
   }
@@ -92,6 +92,19 @@ test('Gemini Live release separates model, transport and mobile rollout', () => 
   assert.match(event.details![0].text, /移动端逐步上线|应用侧逐步推送/);
   assert.match(event.details![1].text, /BidiGenerateContent.*只支持 Live Interactions/);
   assert.match(event.limitation!, /非开放权重/);
+  for (const line of ['ai-milestones', 'ai-model-iterations']) {
+    assert.equal(timelineEvents(aiCatalog, [line], true).filter(item => item.id === id).length, 1);
+  }
+});
+
+test('Seed-World distinguishes invited API access, a live session, and recorded output', () => {
+  const id = 'doubao-seed-world-10-ark-preview';
+  const event = events.find(item => item.id === id)!;
+  assert.match(event.kind!, /邀测/);
+  assert.match(event.dateLabel!, /更新日/);
+  assert.match(event.details![0].text, /doubao-seed-world-1-0-preview-261215.*申请/);
+  assert.match(event.details![1].text, /60 秒.*MP4.*JSONL.*没有列出可编辑场景格式/);
+  assert.ok(event.details!.some(row => row.editorial));
   for (const line of ['ai-milestones', 'ai-model-iterations']) {
     assert.equal(timelineEvents(aiCatalog, [line], true).filter(item => item.id === id).length, 1);
   }
