@@ -39,7 +39,17 @@ const geminiLiveInteractions = 'https://aistudio.google.com/docs/live-api/live-i
 const geminiLiveCard = 'https://deepmind.google/models/model-cards/gemini-live-1/';
 const geminiDuplexCard = 'https://deepmind.google/models/model-cards/gemini-live-duplex-1/';
 
+const mistral5Flash = 'https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview';
+const mistral5Nano = 'https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview';
+const mistral5FlashRevision = 'bc99044e7a0f40f04f349437a65aa4d4677124fc';
+const mistral5NanoRevision = '9cd610c3f4de49ebdaed5ca745acee74757713d6';
+
 export const aiBatch202612Sources: Source[] = [
+  { id: 'mistral5-flash-lifecycle', title: 'Mistral 5 Flash — Model Lifecycle', publisher: 'Mistral AI', url: 'https://legal.mistral.ai/ai-governance/models/mistral-5-flash/', type: '官方文档', publishedAt: '2026-12-17', checkedAt: '2026-12-17', locator: 'Model Lifecycle：版本日期与 Active 状态；不是 API 正式开放证明' },
+  { id: 'mistral5-flash-weights', title: 'Mistral 5 Flash Preview — 模型卡与权重', publisher: 'Mistral AI · Hugging Face', url: `${mistral5Flash}/tree/${mistral5FlashRevision}`, type: '官方文档', checkedAt: '2026-12-17', locator: 'Specifications；模型卡与 13 个 safetensors 分片' },
+  { id: 'mistral5-nano-weights', title: 'Mistral 5 Nano Preview — 模型卡与权重', publisher: 'Mistral AI · Hugging Face', url: `${mistral5Nano}/tree/${mistral5NanoRevision}`, type: '官方文档', checkedAt: '2026-12-17', locator: 'Specifications；模型卡与 4 个 safetensors 分片' },
+  { id: 'mistral5-weight-license', title: 'Mistral 5 Ecosystem Open-Weight License', publisher: 'Mistral AI', url: `${mistral5Nano}/blob/${mistral5NanoRevision}/LICENSE.md`, type: '官方文档', checkedAt: '2026-12-17', locator: '第 2–3 条：独立许可条件与例外' },
+  { id: 'mistral5-hosted-index', title: 'OpenRouter API — Models catalog', publisher: 'OpenRouter · 托管平台', url: 'https://openrouter.ai/api/v1/models', type: '官方文档', checkedAt: '2026-12-17', locator: 'mistralai/mistral-5-flash 与 mistralai/mistral-5-nano；平台目录记录，不代表原厂 API 的 GA 状态' },
   { id: 'lyria-4-announcement', title: 'Lyria 4: Evolving music generation into co-production', publisher: 'Google · Lyria 团队', url: 'https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/', type: '官方公告', publishedAt: '2026-12-15', checkedAt: '2026-12-17', locator: 'A song plan；Availability across Google products；关于人声上传的脚注' },
   { id: 'lyria-4-developer-docs', title: 'Lyria 4 — Model documentation', publisher: 'Google AI Studio', url: 'https://aistudio.google.com/docs/models/lyria-4', type: '官方文档', checkedAt: '2026-12-17', locator: 'Key updates；纯器乐参考、生成和编辑方式、输出规格' },
   { id: 'lyria-4-deepmind-showcase', title: 'Lyria 4 — Creation and Editing', publisher: 'Google DeepMind', url: 'https://deepmind.google/models/lyria/', type: '官方文档', checkedAt: '2026-12-17', locator: 'Creation、Editing；Making a track with Mathame and Lyria 4 厂商演示入口' },
@@ -248,6 +258,28 @@ export const aiBatch202612Sources: Source[] = [
 ];
 
 export const aiBatch202612Events: TimelineEvent[] = [
+  {
+    id: 'mistral-5-flash-nano-preview', date: '2026-12-17', dateLabel: '2026年12月17日（Flash 官方生命周期日期；两款权重同日核见）',
+    title: 'Mistral 5 Flash 与 Nano 发布预览权重',
+    subtitle: '两档混合专家模型 · 百万上下文 · 自部署与托管 API 分开核对',
+    summary: 'Mistral 在官方 Hugging Face 组织公开 NemoChonk 系列两款预览权重。Flash 总参数 422.1B、激活 24.1B；Nano 总参数 95.2B、激活 6.7B。两者模型卡均列出文字和图像输入、文字输出，以及约 100 万 token 上下文。',
+    significance: '编辑解读：这次发布让团队可以在同一任务上比较两种自部署取舍，而不只是比较 API 单价。评估时应固定输入、推理档位和并发量，再看成功率、延迟与资源占用。',
+    limitation: '权重公开不等于采用无附加条件的 MIT 许可，也不等于原厂 API 已正式开放。核验文件列表与托管平台目录，未下载完整权重、运行推理或验证账号调用权限。',
+    company: 'Mistral AI', kind: '预览权重发布', tracks: ['models'], entityIds: [], milestone: true,
+    sourceIds: ['mistral5-flash-lifecycle', 'mistral5-flash-weights', 'mistral5-nano-weights', 'mistral5-weight-license', 'mistral5-hosted-index'],
+    tags: ['Mistral 5', 'NemoChonk', 'Flash', 'Nano', '开放权重', 'MoE', '多模态'],
+    change: {
+      baseline: '同日发布的 Flash 和 Nano 两档预览权重，不是同硬件、同负载的独立测评。',
+      improvements: ['两款均有实际权重分片，不只是模型名或计划', '模型卡列出文字与图像输入及可选推理档位'],
+      tradeoffs: 'Nano 的模型卡列出单张 H100 或 H200；Flash 列的是多卡配置。激活参数不等于显存占用，所列硬件不是百万 token、高并发下的容量保证。',
+      evidence: '厂商报告', sourceIds: ['mistral5-flash-weights', 'mistral5-nano-weights'],
+    },
+    details: [
+      { label: '模型卡与权重', text: '官方仓库分别列有 13 个 Flash 与 4 个 Nano 的 safetensors 分片。两个权重版本都标 Preview；Flash 在原厂生命周期页为 Active，这是版本状态，不代表每个产品入口都转为正式开放。', sourceIds: ['mistral5-flash-weights', 'mistral5-nano-weights', 'mistral5-flash-lifecycle'], locator: '固定修订的文件目录；Model Lifecycle' },
+      { label: '托管接入与自部署许可', text: 'OpenRouter 的公开模型目录列出两款对应 ID；没有实测调用，也不据此推定 Mistral 原厂 API 的发布阶段。自部署适用 Mistral 5 Ecosystem Open-Weight License；许可第 2–3 条明确列出部分使用方需要另行签约及相应例外。', sourceIds: ['mistral5-hosted-index', 'mistral5-weight-license'], locator: 'Models catalog；许可第 2–3 条' },
+      { label: '编辑分析：把选型落实到同一负载', text: '例如用一批带截图的文档解析任务，固定样本与输出格式，分别记录失败率、首字延迟与峰值显存。先用常见输入长度，再独立测试长上下文。模型卡的性能说法和推荐硬件不能替代这种实测。', editorial: true, sourceIds: ['mistral5-flash-weights', 'mistral5-nano-weights'], locator: 'Specifications；Evaluation' },
+    ],
+  },
   {
     id: 'lyria-4-music-co-production', date: '2026-12-15', dateLabel: '2026年12月15日（Google 官方公告日）',
     title: 'Google 发布 Lyria 4：音乐生成加入段落与分轨编辑',
