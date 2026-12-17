@@ -34,7 +34,16 @@ const muse2News = 'https://about.fb.com/news/2026/12/introducing-muse-image-2-mu
 const muse2VideoDocs = 'https://dev.meta.ai/docs/muse-video';
 const muse2ImageDocs = 'https://dev.meta.ai/docs/muse-image';
 
+const geminiLiveAnnouncement = 'https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/';
+const geminiLiveInteractions = 'https://aistudio.google.com/docs/live-api/live-interactions';
+const geminiLiveCard = 'https://deepmind.google/models/model-cards/gemini-live-1/';
+const geminiDuplexCard = 'https://deepmind.google/models/model-cards/gemini-live-duplex-1/';
+
 export const aiBatch202612Sources: Source[] = [
+  { id: 'gemini-live-1-duplex-announcement', title: 'Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1', publisher: 'Google', url: geminiLiveAnnouncement, type: '官方公告', checkedAt: '2026-12-17', locator: 'Introducing Gemini Live 1 and Gemini Live Duplex 1；开发入口与移动端推送' },
+  { id: 'gemini-live-interactions-reference', title: 'Live Interactions API', publisher: 'Google AI Studio', url: geminiLiveInteractions, type: '官方文档', checkedAt: '2026-12-17', locator: 'Supported models；Choose a transport；Limitations' },
+  { id: 'gemini-live-1-model-card', title: 'Gemini Live 1 model card', publisher: 'Google DeepMind', url: geminiLiveCard, type: '官方文档', checkedAt: '2026-12-17', locator: '模型用途、评估及限制' },
+  { id: 'gemini-live-duplex-1-model-card', title: 'Gemini Live Duplex 1 model card', publisher: 'Google DeepMind', url: geminiDuplexCard, type: '官方文档', checkedAt: '2026-12-17', locator: '全双工音视频、评估及限制' },
   { id: 'meta-muse2-research', title: 'Muse Video 2 and Muse Image 2', publisher: 'Meta AI Research', url: muse2Research, type: '官方公告', checkedAt: '2026-12-16', locator: '模型能力、创作者案例与 API 定价' },
   { id: 'meta-muse2-product', title: 'Introducing Muse Image 2, Muse Video 2 and New AI Features', publisher: 'Meta Newsroom', url: muse2News, type: '官方公告', checkedAt: '2026-12-16', locator: '12 月 16 日公告及各产品入口' },
   { id: 'meta-muse2-video-api', title: 'Muse Video — Meta Model API', publisher: 'Meta for Developers', url: muse2VideoDocs, type: '官方文档', checkedAt: '2026-12-16', locator: '异步生成、参考素材、续接及数据保留' },
@@ -233,6 +242,30 @@ export const aiBatch202612Sources: Source[] = [
 ];
 
 export const aiBatch202612Events: TimelineEvent[] = [
+  {
+    id: 'gemini-live-1-duplex-1',
+    date: '2026-12-16',
+    dateLabel: '2026年12月16日（Google 官方公告日）',
+    title: 'Google 发布 Gemini Live 1 和 Gemini Live Duplex 1',
+    subtitle: '轮流对话可打断，异于全双工并行听说 · 模型 GA 与接口 v1beta 分开',
+    summary: 'Google 同日发布两款同源的实时音视频对话模型。Gemini Live 1 保留可打断的轮流对话，Gemini Live Duplex 1 能在继续接收声音和画面时输出语音。两款均有 AI Studio 与开发者接入；Google 公告所说的移动端逐步上线指 Live 1。',
+    significance: '编辑解读：全双工改变的是互动方式，不只是把回答加快。对需要边演示边接收提示的产品，值得比较叠音时能否正确响应、是否会误插话、页面上的字幕如何收束。需要明确输入回合或保留旧接口的应用，不必仅为降低延迟改用 Duplex。',
+    limitation: '两款为托管模型，非开放权重。本条区分模型发布状态、接口版本和移动端接入；未调用模型，也未验证端到端延迟或不同语言表现。Google 不建议将 Duplex 用于常驻监听应用。',
+    company: 'Google', kind: '模型发布', tracks: ['models'], entityIds: ['gemini'], milestone: true,
+    sourceIds: ['gemini-live-1-duplex-announcement', 'gemini-live-interactions-reference', 'gemini-live-1-model-card', 'gemini-live-duplex-1-model-card'],
+    tags: ['Gemini', '实时语音', '音视频', '全双工', 'WebRTC', 'API'],
+    change: {
+      baseline: 'Gemini 4 Live 的实时音视频对话基础',
+      improvements: ['Live 1 保留可被用户打断的轮流对话和 BidiGenerateContent 兼容入口', 'Duplex 1 在语音输出期间持续处理音视频输入，面向重叠对话'],
+      tradeoffs: 'Duplex 仅走 Live Interactions；会话中不支持离散文本轮次，不能视作旧接口的无差别替换。',
+      evidence: '厂商报告', sourceIds: ['gemini-live-1-duplex-announcement', 'gemini-live-interactions-reference'],
+    },
+    details: [
+      { label: '接入状态：模型稳定不等于所有接口稳定', text: '开发文档标记 gemini-live-1 为 Stable / GA，gemini-live-duplex-1 在 v1beta 提供，两个模型均列有免费和付费接入。Live Interactions 的端点与 SDK 帮助方法本身仍在 v1beta；应用侧逐步推送的 Live 1 也不代表 Duplex 随之上线。', sourceIds: ['gemini-live-1-duplex-announcement', 'gemini-live-interactions-reference'], locator: '公告接入段；Supported models / Release status' },
+      { label: '交互差别：打断正在说话，与边听边说不是一回事', text: 'Live 1 可在轮流对话时被用户插话打断，既能用 Live Interactions 的 WebRTC 或 WebSocket，也保留 BidiGenerateContent。Duplex 1 在输出语音时继续处理输入，并根据上下文接话；只支持 Live Interactions，不接收会话中的独立文本轮次。两者均可在创建会话时用文本静默初始化历史。', sourceIds: ['gemini-live-interactions-reference', 'gemini-live-duplex-1-model-card'], locator: 'Supported models：Conversational paradigm、Supported transports、Input modalities' },
+    ],
+    recommendedResources: [{ id: 'gemini-live-duplex-reading', title: 'Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1', creator: 'Slav Petrov、Tara Sainath', series: 'Google 官方博客', kind: 'article', url: geminiLiveAnnouncement, publishedAt: '2026-12-16', checkedAt: '2026-12-17', match: '结合官方对话演示观察实时打断与双工叠音的差别，再对照开发文档核对哪些模型和协议可用。', locator: 'Gemini Live 1 与 Live Duplex 1 介绍与演示', scopeNote: '这是厂商发布与演示，不是独立性能测评。' }],
+  },
   {
     id: 'meta-muse-video-image-2', date: '2026-12-16', dateLabel: '2026年12月16日（Meta 官方公告日）',
     title: 'Meta 发布 Muse Video 2 与 Muse Image 2',
