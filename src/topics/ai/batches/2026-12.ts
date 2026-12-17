@@ -40,6 +40,9 @@ const geminiLiveCard = 'https://deepmind.google/models/model-cards/gemini-live-1
 const geminiDuplexCard = 'https://deepmind.google/models/model-cards/gemini-live-duplex-1/';
 
 export const aiBatch202612Sources: Source[] = [
+  { id: 'lyria-4-announcement', title: 'Lyria 4: Evolving music generation into co-production', publisher: 'Google · Lyria 团队', url: 'https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/', type: '官方公告', publishedAt: '2026-12-15', checkedAt: '2026-12-17', locator: 'A song plan；Availability across Google products；关于人声上传的脚注' },
+  { id: 'lyria-4-developer-docs', title: 'Lyria 4 — Model documentation', publisher: 'Google AI Studio', url: 'https://aistudio.google.com/docs/models/lyria-4', type: '官方文档', checkedAt: '2026-12-17', locator: 'Key updates；纯器乐参考、生成和编辑方式、输出规格' },
+  { id: 'lyria-4-deepmind-showcase', title: 'Lyria 4 — Creation and Editing', publisher: 'Google DeepMind', url: 'https://deepmind.google/models/lyria/', type: '官方文档', checkedAt: '2026-12-17', locator: 'Creation、Editing；Making a track with Mathame and Lyria 4 厂商演示入口' },
   { id: 'seed-world-ark-release', title: '火山方舟模型发布公告：Doubao-Seed-World-1.0', publisher: '火山引擎', url: 'https://docs.volcengine.com/docs/ark/model-release-announcement?lang=zh&model=doubao-seed-world-1-0-preview-261215&month=202612', type: '官方公告', checkedAt: '2026-12-17', locator: '202612；新发布（邀测）' },
   { id: 'seed-world-ark-model-list', title: '火山方舟模型列表：世界生成能力（beta）', publisher: '火山引擎', url: 'https://docs.volcengine.com/docs/ark/model-list?lang=zh', type: '官方文档', checkedAt: '2026-12-17', locator: '世界生成能力（beta）；能力支持、输出规格与限流' },
   { id: 'seed-world-ark-guide', title: 'Doubao-Seed-World-1.0 接入教程', publisher: '火山引擎', url: 'https://docs.volcengine.com/docs/ark/seed-world-1-0?lang=zh', type: '官方文档', checkedAt: '2026-12-17', locator: '核心概念；交互流程；输出产物' },
@@ -245,6 +248,29 @@ export const aiBatch202612Sources: Source[] = [
 ];
 
 export const aiBatch202612Events: TimelineEvent[] = [
+  {
+    id: 'lyria-4-music-co-production', date: '2026-12-15', dateLabel: '2026年12月15日（Google 官方公告日）',
+    title: 'Google 发布 Lyria 4：音乐生成加入段落与分轨编辑',
+    subtitle: '带时间戳的歌曲结构 · 纯器乐 API 参考 · 各产品分批开放',
+    summary: 'Google 公布 Lyria 4，将歌曲结构、歌词与音频生成连起来，可用时间段重做一段，也可逐次修改单条乐器分轨。公告列出 Flow Music、Gemini API 和 AI Studio；Gemini 应用面向符合条件的 Ultra 用户推送早期预览，企业 API 为私有预览。',
+    significance: '编辑解读：当一段副歌已经可用，只改桥段比重生成整曲更适合试多个版本；真正要检查的是段落接缝、其余段落是否保持、导出后能否继续剪辑。',
+    limitation: '这是托管模型，不是开放权重。API 目前只收纯器乐音频参考；人声参考、编辑与导出并非所有入口都有。未调用模型，也未验证分轨质量、用户资格、商业发布权或工程文件交付。',
+    company: 'Google', kind: '模型发布', tracks: ['models'], entityIds: [], milestone: true,
+    sourceIds: ['lyria-4-announcement', 'lyria-4-developer-docs', 'lyria-4-deepmind-showcase'],
+    tags: ['Lyria 4', 'Google DeepMind', 'AI 音乐', '分轨编辑', '音频', 'Gemini API'],
+    change: {
+      baseline: '对照只生成完整音轨、改动时需要另外重做的工作流；不是新旧模型同题评测。',
+      improvements: ['保留带时间戳的结构，可指定要修的段落', 'API 文档列出单次单分轨编辑，可添加、移除或替换'],
+      tradeoffs: '按已开放产品与账号区分；厂商所列音频与分轨不能证明所有入口支持完整 DAW 工程交付。',
+      evidence: '厂商报告', sourceIds: ['lyria-4-announcement', 'lyria-4-developer-docs'],
+    },
+    details: [
+      { label: '用时间轴约束编辑', text: 'Google 描述先整理速度、配器和歌词及其所属时间段，再生成约 45 秒至 5 分钟的 48 kHz 立体声音频。用户可指定需要重写的片段；开发文档的单分轨编辑一次处理一条。发布页所称尽量保留其他内容是厂商主张，密集混音里的极短编辑仍是其列出的限制。', sourceIds: ['lyria-4-announcement', 'lyria-4-developer-docs'], locator: '歌曲结构、段落／分轨、规格与限制' },
+      { label: '同名模型不等于同等入口', text: '公告列出 Flow Music、Gemini API 与 AI Studio；开发者文档只允许纯器乐参考，不能上传含人声的素材。Gemini 应用向符合条件的 Ultra 用户推送早期预览，编辑能力是后续安排。Gemini for business 经 API 私有预览。不能从这些状态推断所有账号、地区或功能均已开放。', sourceIds: ['lyria-4-announcement', 'lyria-4-developer-docs'], locator: 'Availability across Google products；公告脚注；Key updates' },
+      { label: '编辑分析：用同一首曲子验证改动范围', text: '保存一份基线，只改桥段或单条乐器分轨，分别比对改动两侧的节拍、段落起止和保留段的变化，再用导出音频做剪辑测试。即使示范可用，也不能据此认定每次编辑都不会带动整首曲子变化。', editorial: true, sourceIds: ['lyria-4-developer-docs', 'lyria-4-deepmind-showcase'], locator: '单分轨编辑；Editing 的局部与整体示例' },
+    ],
+    recommendedResources: [{ id: 'lyria-4-editing-examples', title: 'Lyria 4：Creation / Editing 音频示例', creator: 'Google DeepMind', series: 'Google DeepMind · Lyria 4', kind: 'article', url: 'https://deepmind.google/models/lyria/', checkedAt: '2026-12-17', match: '对照延长、局部补写和整曲改编，辨别哪个操作应影响整段音频。', scopeNote: '厂商策划的示例，不是独立实测；未验证外链视频可播放。', locator: 'Editing：Extend the take；Fill in the details；Remix and reimagine' }],
+  },
   {
     id: 'doubao-seed-world-10-ark-preview', date: '2026-12-16', dateLabel: '2026年12月16日（火山方舟发布列表更新日）',
     title: '豆包 Seed-World 1.0 进入火山方舟邀测',
