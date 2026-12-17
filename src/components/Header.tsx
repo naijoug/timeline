@@ -1,7 +1,7 @@
 import TopicIcon from './TopicIcon';
 import { sitePath } from '../lib/paths';
 import { topics } from '../core/topics';
-import { canUseParentHistoryBack, canUseTimelineHistoryBack, safeTimelineReturn, timelineReadingReturn } from '../core/mobile-navigation';
+import { canUseParentHistoryBack } from '../core/mobile-navigation';
 import { LibraryBig, CalendarDays, Search, X, Grid2X2, Info, ArrowLeft, PanelTopClose, PanelTopOpen, Menu } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import '../styles/navigation.css';
@@ -21,20 +21,11 @@ export default function Header({ query, onQuery, active = 'timeline', topicTitle
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
-  const [backHref, setBackHref] = useState(screen === 'record' && active !== 'about' ? sitePath(topicPath) : sitePath(parentPath || '/'));
-  const recordBackLabel = backHref.includes('#hit-') ? '返回搜索结果' : '返回时间线';
+  const recordBack = screen === 'record' && active !== 'about';
+  const backHref = sitePath(recordBack ? topicPath : parentPath || '/');
   const hasTopicSearch = topicPath !== '/' && topicPath !== '/years/';
   const currentTopic = topics.find(t => t.path === topicPath);
   const mobileTitle = active === 'about' ? '关于 timeline' : screen === 'home' ? '探索时间线' : screen === 'record' ? '事件详情' : currentTopic?.title || topicTitle;
-  const resolveBackHref = () => {
-    if (screen !== 'record' || active === 'about') return sitePath(parentPath || '/');
-    const prefix = sitePath(topicPath);
-    let value = new URLSearchParams(location.search).get('return');
-    if (!value && safeTimelineReturn(document.referrer, location.origin, prefix)) { try { value = sessionStorage.getItem('timeline-return'); } catch { /* The topic link still works. */ } }
-    const destination = safeTimelineReturn(value, location.origin, prefix);
-    return destination ? timelineReadingReturn(destination) : prefix;
-  };
-  useEffect(() => { setBackHref(resolveBackHref()); }, [screen, topicPath, active, parentPath]);
   const openSearch = () => {
     setSearchOpen(true);
     requestAnimationFrame(() => input.current?.focus({ preventScroll: true }));
@@ -123,22 +114,12 @@ export default function Header({ query, onQuery, active = 'timeline', topicTitle
     </aside>
     <header ref={header} className="atlas-header library-header" data-search-open={searchOpen || undefined}>
       <button ref={desktopMenu} type="button" className="header-sidebar-toggle" onClick={toggle} aria-label={collapsed ? '展开导航文字' : '精简导航'} aria-expanded={!collapsed} aria-controls="topic-sidebar" title={collapsed ? '展开导航文字' : '精简导航'}>{collapsed ? <PanelTopOpen size={20} /> : <PanelTopClose size={20} />}</button>
-      {screen !== 'home' && <a className="mobile-app-back" href={backHref} aria-label={screen === 'record' && active !== 'about' ? recordBackLabel : parentPath ? '返回上级时间线' : '返回首页'} onClick={event => {
-        // Recheck at activation as well as hydration, without guessing browser history.
-        const destination = resolveBackHref();
-        event.currentTarget.href = destination;
-        setBackHref(destination);
+      {/* EventRecord enhances these two attributes independently of React hydration. */}
+      {screen !== 'home' && <a className="mobile-app-back" href={backHref} suppressHydrationWarning={recordBack} aria-label={recordBack ? '返回时间线' : parentPath ? '返回上级时间线' : '返回首页'} onClick={recordBack ? undefined : event => {
         if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
-        if (screen !== 'record' || active === 'about') {
-          if (!location.hash && canUseParentHistoryBack(destination, location.origin, document.referrer, history.length)) history.back();
-          else location.replace(destination);
-          return;
-        }
-        let savedPositionUrl: string | undefined;
-        try { savedPositionUrl = JSON.parse(sessionStorage.getItem('timeline-mobile-position') || 'null')?.url; } catch { /* Direct links use the safe topic destination. */ }
-        if (!location.hash && canUseTimelineHistoryBack(destination, location.origin, document.referrer, history.length, savedPositionUrl)) history.back();
-        else location.replace(destination);
+        if (!location.hash && canUseParentHistoryBack(backHref, location.origin, document.referrer, history.length)) history.back();
+        else location.replace(backHref);
       }}><ArrowLeft size={22} aria-hidden="true" /></a>}
       <span className="mobile-bar-title">{mobileTitle}</span>
       {screen === 'home' && <a href={sitePath('/')} className="phone-logo"><LibraryBig size={22} aria-hidden="true"/>timeline</a>}

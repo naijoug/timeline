@@ -72,12 +72,13 @@ test('mobile search stays out of the compact bar until explicitly opened', () =>
 });
 
 test('record Back validates destinations and avoids adding a detail-to-timeline history loop', () => {
-  assert.match(header, /safeTimelineReturn\(value, location\.origin, prefix\)/);
-  assert.match(header, /destination \? timelineReadingReturn\(destination\) : prefix/);
-  assert.match(header, /const destination = resolveBackHref\(\);\s*event\.currentTarget\.href = destination/);
-  assert.match(header, /event\.button !== 0 \|\| event\.metaKey \|\| event\.ctrlKey \|\| event\.shiftKey \|\| event\.altKey\) return/);
-  assert.match(header, /canUseTimelineHistoryBack\(destination, location\.origin, document\.referrer, history\.length, savedPositionUrl\)\) history\.back\(\)/);
-  assert.match(header, /else location\.replace\(destination\)/);
+  const record = source('src/components/timeline/EventRecord.astro');
+  assert.match(record, /safeTimelineReturn\(value, location\.origin, prefix\)/);
+  assert.match(record, /safe \? timelineReadingReturn\(safe\) : prefix/);
+  assert.match(record, /mobile\.href = destination/);
+  assert.match(record, /event\.button !== 0 \|\| event\.metaKey \|\| event\.ctrlKey \|\| event\.shiftKey \|\| event\.altKey\) return/);
+  assert.match(record, /canUseTimelineHistoryBack\(destination, location\.origin, document\.referrer, history\.length, savedPositionUrl\)\) history\.back\(\)/);
+  assert.match(record, /else location\.replace\(destination\)/);
 });
 
 test('the phone drawer remains above the scrim and the sticky header', () => {

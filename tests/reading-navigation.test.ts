@@ -87,12 +87,11 @@ test('topic app Back reuses a real Home entry, while direct links safely replace
   assert.equal(canUseParentHistoryBack('/timeline/',origin,'',3),false);
   assert.equal(canUseParentHistoryBack('/timeline/',origin,origin+'/timeline/',1),false);
   assert.equal(canUseParentHistoryBack('/timeline/',origin,origin+'/timeline/?event=old',3),false);
-  assert.match(source('src/components/Header.tsx'), /!value && safeTimelineReturn\(document.referrer/);
   assert.match(source('src/components/timeline/EventRecord.astro'), /!value && safeTimelineReturn\(document.referrer/);
 });
 
 test('app Back does not mistake an in-page hash entry for the originating timeline', () => {
-  for (const file of ['src/components/Header.tsx','src/components/timeline/EventRecord.astro']) assert.match(source(file), /!location\.hash && canUseTimelineHistoryBack/);
+  assert.match(source('src/components/timeline/EventRecord.astro'), /!location\.hash && canUseTimelineHistoryBack/);
   assert.match(source('src/components/Header.tsx'), /!location\.hash && canUseParentHistoryBack/);
 });
 

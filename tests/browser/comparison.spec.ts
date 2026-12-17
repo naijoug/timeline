@@ -112,3 +112,49 @@ test.describe('static version navigation', () => {
     await expect(page).toHaveURL(/go-122-loops\/$/);
   });
 });
+
+test('mobile record back preserves the comparison without waiting for Header', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  let pauseHeader = false;
+  let blocked = 0;
+  await page.route(/\/_astro\/Header\.[^/]+\.js$/, route => {
+    if (!pauseHeader) return route.continue();
+    blocked++;
+    return route.abort();
+  });
+
+  await page.goto('ai/?lines=ai-milestones,ai-model-iterations&view=compare&q=GPT-2');
+  await ready(page);
+  const event = page.locator('.comparison-shared #event-gpt-2 [data-event-id="gpt-2"]');
+  await event.click();
+  const related = page.locator('.evolution a').filter({ hasText: '完整权重开放' });
+  await expect(related).toHaveAttribute('href', /return=/);
+  pauseHeader = true;
+  await related.click();
+  await expect.poll(() => blocked).toBeGreaterThan(0);
+  const back = page.locator('.mobile-app-back');
+  const returnTo = new URL(page.url()).searchParams.get('return')!;
+  await expect(back).toHaveAttribute('href', returnTo);
+
+  pauseHeader = false;
+  await back.click();
+  await ready(page);
+  await expect(page).toHaveURL(/view=compare.*#event-gpt-2$/);
+  await expect(event).toBeFocused();
+});
+
+test('record enhancement retains a safe topic link when return is outside its approved scope', async ({ page, baseURL }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  const topic = new URL('ai/', baseURL).pathname;
+  for (const destination of [
+    'https://example.invalid/ai/?q=GPT-2',
+    new URL('writers/', baseURL).pathname,
+    new URL('years/2019/#year-2019', baseURL).pathname,
+  ]) {
+    await page.goto('ai/events/gpt-2/?' + new URLSearchParams({ return: destination }));
+    await expect(page.locator('.article-outline')).toBeAttached();
+    await expect(page.locator('.article-outline')).not.toHaveAttribute('hidden', '');
+    await expect(page.locator('.mobile-app-back')).toHaveAttribute('href', topic);
+    await expect(page.locator('#back-to-timeline')).toHaveAttribute('href', topic);
+  }
+});
