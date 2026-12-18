@@ -5,7 +5,7 @@ test('DeepSeek 1214 distinguishes stable API aliases and actual weights', async 
   const errors: string[] = [];
   page.on('pageerror', error => errors.push(error.message));
   const event = page.locator('[data-event-id="deepseek-v4-1-flash-1214"]');
-  await page.goto(`${base}/ai/?lines=all&all=1&q=1214`);
+  await page.goto(`${base}/ai/?lines=all&all=1&q=DeepSeek-V4.1-Flash-1214`);
   await page.locator('[data-timeline-ready="true"]').waitFor();
   await event.click();
   await expect(page.locator('h1')).toContainText('DeepSeek V4.1 Flash 更新至 1214');
@@ -25,7 +25,7 @@ test('DeepSeek 1214 distinguishes stable API aliases and actual weights', async 
   }
   await page.getByRole('link', { name: '返回时间线', exact: true }).click();
   await page.locator('[data-timeline-ready="true"]').waitFor();
-  await expect(page.locator('#current-topic-search input[name="q"]')).toHaveValue('1214');
+  await expect(page.locator('#current-topic-search input[name="q"]')).toHaveValue('DeepSeek-V4.1-Flash-1214');
   await expect(event).toBeFocused();
   expect(errors).toEqual([]);
 });

@@ -271,7 +271,7 @@ export const aiBatch202612Events: TimelineEvent[] = [
     limitation: '只核验官方路由说明、文件清单和许可，未调用付费 API，也未下载或运行整套权重。工具并行及长任务加速来自厂商报告，不是任意工作流的实测保证。',
     company: 'DeepSeek', kind: '模型更新', tracks: ['models'], entityIds: [], milestone: true,
     sourceIds: ['deepseek-1214-release', 'deepseek-1214-api', 'deepseek-1214-weights', 'deepseek-1214-license'],
-    tags: ['DeepSeek', 'Flash', '1214', '工具调用', '开放权重', 'MIT'],
+    tags: ['DeepSeek', 'Flash', 'DeepSeek-V4.1-Flash-1214', '1214', '工具调用', '开放权重', 'MIT'],
     change: {
       baseline: 'DeepSeek V4.1 Flash 1017', baselineEventId: 'deepseek-v4-1-flash-1017',
       improvements: ['同一 API 名称切换至 1214 版本，已有调用方式保持不变', '厂商报告：并行工具调用可减少相互独立任务的串行等待'],
