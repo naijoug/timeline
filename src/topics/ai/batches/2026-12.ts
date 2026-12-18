@@ -45,6 +45,10 @@ const mistral5FlashRevision = 'bc99044e7a0f40f04f349437a65aa4d4677124fc';
 const mistral5NanoRevision = '9cd610c3f4de49ebdaed5ca745acee74757713d6';
 
 export const aiBatch202612Sources: Source[] = [
+  { id: 'deepseek-1214-release', title: 'DeepSeek V4.1 Flash 进阶更新', publisher: 'DeepSeek', url: 'https://api-docs.deepseek.com/zh-cn/news/news261214/', type: '官方公告', publishedAt: '2026-12-14', checkedAt: '2026-12-18', locator: '版本更新、性能—耗时、网端与 API、权重入口' },
+  { id: 'deepseek-1214-api', title: 'DeepSeek API — 模型与定价', publisher: 'DeepSeek', url: 'https://api-docs.deepseek.com/quick_start/pricing/', type: '官方文档', checkedAt: '2026-12-18', locator: '型号对照表及脚注 1：deepseek-flash 和两个旧名均由 1214 提供服务' },
+  { id: 'deepseek-1214-weights', title: 'DeepSeek-V4.1-Flash-1214 — 官方权重文件', publisher: 'DeepSeek · Hugging Face', url: 'https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/tree/main', type: '官方文档', checkedAt: '2026-12-18', locator: '仓库文件列表：48 个 safetensors 分片、索引及许可证' },
+  { id: 'deepseek-1214-license', title: 'DeepSeek-V4.1-Flash-1214 — MIT License', publisher: 'DeepSeek · Hugging Face', url: 'https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/blob/main/LICENSE', type: '官方文档', checkedAt: '2026-12-18', locator: '许可证正文；与托管 API 条款分别核对' },
   { id: 'mistral5-flash-lifecycle', title: 'Mistral 5 Flash — Model Lifecycle', publisher: 'Mistral AI', url: 'https://legal.mistral.ai/ai-governance/models/mistral-5-flash/', type: '官方文档', publishedAt: '2026-12-17', checkedAt: '2026-12-17', locator: 'Model Lifecycle：版本日期与 Active 状态；不是 API 正式开放证明' },
   { id: 'mistral5-flash-weights', title: 'Mistral 5 Flash Preview — 模型卡与权重', publisher: 'Mistral AI · Hugging Face', url: `${mistral5Flash}/tree/${mistral5FlashRevision}`, type: '官方文档', checkedAt: '2026-12-17', locator: 'Specifications；模型卡与 13 个 safetensors 分片' },
   { id: 'mistral5-nano-weights', title: 'Mistral 5 Nano Preview — 模型卡与权重', publisher: 'Mistral AI · Hugging Face', url: `${mistral5Nano}/tree/${mistral5NanoRevision}`, type: '官方文档', checkedAt: '2026-12-17', locator: 'Specifications；模型卡与 4 个 safetensors 分片' },
@@ -258,6 +262,28 @@ export const aiBatch202612Sources: Source[] = [
 ];
 
 export const aiBatch202612Events: TimelineEvent[] = [
+  {
+    id: 'deepseek-v4-1-flash-1214', date: '2026-12-14', dateLabel: '2026年12月14日（DeepSeek 官方公告日）',
+    title: 'DeepSeek V4.1 Flash 更新至 1214',
+    subtitle: '沿用 API 名称 · 发布可自部署权重 · 长任务耗时为厂商评测',
+    summary: 'DeepSeek 将网页、App 和 API 切换到 V4.1-Flash-1214。公开 API 继续使用 deepseek-flash；官方模型仓库另行列出 48 个 safetensors 分片，目录约 510 GB，并附 MIT 许可证。',
+    significance: '编辑解读：模型名不变有利于不改代码升级，但也可能掩盖行为变化。需要稳定复现的团队应记录测评时对应的底层版本，不能仅凭相同的 API 名称推定前后结果可比。',
+    limitation: '只核验官方路由说明、文件清单和许可，未调用付费 API，也未下载或运行整套权重。工具并行及长任务加速来自厂商报告，不是任意工作流的实测保证。',
+    company: 'DeepSeek', kind: '模型更新', tracks: ['models'], entityIds: [], milestone: true,
+    sourceIds: ['deepseek-1214-release', 'deepseek-1214-api', 'deepseek-1214-weights', 'deepseek-1214-license'],
+    tags: ['DeepSeek', 'Flash', '1214', '工具调用', '开放权重', 'MIT'],
+    change: {
+      baseline: 'DeepSeek V4.1 Flash 1017', baselineEventId: 'deepseek-v4-1-flash-1017',
+      improvements: ['同一 API 名称切换至 1214 版本，已有调用方式保持不变', '厂商报告：并行工具调用可减少相互独立任务的串行等待'],
+      tradeoffs: '继续接受旧名不表示旧模型仍可选。厂商测评中的加速取决于任务、框架和工具行为，不能直接换算成生产延迟或成本。',
+      evidence: '厂商报告', sourceIds: ['deepseek-1214-release', 'deepseek-1214-api'],
+    },
+    details: [
+      { label: '入口与底层版本', text: '官方文档列出 deepseek-flash 当前对应 1214。deepseek-v4-flash 和 deepseek-v4-flash-vision-exp 也仍接受请求，但两个旧模型已退役，均由 1214 处理并按 Flash 计费。', sourceIds: ['deepseek-1214-release', 'deepseek-1214-api'], locator: '发布公告；模型表脚注 1' },
+      { label: '权重与许可', text: '官方目录列出 48 个 safetensors 分片及索引，页面显示仓库约 510 GB，并提供 MIT 许可正文。文件规模不是推理所需显存；托管服务的使用条款也不能由权重许可证推导。', sourceIds: ['deepseek-1214-weights', 'deepseek-1214-license'], locator: '分片清单、索引、许可证' },
+      { label: '编辑分析：升级前后怎么比', text: '用相同任务、工具和权限分别测旧基线与新版本，分开记录任务成功率、工具等待、重试与总耗时。并行最可能帮助互不依赖的读取；要先拿结果再继续的步骤，未必能获得同样收益。', editorial: true, sourceIds: ['deepseek-1214-release', 'deepseek-1214-api'], locator: '厂商性能—耗时图与当前路由说明' },
+    ],
+  },
   {
     id: 'mistral-5-flash-nano-preview', date: '2026-12-17', dateLabel: '2026年12月17日（Flash 官方生命周期日期；两款权重同日核见）',
     title: 'Mistral 5 Flash 与 Nano 发布预览权重',
