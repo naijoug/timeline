@@ -9,11 +9,12 @@ test('Mistral 5 preview distinguishes actual weights, licensing and hosted acces
   await page.locator('[data-timeline-ready="true"]').waitFor();
   await event.click();
   await expect(page.locator('h1')).toContainText('Mistral 5 Flash 与 Nano 发布预览权重');
-  for (const text of ['13 个 Flash', '4 个 Nano', '原厂 API', '编辑分析']) {
+  for (const text of ['13 个 Flash', '4 个 Nano', '公开预览', '不是 GA', '0.0125', 'Flash（max）40 分', '编辑分析']) {
     await expect(page.locator('main')).toContainText(text);
   }
   await expect(page.locator('a[href*="/NemoChonk-Flash-422B-A24B-Preview/tree/"]').first()).toBeVisible();
   await expect(page.locator('a[href*="/NemoChonk-Nano-95B-A7B-Preview/blob/"][href$="/LICENSE.md"]').first()).toBeVisible();
+  await expect(page.locator('a[href="https://docs.mistral.ai/models/mistral-5-nano"]').first()).toBeVisible();
   for (const colorScheme of ['light', 'dark'] as const) {
     await page.emulateMedia({ colorScheme });
     await expect(page.locator('html')).toHaveAttribute('data-theme', colorScheme);
