@@ -46,7 +46,15 @@ const mistral5NanoRevision = '9cd610c3f4de49ebdaed5ca745acee74757713d6';
 
 const museVoiceDeveloper = 'https://dev.meta.ai/resources/blog/introducing-muse-realtime-voice';
 
+const inklingInteraction = 'https://thinkingmachines.ai/news/inkling-interaction/';
+const inklingDemo = `${inklingInteraction}#see-it-in-action`;
+
 export const aiBatch202612Sources: Source[] = [
+  { id: 'inkling-interaction-announcement', title: 'Introducing Inkling Interaction', publisher: 'Thinking Machines Lab', url: inklingInteraction, type: '官方公告', publishedAt: '2026-12-17', checkedAt: '2026-12-18', locator: 'Model updates → Parallel decoding；Limitations；Try Inkling Interaction today' },
+  { id: 'inkling-interaction-research', title: 'Interaction Models: A Scalable Approach to Human-AI Collaboration', publisher: 'Thinking Machines Lab', url: 'https://thinkingmachines.ai/blog/interaction-models/', type: '工程文章', checkedAt: '2026-12-18', locator: '引言；时间对齐的微轮次与后台模型：5 月研究预览，不是 12 月开放公告' },
+  { id: 'inkling-interaction-playground', title: 'Interaction Playground', publisher: 'Thinking Machines Lab', url: 'https://playground.thinkingmachines.ai/', type: '官方文档', checkedAt: '2026-12-18', locator: '公开试用入口；实际登录与支付方式验证未测试' },
+  { id: 'inkling-interaction-aa', title: 'Inkling Interaction — independent speech-to-speech evaluation', publisher: 'Artificial Analysis', url: 'https://artificialanalysis.ai/speech-to-speech', type: '工程文章', checkedAt: '2026-12-18', locator: 'Model comparison table：Inkling Interaction 与 Inkling Interaction (Inkling 2) 分列' },
+
   { id: 'hy-image-35-tokenhub-launch', title: 'TokenHub 产品动态：新增 Hy-Image-3.5', publisher: '腾讯云', url: 'https://cloud.tencent.cn/document/product/1823/130675', type: '官方公告', publishedAt: '2026-12-17', checkedAt: '2026-12-18', locator: '2026 年 12 月：新增支持 Hy-Image-3.5 模型' },
   { id: 'hy-image-35-api-guide', title: 'Hy Image Generation API Guide', publisher: '腾讯云国际站', url: 'https://www.tencentcloud.com/document/product/1300/83708', type: '官方文档', checkedAt: '2026-12-18', locator: 'Model list；Hy-Image-3.5 的 Generation Mode 与 Output Parameters；页面更新时间非平台上线日' },
   { id: 'hy-image-35-cn-pricing', title: 'TokenHub 模型价格：混元图像 3.5', publisher: '腾讯云中国站', url: 'https://cloud.tencent.com/document/product/1823/130055', type: '官方文档', checkedAt: '2026-12-18', locator: '视觉模型 → 图片生成：正式版标准图、透明图及预览版价格分列' },
@@ -276,6 +284,32 @@ export const aiBatch202612Sources: Source[] = [
 ];
 
 export const aiBatch202612Events: TimelineEvent[] = [
+  {
+    id: 'inkling-interaction-preview', date: '2026-12-17', dateLabel: '2026年12月17日（官方公告日）',
+    title: 'Inkling Interaction 开放限定试用：边对话边执行任务',
+    subtitle: '实时音视频主对话 · 并行工具分支 · API 仅合作伙伴预览',
+    summary: 'Thinking Machines Lab 把 5 月的实时交互研究推进到限定地区的 Playground 试用，并向一小批设计合作伙伴开放 API 预览。交互模型可在继续听、看、说的同时启动多个后台分支，再把结果送回当前对话。',
+    significance: '编辑解读：实时助手不必等每个工具返回才能继续对话；更难的是用户改口之后，如何处理仍在后台运行的旧任务。',
+    limitation: 'Playground 仅限美国年满 18 岁且验证支付方式的用户；开发者可加入候补名单，不是公开 API 或正式版，也未核实该交互模型有公开权重。本站没有登录、绑定支付方式或调用 API。',
+    company: 'Thinking Machines Lab', kind: '模型与 API 预览', tracks: ['models'], entityIds: ['inkling'], milestone: true,
+    sourceIds: ['inkling-interaction-announcement', 'inkling-interaction-research', 'inkling-interaction-playground', 'inkling-interaction-aa'],
+    tags: ['Inkling Interaction', '实时音视频', '并行解码', '异步工具', '设计伙伴预览'],
+    change: {
+      baseline: '同团队 5 月交互模型研究预览；不是用文本推理模型当实时延迟基线。',
+      improvements: ['实时主对话与多个工具和后台任务分支并行', '从研究演示扩展到限定 Playground 与设计伙伴 API'],
+      tradeoffs: 'Playground 每秒只看 1 帧，产物不可导出；API 仍限伙伴，不将发布计划计作已开放。',
+      evidence: '厂商报告', sourceIds: ['inkling-interaction-announcement', 'inkling-interaction-research'],
+    },
+    details: [
+      { label: '从研究演示到可尝试的服务', text: '5 月研究预览提出把音、视频和互动时序编入同一模型，在短微轮次内协调输入和动作。12 月的变化除了放出试用入口，还包括可并行管理多个短任务和长任务；这不是首次提出实时互动，也不是面向所有人的开放。', sourceIds: ['inkling-interaction-research', 'inkling-interaction-announcement'], locator: '研究预览引言；12 月公告 Model updates 与 Try Inkling Interaction today' },
+      { label: '技术：主对话和工具分支同时推进', text: '按厂商说明，任一微轮次可分出短分支直接调用工具，或启动更长的后台会话；结果返回后并回主对话，不必停下听说。交互模型约 410B 总参数、11.6B 激活参数；Playground 另外使用低推理档的 Inkling 2 Small 处理较难的任务。两个模型不能合并成同一个参数或许可口径。', sourceIds: ['inkling-interaction-announcement'], locator: 'Model updates → Pretraining / Parallel decoding；Try Inkling Interaction today → What to expect' },
+      { label: '接入：试用、开发预览和后续计划', text: '官方称美国合资格用户可免费试用，每次最多 6 分钟，验证卡可能出现预授权，摄像头默认关闭。Playground 以每秒 1 帧观察视频，作品只保留在会话内，不可导出；会话可能被保存和审查用于信任与安全，厂商称不用于训练。合作伙伴 API 支持自带工具和后台模型、较长会话与更高帧率；候补不等于已获权限，更广开放仍是计划。', sourceIds: ['inkling-interaction-announcement', 'inkling-interaction-playground'], locator: 'Limitations → Frame rate；Safety；Getting started／What to expect／Your data／For developers' },
+      { label: '证据边界：声学测试不是后台任务验收', text: 'Artificial Analysis 将单独使用和接 Inkling 2 后台的两个配置分列，核查时语音到语音指数均为 87。这个指数不直接测量多分支工具执行的正确率，也不能外推到 Playground 的视频表现、任意工作流时延或中文实用性。', sourceIds: ['inkling-interaction-aa', 'inkling-interaction-announcement'], locator: 'Artificial Analysis 模型对照表；官方 Benchmarks 的 standalone 与 backend 配置' },
+      { label: '编辑分析：先验收改口和结果归属', text: '可以让助手同时处理两项互不相干的只读查询，在第一个结果回来前改掉其中一个目标。分别观察对话能否继续、旧结果是否仍被播报、另一项是否受影响。实时能打断语音不代表后台工具自动取消；这三件事比一段顺畅的演示更能判断实际体验。', editorial: true, sourceIds: ['inkling-interaction-announcement'], locator: '由官方并行解码与工具结果回流机制推导的验收建议，未实测' },
+    ],
+    recommendedResources: [{ id: 'inkling-interaction-multitask-demo', title: 'Playground multi-tasking：Inkling Interaction 演示', creator: 'Thinking Machines Lab', series: 'Introducing Inkling Interaction · See it in action', kind: 'article', url: inklingDemo, publishedAt: '2026-12-17', checkedAt: '2026-12-18', match: '看助手在同一场对话里做图表、三维模型和网页，具体理解主对话为何不必等待单个工具。', scopeNote: '厂商挑选的预览演示；不是独立流畅度验证，也不证明所有试用者可以导出作品。', locator: 'See it in action → Playground multi-tasking' }],
+  },
+
   {
     id: 'tencent-hy-image-35-tokenhub',
     date: '2026-12-17', dateLabel: '2026年12月17日（腾讯云 TokenHub 新增支持日）',

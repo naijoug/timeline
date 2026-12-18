@@ -11,16 +11,16 @@ import { validateCatalog } from '../src/core/validate';
 import { eventLane, isKeyEvent, chinaCompanies } from '../src/topics/ai/config';
 
 test('cumulative release data preserves Hy4, Kimi and GPT-6 Cyber nodes', () => {
-  assert.equal(events.length, 349);
-  assert.equal(sources.length, 497);
+  assert.equal(events.length, 350);
+  assert.equal(sources.length, 501);
   assert.equal(new Set(events.map(event => event.id)).size, events.length);
   assert.equal(new Set(sources.map(source => source.id)).size, sources.length);
   const models = timelineEvents(aiCatalog, ['ai-model-iterations']);
-  assert.equal(models.length, 220);
+  assert.equal(models.length, 221);
   for (const id of ['tencent-hy4-release', 'kimi-k3-1-pro-weights-confirmed', 'gpt-6-cyber-restricted-release', 'ernie-5-5-flash-base', 'gemini-omni-1-2-flash-ga', 'openai-images-2-6-release', 'muse-ember-release', 'seedream-5-5-release']) {
     assert.equal(models.filter(event => event.id === id).length, 1);
   }
-  assert.equal(events.filter(event => eventLane(event) === 'models').length, 211);
+  assert.equal(events.filter(event => eventLane(event) === 'models').length, 212);
   assert.equal(events.filter(event => eventLane(event) === 'models' && chinaCompanies.has(event.company || '')).length, 87);
   for (const id of ['baidu-ernie-evolve-research', 'nvidia-groot2-research']) {
     assert.equal(events.filter(event => event.id === id).length, 1);
@@ -162,5 +162,18 @@ test('Hy Image 3.5 distinguishes its TokenHub launch, preview, output modes and 
   assert.ok(event.details?.some(row => row.editorial));
   for (const line of ['ai-milestones', 'ai-model-iterations']) {
     assert.equal(timelineEvents(aiCatalog, [line], true).filter(item => item.id === id).length, 1);
+  }
+});
+
+test('Inkling Interaction preview distinguishes playground access, partner API and later availability', () => {
+  const event = events.find(item => item.id === 'inkling-interaction-preview')!;
+  assert.equal(event.date, '2026-12-17');
+  assert.match(event.kind!, /预览/);
+  assert.match(event.limitation!, /美国年满 18 岁.*候补名单.*不是公开 API.*公开权重/);
+  assert.ok(event.details?.some(section => section.editorial && section.text.includes('后台工具自动取消')));
+  assert.ok(event.details?.some(section => section.text.includes('每秒 1 帧') && section.text.includes('不可导出')));
+  assert.ok(event.sourceIds.includes('inkling-interaction-aa'));
+  for (const id of ['ai-milestones', 'ai-model-iterations']) {
+    assert.equal(timelineEvents(aiCatalog, [id]).filter(item => item.id === event.id).length, 1);
   }
 });
