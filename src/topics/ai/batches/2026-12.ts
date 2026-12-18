@@ -44,7 +44,13 @@ const mistral5Nano = 'https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Pr
 const mistral5FlashRevision = 'bc99044e7a0f40f04f349437a65aa4d4677124fc';
 const mistral5NanoRevision = '9cd610c3f4de49ebdaed5ca745acee74757713d6';
 
+const museVoiceDeveloper = 'https://dev.meta.ai/resources/blog/introducing-muse-realtime-voice';
+
 export const aiBatch202612Sources: Source[] = [
+  { id: 'muse-voice-announcement', title: 'Introducing Muse Realtime Voice', publisher: 'Meta AI Research', url: 'https://research.meta.ai/blog/muse-realtime-voice', type: '官方公告', publishedAt: '2026-12-17', checkedAt: '2026-12-18', locator: '开篇发布范围与研究评测' },
+  { id: 'muse-voice-developer', title: 'Muse Realtime Voice: Give a voice to your agent', publisher: 'Meta AI Developers', url: museVoiceDeveloper, type: '官方公告', publishedAt: '2026-12-17', checkedAt: '2026-12-18', locator: '规模、价格、委派对照和开发示例' },
+  { id: 'muse-voice-docs', title: 'Speech to speech with Muse Realtime Voice', publisher: 'Meta Model API', url: 'https://dev.meta.ai/docs/muse-realtime-voice', type: '官方文档', checkedAt: '2026-12-18', locator: 'How a session works；Delegation；Pricing；Stay within the limits' },
+  { id: 'muse-voice-aa', title: 'Speech to Speech AI Model & Provider Leaderboard', publisher: 'Artificial Analysis', url: 'https://artificialanalysis.ai/speech-to-speech', type: '工程文章', checkedAt: '2026-12-18', locator: 'Muse Realtime Voice 模型行、指数与输入音频小时成本方法' },
   { id: 'deepseek-1214-release', title: 'DeepSeek V4.1 Flash 进阶更新', publisher: 'DeepSeek', url: 'https://api-docs.deepseek.com/zh-cn/news/news261214/', type: '官方公告', publishedAt: '2026-12-14', checkedAt: '2026-12-18', locator: '版本更新、性能—耗时、网端与 API、权重入口' },
   { id: 'deepseek-1214-api', title: 'DeepSeek API — 模型与定价', publisher: 'DeepSeek', url: 'https://api-docs.deepseek.com/quick_start/pricing/', type: '官方文档', checkedAt: '2026-12-18', locator: '型号对照表及脚注 1：deepseek-flash 和两个旧名均由 1214 提供服务' },
   { id: 'deepseek-1214-weights', title: 'DeepSeek-V4.1-Flash-1214 — 官方权重文件', publisher: 'DeepSeek · Hugging Face', url: 'https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214/tree/main', type: '官方文档', checkedAt: '2026-12-18', locator: '仓库文件列表：48 个 safetensors 分片、索引及许可证' },
@@ -262,6 +268,33 @@ export const aiBatch202612Sources: Source[] = [
 ];
 
 export const aiBatch202612Events: TimelineEvent[] = [
+  {
+    id: 'meta-muse-realtime-voice',
+    date: '2026-12-17',
+    dateLabel: '2026年12月17日（Meta 官方公告日）',
+    title: 'Meta 发布 Muse Realtime Voice',
+    subtitle: '实时语音与后台任务分开 · 按会话连接时间计费',
+    summary: 'Meta 将已用于 Muse 的语音到语音模型开放给开发者，通过 Meta Model API 接入。它负责实时对话，遇到需要查询、推理或操作的请求，可在后台交给现有 Agent 或另一款 Muse 模型。',
+    significance: '编辑解读：这里值得关注的不是又多了一种声音，而是语音层可以复用已有 Agent 的工具和规则。用户改口时，应用仍得决定如何处理尚未完成的任务，不能把语音被打断当成操作已取消。',
+    limitation: '托管语音 API，不是开放权重。200 多种声音和 11 种语言是官方支持范围，不能据此推断每种语言或真实环境的表现；本站未实调 API 或核对账单。',
+    company: 'Meta', kind: '模型发布', tracks: ['models'], entityIds: ['muse-models', 'muse'], milestone: true,
+    sourceIds: ['muse-voice-announcement', 'muse-voice-developer', 'muse-voice-docs', 'muse-voice-aa'],
+    tags: ['Muse Realtime Voice', '实时语音', 'Agent', '异步委派', 'WebSocket'],
+    change: {
+      baseline: '与同月 Gemini Live 的实时交互侧重点作对照，不以它作为同设备跑分基线。',
+      baselineEventId: 'gemini-live-1-duplex-1',
+      improvements: ['语音模型可边对话边等待外部 Agent 的结果', '支持现有 Agent 或托管 Muse 推理模型两种委派路径'],
+      tradeoffs: '后台查询需要显式开启委派；语音按连接时间计费，委派与外部工具另有成本。',
+      evidence: '厂商报告', sourceIds: ['muse-voice-developer', 'muse-voice-docs'],
+    },
+    details: [
+      { label: '接入：可打断的语音轮次与异步委派', text: '模型标识 muse-realtime-voice-1.0。一条 WebSocket 承载一个会话，最多 60 分钟。官方支持 200 多种声音、11 种语言，包含普通话。用户开口可中断正在播放的回答；这是语音轮次能力，不等于 Gemini Live Duplex 1 的并行音视频理解。', sourceIds: ['muse-voice-docs', 'gemini-live-duplex-1-model-card'], locator: 'How a session works；Stay within the limits；Duplex 模型卡' },
+      { label: '委派：谁负责推理，谁执行工具', text: '默认关闭委派。客户端委派由开发者现有的 Agent 执行工作，再把结果交回语音会话；服务端委派由托管 Muse 模型推理，但自定义工具仍由应用执行。给多人使用时，Meta 建议在服务端建立连接，不把 API 密钥交给网页或客户端。', sourceIds: ['muse-voice-docs'], locator: 'How a session works；Keep your key on your server；Delegation' },
+      { label: '计费：静默也计入连接时长', text: '官方单价为每会话分钟 0.02 美元，握手后到断开按秒计，包含无人说话的时间；服务端委派的推理 token 和 Web 搜索另计。Artificial Analysis 在固定题目子集上按输入音频时长折算 1.41 美元/小时，语音到语音综合指数为 87；这不是普通通话的报价，也不代表中文场景得分。', sourceIds: ['muse-voice-docs', 'muse-voice-aa'], locator: 'Pricing；Model comparison table；Cost per Hour of Input Audio' },
+      { label: '编辑分析：先测改口，而不是只听音色', text: '可以用一个只读查询设计三轮验收：等待时追问、中途更正、长时间静默后结束。分别记录用户能否即时打断、旧任务结果是否误播、挂线是否立即停止计费；把语音延迟、任务正确性和账单分开记录。本条未执行这些验收。', editorial: true, sourceIds: ['muse-voice-developer', 'muse-voice-docs'], locator: '基于官方的委派回传、回合及计费文档提出验收建议' },
+    ],
+    recommendedResources: [{ id: 'muse-voice-delegation-reading', title: 'Muse Realtime Voice: Give a voice to your agent', creator: 'Connor Treacy、Andrew Ho', series: 'Meta AI Developers', kind: 'article', url: museVoiceDeveloper, publishedAt: '2026-12-17', checkedAt: '2026-12-18', match: '对照两种委派路径和开发示例，判断原有 Agent 是否可以保留。', scopeNote: '厂商技术示例，未运行其中的 Agent，也不是独立测评。', locator: 'Where Muse Realtime Voice fits；Client-side / Server-side delegation' }],
+  },
   {
     id: 'deepseek-v4-1-flash-1214', date: '2026-12-14', dateLabel: '2026年12月14日（DeepSeek 官方公告日）',
     title: 'DeepSeek V4.1 Flash 更新至 1214',

@@ -11,16 +11,16 @@ import { validateCatalog } from '../src/core/validate';
 import { eventLane, isKeyEvent, chinaCompanies } from '../src/topics/ai/config';
 
 test('cumulative release data preserves Hy4, Kimi and GPT-6 Cyber nodes', () => {
-  assert.equal(events.length, 347);
-  assert.equal(sources.length, 485);
+  assert.equal(events.length, 348);
+  assert.equal(sources.length, 489);
   assert.equal(new Set(events.map(event => event.id)).size, events.length);
   assert.equal(new Set(sources.map(source => source.id)).size, sources.length);
   const models = timelineEvents(aiCatalog, ['ai-model-iterations']);
-  assert.equal(models.length, 218);
+  assert.equal(models.length, 219);
   for (const id of ['tencent-hy4-release', 'kimi-k3-1-pro-weights-confirmed', 'gpt-6-cyber-restricted-release', 'ernie-5-5-flash-base', 'gemini-omni-1-2-flash-ga', 'openai-images-2-6-release', 'muse-ember-release', 'seedream-5-5-release']) {
     assert.equal(models.filter(event => event.id === id).length, 1);
   }
-  assert.equal(events.filter(event => eventLane(event) === 'models').length, 209);
+  assert.equal(events.filter(event => eventLane(event) === 'models').length, 210);
   assert.equal(events.filter(event => eventLane(event) === 'models' && chinaCompanies.has(event.company || '')).length, 86);
   for (const id of ['baidu-ernie-evolve-research', 'nvidia-groot2-research']) {
     assert.equal(events.filter(event => event.id === id).length, 1);
@@ -130,6 +130,21 @@ test('DeepSeek 1214 records the stable API name, prior baseline and MIT weights 
   assert.match(event.details![0].text, /deepseek-flash.*两个旧模型已退役/);
   assert.match(event.details![1].text, /48 个 safetensors.*MIT/);
   assert.ok(event.details?.some(row => row.editorial));
+  for (const line of ['ai-milestones', 'ai-model-iterations']) {
+    assert.equal(timelineEvents(aiCatalog, [line], true).filter(item => item.id === id).length, 1);
+  }
+});
+
+test('Muse Realtime Voice separates hosted audio, delegated work and benchmark costs', () => {
+  const id = 'meta-muse-realtime-voice';
+  const event = events.find(item => item.id === id)!;
+  assert.equal(event.date, '2026-12-17');
+  assert.equal(event.change?.baselineEventId, 'gemini-live-1-duplex-1');
+  assert.match(event.limitation, /不是开放权重/);
+  assert.match(event.details![1].text, /默认关闭委派/);
+  assert.match(event.details![2].text, /0\.02 美元.*无人说话.*1\.41 美元\/小时/);
+  assert.ok(event.details!.some(row => row.editorial));
+  assert.equal(sources.find(source => source.id === 'muse-voice-aa')?.publisher, 'Artificial Analysis');
   for (const line of ['ai-milestones', 'ai-model-iterations']) {
     assert.equal(timelineEvents(aiCatalog, [line], true).filter(item => item.id === id).length, 1);
   }
