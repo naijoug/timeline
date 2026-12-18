@@ -11,17 +11,17 @@ import { validateCatalog } from '../src/core/validate';
 import { eventLane, isKeyEvent, chinaCompanies } from '../src/topics/ai/config';
 
 test('cumulative release data preserves Hy4, Kimi and GPT-6 Cyber nodes', () => {
-  assert.equal(events.length, 348);
-  assert.equal(sources.length, 489);
+  assert.equal(events.length, 349);
+  assert.equal(sources.length, 493);
   assert.equal(new Set(events.map(event => event.id)).size, events.length);
   assert.equal(new Set(sources.map(source => source.id)).size, sources.length);
   const models = timelineEvents(aiCatalog, ['ai-model-iterations']);
-  assert.equal(models.length, 219);
+  assert.equal(models.length, 220);
   for (const id of ['tencent-hy4-release', 'kimi-k3-1-pro-weights-confirmed', 'gpt-6-cyber-restricted-release', 'ernie-5-5-flash-base', 'gemini-omni-1-2-flash-ga', 'openai-images-2-6-release', 'muse-ember-release', 'seedream-5-5-release']) {
     assert.equal(models.filter(event => event.id === id).length, 1);
   }
-  assert.equal(events.filter(event => eventLane(event) === 'models').length, 210);
-  assert.equal(events.filter(event => eventLane(event) === 'models' && chinaCompanies.has(event.company || '')).length, 86);
+  assert.equal(events.filter(event => eventLane(event) === 'models').length, 211);
+  assert.equal(events.filter(event => eventLane(event) === 'models' && chinaCompanies.has(event.company || '')).length, 87);
   for (const id of ['baidu-ernie-evolve-research', 'nvidia-groot2-research']) {
     assert.equal(events.filter(event => event.id === id).length, 1);
   }
@@ -145,6 +145,21 @@ test('Muse Realtime Voice separates hosted audio, delegated work and benchmark c
   assert.match(event.details![2].text, /0\.02 美元.*无人说话.*1\.41 美元\/小时/);
   assert.ok(event.details!.some(row => row.editorial));
   assert.equal(sources.find(source => source.id === 'muse-voice-aa')?.publisher, 'Artificial Analysis');
+  for (const line of ['ai-milestones', 'ai-model-iterations']) {
+    assert.equal(timelineEvents(aiCatalog, [line], true).filter(item => item.id === id).length, 1);
+  }
+});
+
+test('Hy Image 3.5 distinguishes its TokenHub launch, preview, output modes and China pricing', () => {
+  const id = 'tencent-hy-image-35-tokenhub';
+  const event = events.find(item => item.id === id)!;
+  assert.equal(event.date, '2026-12-17');
+  assert.match(event.dateLabel!, /TokenHub 新增支持日/);
+  assert.match(event.details![0].text, /hy-image-v3\.5-preview.*2K.*4K/);
+  assert.match(event.details![1].text, /partial.*不承诺 60 张成品/);
+  assert.match(event.details![2].text, /2K 标准图.*0\.20 元.*2K 透明图.*0\.30 元/);
+  assert.match(event.limitation!, /不是开放权重/);
+  assert.ok(event.details?.some(row => row.editorial));
   for (const line of ['ai-milestones', 'ai-model-iterations']) {
     assert.equal(timelineEvents(aiCatalog, [line], true).filter(item => item.id === id).length, 1);
   }

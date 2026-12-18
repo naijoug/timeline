@@ -47,6 +47,10 @@ const mistral5NanoRevision = '9cd610c3f4de49ebdaed5ca745acee74757713d6';
 const museVoiceDeveloper = 'https://dev.meta.ai/resources/blog/introducing-muse-realtime-voice';
 
 export const aiBatch202612Sources: Source[] = [
+  { id: 'hy-image-35-tokenhub-launch', title: 'TokenHub 产品动态：新增 Hy-Image-3.5', publisher: '腾讯云', url: 'https://cloud.tencent.cn/document/product/1823/130675', type: '官方公告', publishedAt: '2026-12-17', checkedAt: '2026-12-18', locator: '2026 年 12 月：新增支持 Hy-Image-3.5 模型' },
+  { id: 'hy-image-35-api-guide', title: 'Hy Image Generation API Guide', publisher: '腾讯云国际站', url: 'https://www.tencentcloud.com/document/product/1300/83708', type: '官方文档', checkedAt: '2026-12-18', locator: 'Model list；Hy-Image-3.5 的 Generation Mode 与 Output Parameters；页面更新时间非平台上线日' },
+  { id: 'hy-image-35-cn-pricing', title: 'TokenHub 模型价格：混元图像 3.5', publisher: '腾讯云中国站', url: 'https://cloud.tencent.com/document/product/1823/130055', type: '官方文档', checkedAt: '2026-12-18', locator: '视觉模型 → 图片生成：正式版标准图、透明图及预览版价格分列' },
+  { id: 'hy-image-35-model-listing', title: 'Hy-Image-3.5 模型详情', publisher: '腾讯云 TokenHub', url: 'https://cloud.tencent.com/tokenhub/hy-image-v3.5', type: '官方文档', checkedAt: '2026-12-18', locator: '模型 ID、输入输出、价格单位与默认并发' },
   { id: 'muse-voice-announcement', title: 'Introducing Muse Realtime Voice', publisher: 'Meta AI Research', url: 'https://research.meta.ai/blog/muse-realtime-voice', type: '官方公告', publishedAt: '2026-12-17', checkedAt: '2026-12-18', locator: '开篇发布范围与研究评测' },
   { id: 'muse-voice-developer', title: 'Muse Realtime Voice: Give a voice to your agent', publisher: 'Meta AI Developers', url: museVoiceDeveloper, type: '官方公告', publishedAt: '2026-12-17', checkedAt: '2026-12-18', locator: '规模、价格、委派对照和开发示例' },
   { id: 'muse-voice-docs', title: 'Speech to speech with Muse Realtime Voice', publisher: 'Meta Model API', url: 'https://dev.meta.ai/docs/muse-realtime-voice', type: '官方文档', checkedAt: '2026-12-18', locator: 'How a session works；Delegation；Pricing；Stay within the limits' },
@@ -268,6 +272,31 @@ export const aiBatch202612Sources: Source[] = [
 ];
 
 export const aiBatch202612Events: TimelineEvent[] = [
+  {
+    id: 'tencent-hy-image-35-tokenhub',
+    date: '2026-12-17', dateLabel: '2026年12月17日（腾讯云 TokenHub 新增支持日）',
+    title: '腾讯混元 Hy Image 3.5 正式版接入 TokenHub',
+    subtitle: '组图与透明素材有独立模式 · 正式版与预览版规格不向上兼容',
+    summary: '腾讯云 TokenHub 新增正式模型 hy-image-v3.5。官方接口区分局部编辑、组图与带 Alpha 通道的透明素材生成；中国站把标准图和透明图按不同的输出 token 档位计费。',
+    significance: '编辑解读：透明素材可直接进入合成流程，组图适合一起生成彼此关联的素材。迁移时要按实际输出核对模式和账单；原预览版的 4K 能力不能默认带到正式版。',
+    limitation: '这是托管 API 接入，不是开放权重。日期取 TokenHub 产品动态，不把文档更新时间或团队博客索引日期当作首次可调用时刻。未使用付费 API、下载权重或核验真实账单。',
+    company: '腾讯', kind: '模型正式发布', tracks: ['models'], entityIds: ['hunyuan'], milestone: true,
+    sourceIds: ['hy-image-35-tokenhub-launch', 'hy-image-35-api-guide', 'hy-image-35-cn-pricing', 'hy-image-35-model-listing'],
+    tags: ['Hy Image 3.5', 'hy-image-v3.5', '混元图像 3.5', '透明素材', '组图', 'TokenHub'],
+    change: {
+      baseline: '以 TokenHub 的 hy-image-v3.5-preview 为同系列比较基线；不是 Hy4 通用模型的后继。',
+      improvements: ['正式版显式提供透明 Alpha、组图及局部编辑模式', '一次请求可以返回一张或多张交付图；输出状态允许部分成功'],
+      tradeoffs: '预览文档最高 4K；正式版的明确方图上限为 2048×2048。中国站 2K 透明图参考价高于 2K 标准图。',
+      evidence: '厂商报告', sourceIds: ['hy-image-35-api-guide', 'hy-image-35-cn-pricing'],
+    },
+    details: [
+      { label: '接入：正式版和预览版是两个模型 ID', text: '中国站在 12 月 17 日记录新增支持；国际站调用指南标注 12 月 16 日更新。指南列出 hy-image-v3.5 和 hy-image-v3.5-preview。文档把正式版的自动输出档位与明确方图上限列为 2K；预览文档列至 4K，两者不是简单替换。', sourceIds: ['hy-image-35-tokenhub-launch', 'hy-image-35-api-guide'], locator: '2026 年 12 月产品动态；Model list；正式版 API Description' },
+      { label: '输出：组图、透明素材与部分成功', text: '明确要组图时可选择 multi；不指定且未允许自动组图时，默认不会自动输出多图。透明素材使用独立模式，不把棋盘格图案当作真正透明。结果可能是 partial，即已有部分可交付图像；文档中的 60 张上限包含辅助图，不承诺 60 张成品。', sourceIds: ['hy-image-35-api-guide'], locator: 'Generation Mode；Output Parameters' },
+      { label: '计费：中国站 2K 标准与透明图不是同价', text: '按文档列示，正式版 2K 标准图每张 20,000 token，折合 0.20 元；2K 透明图每张 30,000 token，折合 0.30 元。1K 两档分别为 0.15 元和 0.225 元；预览 2K 标准图列 0.15 元。数字是中国站该模型的参考价，不能套到国际区、其他渠道或整组的总价。', sourceIds: ['hy-image-35-cn-pricing'], locator: '视觉模型 → 图片生成；Hy-Image-3.5 与 preview 行' },
+      { label: '编辑分析：用可交付素材而非单张样图验收', text: '建议拿同一份双素材需求分别走标准图和透明图：检查文件是否真有 Alpha 通道，组图缺一项时是否只补缺少的部分，再对照实际账单。需要 4K 方图的项目另做升级对照，不因正式版名称预设原规格可用。本站未运行这些验证。', editorial: true, sourceIds: ['hy-image-35-api-guide', 'hy-image-35-cn-pricing'], locator: '以官方输出状态、分辨率与计费档位为依据的验证建议' },
+    ],
+    recommendedResources: [{ id: 'hy-image-35-guide-reading', title: 'Hy Image Generation API Guide：组图和透明素材示例', creator: '腾讯云 TokenHub 文档团队', series: 'Tencent Cloud 文档', kind: 'article', url: 'https://www.tencentcloud.com/document/product/1300/83708', checkedAt: '2026-12-18', match: '可直接对读组图与透明输出示例，并核对 partial 状态与预览版限制。', scopeNote: '厂商接口示例，不是第三方质量评测或本站实跑。', locator: 'Hy-Image-3.5 Image Generation：Sample Request 与 Output Parameters' }],
+  },
   {
     id: 'meta-muse-realtime-voice',
     date: '2026-12-17',

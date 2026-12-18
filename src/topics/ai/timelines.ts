@@ -6,6 +6,7 @@ export const aiTimelines: TimelineDefinition[] = [
     description: '从思想与方法，到模型和任务型产品的精选阅读主线。',
     note: '编辑精选的阅读主线，串联思想、方法、模型与产品转折；不等于全部重大事件，也不自动汇总所有子时间线。',
     entries: [
+      { eventId: 'tencent-hy-image-35-tokenhub', importance: 'key', context: '同系列正式与预览分开；比较2K标准／透明计费、组图部分成功与预览4K。' },
       { eventId: 'meta-muse-realtime-voice', importance: 'key', context: '语音层接现有 Agent 或托管推理；连接计费、任务权限与语音打断分别核对。' },
       { eventId: 'gemini-live-1-duplex-1', importance: 'key', context: '对照可打断轮流对话与全双工音视频，分别核对模型 GA、v1beta 接口和移动端推送。' },
       { eventId: 'meta-muse-video-image-2', importance: 'key', context: '区分多镜头应用编排、单次 API 任务和图像/视频的数据保留边界。' },
@@ -82,6 +83,7 @@ export const aiTimelines: TimelineDefinition[] = [
     description: '按论文、预览、API 和权重开放阶段阅读模型演进。',
     note: '已收录模型与关键训练、架构方法的精选年表，非完整发布清单。论文、预览、API 开放和权重开放分别记录，不把它们视为同一种发布。',
     entries: [
+      { eventId: 'tencent-hy-image-35-tokenhub', importance: 'key', context: '同系列正式与预览分开；比较2K标准／透明计费、组图部分成功与预览4K。' },
       { eventId: 'meta-muse-realtime-voice', importance: 'key', context: '语音层接现有 Agent 或托管推理；连接计费、任务权限与语音打断分别核对。' },
       { eventId: 'gemini-live-1-duplex-1', importance: 'key', context: '对照可打断轮流对话与全双工音视频，分别核对模型 GA、v1beta 接口和移动端推送。' },
       { eventId: 'meta-muse-video-image-2', importance: 'key', context: '区分多镜头应用编排、单次 API 任务和图像/视频的数据保留边界。' },
