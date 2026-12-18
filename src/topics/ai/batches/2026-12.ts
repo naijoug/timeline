@@ -49,7 +49,15 @@ const museVoiceDeveloper = 'https://dev.meta.ai/resources/blog/introducing-muse-
 const inklingInteraction = 'https://thinkingmachines.ai/news/inkling-interaction/';
 const inklingDemo = `${inklingInteraction}#see-it-in-action`;
 
+const heliumAnnouncement = 'https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/';
+
 export const aiBatch202612Sources: Source[] = [
+  { id: 'gemini-helium-launch', title: 'Introducing Gemini Helium', publisher: 'Google', url: heliumAnnouncement, type: '官方公告', publishedAt: '2026-12-18', checkedAt: '2026-12-18', locator: '发布日；与 Hydrogen 的对比；Gemini Helium, available to everyone today' },
+  { id: 'gemini-helium-cloud', title: 'Gemini Helium · Google Cloud model reference', publisher: 'Google Cloud', url: 'https://docs.cloud.google.com/gemini/platform/models/gemini/helium', type: '官方文档', checkedAt: '2026-12-18', locator: 'Release stage；Token limits；Thinking levels' },
+  { id: 'gemini-helium-api', title: 'Gemini Helium · Gemini Developer API', publisher: 'Google AI Studio', url: 'https://aistudio.google.com/docs/models/gemini-helium', type: '官方文档', checkedAt: '2026-12-18', locator: 'gemini-helium → Token limits；Thinking' },
+  { id: 'gemini-helium-pricing', title: 'Gemini Developer API pricing · Gemini Helium', publisher: 'Google AI Studio', url: 'https://aistudio.google.com/docs/pricing#gemini-helium', type: '官方文档', checkedAt: '2026-12-18', locator: 'Gemini Helium → Standard；Output price；Context caching price' },
+  { id: 'gemini-helium-aa', title: 'Gemini Helium · independent model evaluation', publisher: 'Artificial Analysis', url: 'https://artificialanalysis.ai/models/gemini-helium', type: '工程文章', checkedAt: '2026-12-18', locator: 'Intelligence Index v5.1；按 thinking 配置分列' },
+
   { id: 'inkling-interaction-announcement', title: 'Introducing Inkling Interaction', publisher: 'Thinking Machines Lab', url: inklingInteraction, type: '官方公告', publishedAt: '2026-12-17', checkedAt: '2026-12-18', locator: 'Model updates → Parallel decoding；Limitations；Try Inkling Interaction today' },
   { id: 'inkling-interaction-research', title: 'Interaction Models: A Scalable Approach to Human-AI Collaboration', publisher: 'Thinking Machines Lab', url: 'https://thinkingmachines.ai/blog/interaction-models/', type: '工程文章', checkedAt: '2026-12-18', locator: '引言；时间对齐的微轮次与后台模型：5 月研究预览，不是 12 月开放公告' },
   { id: 'inkling-interaction-playground', title: 'Interaction Playground', publisher: 'Thinking Machines Lab', url: 'https://playground.thinkingmachines.ai/', type: '官方文档', checkedAt: '2026-12-18', locator: '公开试用入口；实际登录与支付方式验证未测试' },
@@ -284,6 +292,33 @@ export const aiBatch202612Sources: Source[] = [
 ];
 
 export const aiBatch202612Events: TimelineEvent[] = [
+  {
+    id: 'gemini-helium-release', date: '2026-12-18', dateLabel: '2026年12月18日（官方公告与 Cloud 正式版日期）',
+    title: 'Gemini Helium 发布：高频任务与并行子代理',
+    subtitle: 'Cloud GA · 五档思考 · 消费端与企业入口分批开放',
+    summary: 'Google 发布面向高吞吐工作流的 Gemini Helium。开发者可通过 Gemini API、AI Studio 和 Antigravity 接入；应用和企业入口从公告日起陆续铺开。Google 将它与同定位的 Gemini Hydrogen 比较，强调按任务调节推理预算。',
+    significance: '编辑解读：把大量小任务交给轻量模型，关键不只是每百万 token 的价格，而是通过率、总 token 消耗与慢任务造成的等待。',
+    limitation: 'Cloud 的正式版状态不代表所有应用和订阅即刻开放。Gemini 免费用户由系统按需自动选用；Search AI Mode 限 Google AI Pro／Ultra。未核实公开权重，本站没有调用付费 API。',
+    company: 'Google DeepMind', kind: '模型发布与 API 正式版', tracks: ['models'], entityIds: ['gemini'], milestone: true,
+    sourceIds: ['gemini-helium-launch', 'gemini-helium-cloud', 'gemini-helium-api', 'gemini-helium-pricing', 'gemini-helium-aa'],
+    tags: ['Gemini Helium', 'Gemini API', '高吞吐', '推理档位', '并行子代理'],
+    change: {
+      baseline: 'Google Gemini 4 Hydrogen：同定位的既有托管模型；不与 Deep Principle 的 Hydrogen-1.0 混淆。',
+      baselineEventId: 'gemini-4-hydrogen-release',
+      improvements: ['恢复 minimal 思考档，提供五档预算', 'Google 报告默认思考档用更少输出 token 达到 Hydrogen 的最高智力指数分数'],
+      tradeoffs: '厂商估算的成本改善取决于任务和思考配置；输出包含思考 token，不能把输出长度或者指数分数当实际每任务成本。',
+      evidence: '厂商报告', sourceIds: ['gemini-helium-launch', 'gemini-helium-pricing'],
+    },
+    details: [
+      { label: '接入：正式 API 与分批产品开放', text: 'Google Cloud 将 gemini-helium 标为 12 月 18 日正式版。开发者入口还包括 Gemini API、Google AI Studio 和 Antigravity。Gemini App 自公告日起开始铺开，免费账户由系统按需选择；Search AI Mode 对 Google AI Pro／Ultra 开放。企业 API、代理及部分 Workspace 功能的接入应按各入口及订阅确认。', sourceIds: ['gemini-helium-launch', 'gemini-helium-cloud'], locator: 'Availability；Cloud Release stage' },
+      { label: '规格：总上下文和单段输出不同', text: '官方 Cloud 文档列出 1,048,576 token 联合上下文，输入、思考和输出共享预算；常规单段解码不超过 65,536 token，长解码可在联合限制内扩展。思考档为 minimal、low、medium、high、xhigh，默认 high。不要把总上下文当默认输出上限。', sourceIds: ['gemini-helium-cloud', 'gemini-helium-api'], locator: 'Token limits；Thinking levels' },
+      { label: '费用：思考 token 也计入输出', text: 'Gemini Developer API 标准付费档按每百万 token 收取输入 1.50 美元、输出 7.50 美元（含思考）、隐式缓存读取 0.075 美元；不支持显式缓存。标准栏另列免费档，但工具和额度另有条件。这不是 Google Cloud 合同报价，也不是完成一次任务的价格。', sourceIds: ['gemini-helium-pricing'], locator: 'Standard → Input price、Output price、Context caching price' },
+      { label: '评测：厂商成本测试与独立指数分开', text: 'Google 内部实时代码测试估算 medium 档成本下降约 20%–30%，不能直接外推。Artificial Analysis v5.1 在该次核查中将 xhigh、high、medium 分别列为 55、50、40；这些是不同思考配置的基准，不能把最高分当默认性能。', sourceIds: ['gemini-helium-launch', 'gemini-helium-aa'], locator: '官方内部 live coding tests；AA Intelligence Index v5.1 分档' },
+      { label: '编辑分析：别只比较单次回答的速度', text: '把同一组文档路由、结构化抽取和代码小改动分别交给 minimal 与 high，在相同并发和验收条件下比较通过率、工具重试、尾部耗时和每件合格交付的成本。如要多代理并行，也应记录协调者等待和重复工作；单代理指数并不覆盖这些开销。', editorial: true, sourceIds: ['gemini-helium-launch', 'gemini-helium-pricing', 'gemini-helium-aa'], locator: '根据档位、计费口径与厂商子代理演示提出的验收建议，未实测' },
+    ],
+    recommendedResources: [{ id: 'gemini-helium-demo', title: 'Introducing Gemini Helium：快速编码与并行子代理示例', creator: 'Google', series: 'The Keyword · Gemini Models', kind: 'article', url: heliumAnnouncement, publishedAt: '2026-12-18', checkedAt: '2026-12-18', match: '观察 Neon 协调 25 个 Helium 测试代理的演示，区分并行执行、协调汇总和逐项复测。', scopeNote: '厂商演示，不能证明任意工作负载可按同样比例加速；本站未运行这些任务。', locator: 'Fast, disciplined coding and subagent execution → 25 parallel Gemini Helium testers' }],
+  },
+
   {
     id: 'inkling-interaction-preview', date: '2026-12-17', dateLabel: '2026年12月17日（官方公告日）',
     title: 'Inkling Interaction 开放限定试用：边对话边执行任务',
