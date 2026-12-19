@@ -11,17 +11,17 @@ import { validateCatalog } from '../src/core/validate';
 import { eventLane, isKeyEvent, chinaCompanies } from '../src/topics/ai/config';
 
 test('cumulative release data preserves Hy4, Kimi and GPT-6 Cyber nodes', () => {
-  assert.equal(events.length, 353);
-  assert.equal(sources.length, 519);
+  assert.equal(events.length, 354);
+  assert.equal(sources.length, 524);
   assert.equal(new Set(events.map(event => event.id)).size, events.length);
   assert.equal(new Set(sources.map(source => source.id)).size, sources.length);
   const models = timelineEvents(aiCatalog, ['ai-model-iterations']);
-  assert.equal(models.length, 224);
+  assert.equal(models.length, 225);
   for (const id of ['tencent-hy4-release', 'kimi-k3-1-pro-weights-confirmed', 'gpt-6-cyber-restricted-release', 'ernie-5-5-flash-base', 'gemini-omni-1-2-flash-ga', 'openai-images-2-6-release', 'muse-ember-release', 'seedream-5-5-release']) {
     assert.equal(models.filter(event => event.id === id).length, 1);
   }
-  assert.equal(events.filter(event => eventLane(event) === 'models').length, 215);
-  assert.equal(events.filter(event => eventLane(event) === 'models' && chinaCompanies.has(event.company || '')).length, 87);
+  assert.equal(events.filter(event => eventLane(event) === 'models').length, 216);
+  assert.equal(events.filter(event => eventLane(event) === 'models' && chinaCompanies.has(event.company || '')).length, 88);
   for (const id of ['baidu-ernie-evolve-research', 'nvidia-groot2-research']) {
     assert.equal(events.filter(event => event.id === id).length, 1);
   }
@@ -175,5 +175,18 @@ test('Inkling Interaction preview distinguishes playground access, partner API a
   assert.ok(event.sourceIds.includes('inkling-interaction-aa'));
   for (const id of ['ai-milestones', 'ai-model-iterations']) {
     assert.equal(timelineEvents(aiCatalog, [id]).filter(item => item.id === event.id).length, 1);
+  }
+});
+
+test('Seedance 2.6 separates official launch, Ark standard API and future Flash', () => {
+  const id = 'seedance-26-ark-release';
+  const event = events.find(item => item.id === id)!;
+  assert.equal(event.date, '2026-12-16');
+  assert.match(event.limitation!, /不是开放权重/);
+  assert.match(event.details![0].text, /doubao-seedance-2-6-261215.*仍待开放/);
+  assert.match(event.details![1].text, /不是从 2.5 到 2.6 才出现/);
+  assert.ok(event.details?.some(detail => detail.editorial));
+  for (const line of ['ai-milestones', 'ai-model-iterations']) {
+    assert.equal(timelineEvents(aiCatalog, [line]).filter(item => item.id === id).length, 1);
   }
 });

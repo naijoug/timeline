@@ -57,7 +57,18 @@ const glimmer15Launch = 'https://research.meta.ai/blog/muse-glimmer-1-5';
 const glimmer15Docs = 'https://dev.meta.ai/docs/muse-glimmer/get-the-model';
 const glimmer15Files = 'https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B';
 
+const seedance26Force = 'https://docs.volcengine.com/docs/force/02-efficiency-growth-agent-foundation?lang=zh';
+const seedance26Catalog = 'https://console.volcengine.com/ark/region:cn-beijing/docs/model-release-announcement';
+const seedance26Guide = 'https://docs.volcengine.com/docs/ark/seedance-2-5-and-2-6?lang=zh';
+const seedance26Api = 'https://docs.volcengine.com/docs/ark/create-video-generation-task-api?lang=zh';
+const seedance26Dreamina = 'https://dreamina.capcut.com/seedance/seedance-2-6';
+
 export const aiBatch202612Sources: Source[] = [
+  { id: 'seedance26-force', title: '谭待：提效与增收 / Agent 技术底座', publisher: '火山引擎 · FORCE', url: seedance26Force, type: '官方公告', publishedAt: '2026-12-16', checkedAt: '2026-12-19', locator: '本次发布全景；上海大会日期；大会官方综述，非逐字稿' },
+  { id: 'seedance26-ark-catalog', title: '火山方舟模型发布公告：2026 年 12 月', publisher: '火山方舟', url: seedance26Catalog, type: '官方公告', checkedAt: '2026-12-19', locator: '202612 版本表；doubao-seedance-2-6-261215' },
+  { id: 'seedance26-ark-guide', title: 'Doubao-Seedance-2.6 与 2.5 系列教程', publisher: '火山方舟', url: seedance26Guide, type: '官方文档', checkedAt: '2026-12-19', locator: '模型上新；模型开通条件；同系列能力表' },
+  { id: 'seedance26-ark-api', title: '创建视频生成任务', publisher: '火山方舟', url: seedance26Api, type: '官方文档', checkedAt: '2026-12-19', locator: '使用必读；异步任务；按任务类型核对参数限制' },
+  { id: 'seedance26-dreamina', title: 'Dreamina Seedance 2.6 AI Video Generator', publisher: 'Dreamina · CapCut', url: seedance26Dreamina, type: '官方文档', checkedAt: '2026-12-19', locator: 'Key features；分时编辑与续写演示；2.5/2.6 对比' },
   { id: 'muse-glimmer-15-launch', title: 'Muse Glimmer 1.5: Pushing the Frontier of Local Agentic Models', publisher: 'Meta', url: glimmer15Launch, type: '官方公告', publishedAt: '2026-12-18', checkedAt: '2026-12-19', locator: '发布日；与 Glimmer 1.0 的对比；厂商评测及可用性' },
   { id: 'muse-glimmer-15-models', title: 'Models · Muse Glimmer', publisher: 'Meta for Developers', url: 'https://dev.meta.ai/docs/models', type: '官方文档', checkedAt: '2026-12-19', locator: 'Models at a glance；Muse Glimmer → API endpoints: None (self-host)' },
   { id: 'muse-glimmer-15-download', title: 'Get Muse Glimmer', publisher: 'Meta for Developers', url: glimmer15Docs, type: '官方文档', checkedAt: '2026-12-19', locator: 'Choose a checkpoint；runtime support by format' },
@@ -606,6 +617,38 @@ export const aiBatch202612Events: TimelineEvent[] = [
       { label: '图像接口与数据保留不同', text: 'muse-image-2.0 使用同步 Images 生成与编辑接口，编辑最多支持 10 张输入图。Meta 文档将图像接口列为支持零数据保留（ZDR），视频接口不在该范围；具体账号适用性须另核。研究公告标价为图像每张 0.01 美元，输入和输出视频按每秒 0.08 美元计，属于官方公示价格，未核验账单。', sourceIds: ['meta-muse2-image-api', 'meta-muse2-video-api', 'meta-muse2-research'], locator: '图像编辑参数、ZDR 与公告 API 标价' },
     ],
     recommendedResources: [{ id: 'meta-muse2-keepers', title: 'The Keepers of Odds and Ends', creator: 'Henry Daubrez', series: 'Meta AI Research 官方创作者案例', kind: 'article', url: muse2Research, publishedAt: '2026-12-16', checkedAt: '2026-12-16', match: '观察分镜、角色与风格如何贯穿成片，并对照视频接口的单段边界。', locator: '创作者案例：The Keepers of Odds and Ends', scopeNote: '官方稿包含案例，创作者使用了其他工具；不作为单模型独立测试。' }],
+  },
+  {
+    id: 'seedance-26-ark-release',
+    date: '2026-12-16',
+    dateLabel: '2026年12月16日（上海 FORCE 大会发布；随后由方舟文档确认标准版已接入）',
+    title: 'Seedance 2.6 发布：标准版接入火山方舟 API',
+    subtitle: '最多 30 秒 · 标准版与 Flash 分开 · 按任务核对引用素材与输出限制',
+    summary: '火山引擎在 12 月 16 日 FORCE 大会发布 Seedance 2.6。方舟发布表列出标准版模型 ID，随后公开文档确认在线体验和 API 调用；同一方舟文档仍把 2.6 Flash 标为待开放。',
+    significance: '编辑解读：从大会发布到可集成的异步接口，开发者真正要比的是同一参考素材在不同任务上的接受条件和成片返工率，而不是单看最长秒数。',
+    limitation: '记录方舟托管 API，不是开放权重。模型 ID 的 261215 是版本后缀，不当作首个可调用日。方舟文档的公开状态不保证所有账户都有权限；Dreamina 消费端的页面、Flash 名称或促销不等于大陆方舟 Flash API 已开通。未发起付费请求或独立测评。',
+    company: '字节跳动',
+    kind: '模型发布',
+    tracks: ['models'],
+    entityIds: [],
+    sourceIds: ['seedance26-force','seedance26-ark-catalog','seedance26-ark-guide','seedance26-ark-api','seedance26-dreamina'],
+    tags: ['Seedance 2.6', 'Seedance', '火山方舟', '视频生成', '多模态参考', '视频编辑'],
+    milestone: true,
+    change: {
+      baseline: '同渠道 Seedance 2.5 已有最长 30 秒、多模态参考、编辑及延长，比较时不把这些算作新增。',
+      improvements: ['标准版以独立模型 ID 接入方舟', '厂商报告高动态表现、画面和指令遵循改善'],
+      tradeoffs: '2.6 Flash 在方舟仍待开放；需在同任务、同参考素材和相同输出规格下实测质量与成本。',
+      evidence: '厂商报告', sourceIds: ['seedance26-ark-catalog','seedance26-ark-guide','seedance26-dreamina'],
+    },
+    details: [
+      { label: '发布与接入：大会、版本号、API 是三件事', text: '12 月 16 日的官方大会综述记录发布；方舟 12 月发布表列出 doubao-seedance-2-6-261215。随后核对方舟教程和任务 API，其措辞为标准版已公开上线、支持在线体验与 API 调用；Flash 的同渠道体验及 API 仍待开放。未查到首次开放的精确时刻。', sourceIds: ['seedance26-force','seedance26-ark-catalog','seedance26-ark-guide','seedance26-ark-api'], locator: '大会日期、202612 发布表及模型上新' },
+      { label: '哪些能力延续自 2.5', text: '按方舟教程，两代都支持文本、首帧、首尾帧与多模态参考，以及编辑与延长，单次生成最多 30 秒。官方产品页将动作、构图和指令遵循改善列为 2.6 的重点。这些是厂商描述；30 秒和多素材参考不是从 2.5 到 2.6 才出现。', sourceIds: ['seedance26-ark-guide','seedance26-dreamina'], locator: '能力对照与 Dreamina 版本问答' },
+      { label: '接入前先查权限与任务类型', text: '方舟创建视频接口提交异步任务，随后查询状态及结果。开通条件以方舟文档为准；查看模型列表不代表当前账户已能调用。不要将 Dreamina 的入口、套餐或分辨率直接套到方舟的某一任务类型。', sourceIds: ['seedance26-ark-guide','seedance26-ark-api','seedance26-dreamina'], locator: '开通条件、参数约束与产品示例' },
+      { label: '编辑分析：用同一个镜头比较返工', text: '先固定一段带明确动作、入镜道具与声音落点的脚本，在两代模型上保持参考素材和输出规格不变；分别记录首次可用率、局部修改能否保住其余画面，以及从提交到合格成片的总时长与成本。把时长上限当约束，不当作质量得分。', editorial: true, sourceIds: ['seedance26-ark-guide','seedance26-dreamina'], locator: '据公开工作流提出对照验收，不是运行结果' },
+    ],
+    recommendedResources: [
+      { id: 'seedance26-dreamina-editing', title: 'Seedance 2.6：按时间段编辑与续写示例', creator: 'Dreamina · CapCut', series: 'Dreamina 产品演示', kind: 'article', url: seedance26Dreamina, checkedAt: '2026-12-19', match: '对应事件详情中的局部编辑和多轮延长，对读示例而不把它当作方舟接口验收。', scopeNote: '厂商选择的案例；未提交任务、未独立复现成片。', locator: 'Edit specific moments and extend existing videos' },
+    ],
   },
   {
     id: 'doubao-seed-22-turbo-ark',
