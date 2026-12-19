@@ -6,6 +6,7 @@ export const aiTimelines: TimelineDefinition[] = [
     description: '从思想与方法，到模型和任务型产品的精选阅读主线。',
     note: '编辑精选的阅读主线，串联思想、方法、模型与产品转折；不等于全部重大事件，也不自动汇总所有子时间线。',
     entries: [
+      { eventId: 'gpt-live-12-release', importance: 'key', context: '区分实时视频输入、各产品入口和按会话状态计费；不把接收画面写成视频生成。' },
       { eventId: 'gemini-helium-release', importance: 'key', context: '对照 Hydrogen 的高频任务定位；分别核对 API 正式版、产品入口和思考档成本。' },
       { eventId: 'tencent-hy-image-35-tokenhub', importance: 'key', context: '同系列正式与预览分开；比较2K标准／透明计费、组图部分成功与预览4K。' },
       { eventId: 'inkling-interaction-preview', importance: 'key', context: '实时音视频与多后台工具分支并行；区分限定 Playground、伙伴 API 和开放计划。' },
@@ -85,6 +86,7 @@ export const aiTimelines: TimelineDefinition[] = [
     description: '按论文、预览、API 和权重开放阶段阅读模型演进。',
     note: '已收录模型与关键训练、架构方法的精选年表，非完整发布清单。论文、预览、API 开放和权重开放分别记录，不把它们视为同一种发布。',
     entries: [
+      { eventId: 'gpt-live-12-release', importance: 'key', context: '区分实时视频输入、各产品入口和按会话状态计费；不把接收画面写成视频生成。' },
       { eventId: 'gemini-helium-release', importance: 'key', context: '对照 Hydrogen 的高频任务定位；分别核对 API 正式版、产品入口和思考档成本。' },
       { eventId: 'tencent-hy-image-35-tokenhub', importance: 'key', context: '同系列正式与预览分开；比较2K标准／透明计费、组图部分成功与预览4K。' },
       { eventId: 'inkling-interaction-preview', importance: 'key', context: '实时音视频与多后台工具分支并行；区分限定 Playground、伙伴 API 和开放计划。' },

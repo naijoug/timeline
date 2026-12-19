@@ -51,7 +51,15 @@ const inklingDemo = `${inklingInteraction}#see-it-in-action`;
 
 const heliumAnnouncement = 'https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/';
 
+const gptLive12Launch = 'https://openai.com/index/introducing-gpt-live-1-2/';
+
 export const aiBatch202612Sources: Source[] = [
+  { id: 'gpt-live-12-announcement', title: 'Introducing GPT-Live-1.2 with full-duplex video', publisher: 'OpenAI', url: gptLive12Launch, type: '官方公告', publishedAt: '2026-12-18', checkedAt: '2026-12-19', locator: 'Availability & limitations；评测脚注' },
+  { id: 'gpt-live-12-api', title: 'GPT-Live-1.2 Model', publisher: 'OpenAI API', url: 'https://developers.openai.com/api/docs/models/gpt-live-1.2', type: '官方文档', checkedAt: '2026-12-19', locator: 'Pricing；Audio only、Audio + video、Standby' },
+  { id: 'gpt-live-12-migration', title: 'Migrate to GPT-Live-1.2', publisher: 'OpenAI API', url: 'https://developers.openai.com/api/docs/guides/live-migration', type: '官方文档', checkedAt: '2026-12-19', locator: 'WebRTC；send-only video transceiver' },
+  { id: 'gpt-live-12-guide', title: 'GPT-Live API guide', publisher: 'OpenAI API', url: 'https://developers.openai.com/api/docs/guides/live', type: '官方文档', checkedAt: '2026-12-19', locator: 'How GPT-Live works；Responses 与 client delegation' },
+  { id: 'gpt-live-12-safety', title: 'GPT-Live 1.2 system card', publisher: 'OpenAI', url: 'https://deploymentsafety.openai.com/gpt-live-1-2', type: '官方文档', checkedAt: '2026-12-19', locator: '实时音视频安全评估及限制' },
+
   { id: 'gemini-helium-launch', title: 'Introducing Gemini Helium', publisher: 'Google', url: heliumAnnouncement, type: '官方公告', publishedAt: '2026-12-18', checkedAt: '2026-12-18', locator: '发布日；与 Hydrogen 的对比；Gemini Helium, available to everyone today' },
   { id: 'gemini-helium-cloud', title: 'Gemini Helium · Google Cloud model reference', publisher: 'Google Cloud', url: 'https://docs.cloud.google.com/gemini/platform/models/gemini/helium', type: '官方文档', checkedAt: '2026-12-18', locator: 'Release stage；Token limits；Thinking levels' },
   { id: 'gemini-helium-api', title: 'Gemini Helium · Gemini Developer API', publisher: 'Google AI Studio', url: 'https://aistudio.google.com/docs/models/gemini-helium', type: '官方文档', checkedAt: '2026-12-18', locator: 'gemini-helium → Token limits；Thinking' },
@@ -292,6 +300,32 @@ export const aiBatch202612Sources: Source[] = [
 ];
 
 export const aiBatch202612Events: TimelineEvent[] = [
+  {
+    id: 'gpt-live-12-release', date: '2026-12-18', dateLabel: '2026年12月18日（OpenAI 公告日）',
+    title: 'GPT-Live-1.2 发布：实时语音加入视频输入',
+    subtitle: '同时听、说、看 · 移动端相机与屏幕分享 · Live API',
+    summary: 'OpenAI 将 GPT-Live 的全双工对话扩展到实时视频输入。用户可以在模型说话时继续说话或改变镜头；应用也可在同一 WebRTC 会话中加入相机或屏幕画面。模型输出仍是语音，并不回传或生成视频。',
+    significance: '编辑解读：实时辅导不必等每次拍照上传才继续。能否跟准用户当前的步骤，往往比单帧识别得分更有用。',
+    limitation: '厂商提示快动作、小字和步骤进度可能被误读。移动端视频资格不等于 Codex、Dot 或桌面端也有相机入口。文档提供托管 API，不据此推断开放权重；本站未调用付费会话。',
+    company: 'OpenAI', kind: '实时模型发布与 API 接入', tracks: ['models'], entityIds: ['gpt'], milestone: true,
+    sourceIds: ['gpt-live-12-announcement', 'gpt-live-12-api', 'gpt-live-12-migration', 'gpt-live-12-guide', 'gpt-live-12-safety'],
+    tags: ['GPT-Live-1.2', 'Quip', '实时语音', '视频输入', 'WebRTC'],
+    change: {
+      baseline: 'GPT-Live 前代已经支持边听边说；此次改变的是会话媒体输入，而非引入全双工语音。',
+      improvements: ['接入单向视频输入，音频仍可双向同时进行', '可在创建会话时预协商视频轨道，之后按需打开或关闭'],
+      tradeoffs: '摄像头或共享屏幕发来的内容是观察线索，不能当作步骤完成证明；分享视频和后台推理分别影响成本。',
+      evidence: '厂商报告', sourceIds: ['gpt-live-12-announcement', 'gpt-live-12-migration'],
+    },
+    details: [
+      { label: 'ChatGPT、Codex 与 Dot 的入口', text: '公告将 GPT-Live-1.2 列为 Plus、Pro、Business 和 Enterprise 的默认语音模型，并说明它为 Codex 语音和 Dot 通话提供能力。相机和屏幕分享的开放声明针对 ChatGPT 的 iOS／Android；Free 和 Go 的 ChatGPT 默认语音版 Quip 只支持音频，不在 API 提供。实际账户未逐个核验。', sourceIds: ['gpt-live-12-announcement'], locator: 'Availability & limitations' },
+      { label: 'API：接收视频而不是生成视频', text: '开发文档使用模型 ID gpt-live-1.2。WebRTC 客户端为摄像头或共享屏幕加一条只发送的视频轨道；不加轨道也可保留纯语音配置。对话模型可以将需查资料或用工具的工作交给后台，但后台权限仍由应用定义。', sourceIds: ['gpt-live-12-api', 'gpt-live-12-migration', 'gpt-live-12-guide'], locator: 'Model；Migration；Delegation modes' },
+      { label: 'API 计费：按会话状态拆分', text: '官方价格为活跃纯音频每分钟 0.05 美元、分享视频时 0.07 美元、待机 0.02 美元。后台模型和工具另计，这是开发者会话费，不是 ChatGPT 套餐费，也不是单次委派的总价。', sourceIds: ['gpt-live-12-api'], locator: 'Pricing' },
+      { label: '评测：厂商报告与使用限制', text: 'OpenAI 自报在选取的五个视频基准中有四项领先或并列领先；比较混用了公开指标和补跑结果，部分模型只报告数据子集。这不代表对任何相机画面、语言或设备都有同等表现。系统卡另外记录了安全评估。', sourceIds: ['gpt-live-12-announcement', 'gpt-live-12-safety'], locator: 'Evaluations；Evaluation notes；system card' },
+      { label: '编辑分析：先验证画面变化后的反应', text: '用相同的装配或填表任务比较纯语音与开镜头两组。预设一次打断、一次反光小字和一次故意漏步骤，记录模型何时纠正、何时主动要求确认，以及完成一件任务的会话费和后台费。这样能把实时协作价值与单帧识别、提示话术和价格拆开；这是验收建议，不是实测结论。', editorial: true, sourceIds: ['gpt-live-12-announcement', 'gpt-live-12-api'], locator: '据发布限制、示例及 API 计价设计的对照实验' },
+    ],
+    recommendedResources: [{ id: 'gpt-live-12-screen-demo', title: 'GPT-Live-1.2：实时看画面和共享屏幕演示', creator: 'OpenAI', series: 'OpenAI Release', kind: 'article', url: `${gptLive12Launch}#show-chatgpt-what-you-see`, publishedAt: '2026-12-18', checkedAt: '2026-12-19', match: '直接观察语音会话中共享画面如何辅助分步指导，结合局限小节辨别成功演示与操作可靠性。', scopeNote: '厂商示范，不等于第三方实测或任意部署表现。', locator: 'Show ChatGPT what you see → Screen sharing' }],
+  },
+
   {
     id: 'gemini-helium-release', date: '2026-12-18', dateLabel: '2026年12月18日（官方公告与 Cloud 正式版日期）',
     title: 'Gemini Helium 发布：高频任务与并行子代理',
