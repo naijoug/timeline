@@ -1,5 +1,9 @@
 # 更新记录
 
+## 2026-12-19 20:00 UTC+8
+
+- 收录 Mistral Studio Workflows 正式版，区分审批与续跑、执行计费生效日及计数边界。[维护与来源复核](logs/2026-12/maintenance-2026-12-19-2000.md)
+
 ## 2026-12-19 16:00 UTC+8
 
 - 收录 Seedance 2.6，区分大会发布、方舟标准版 API、Flash 与 Dreamina 渠道。[维护与来源复核](logs/2026-12/maintenance-2026-12-19-1600.md)

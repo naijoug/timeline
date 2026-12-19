@@ -63,7 +63,14 @@ const seedance26Guide = 'https://docs.volcengine.com/docs/ark/seedance-2-5-and-2
 const seedance26Api = 'https://docs.volcengine.com/docs/ark/create-video-generation-task-api?lang=zh';
 const seedance26Dreamina = 'https://dreamina.capcut.com/seedance/seedance-2-6';
 
+const mistralWorkflowsGa = 'https://docs.mistral.ai/resources/release-notes/workflows-ga';
+const mistralWorkflowsPricing = 'https://docs.mistral.ai/admin/billing-usage/studio-pricing';
+const mistralWorkflowsQuickstart = 'https://docs.mistral.ai/studio/workflows/quickstarts';
+
 export const aiBatch202612Sources: Source[] = [
+  { id: 'mistral-workflows-ga-notes', title: 'Workflows General Availability', publisher: 'Mistral AI', url: mistralWorkflowsGa, type: '官方公告', publishedAt: '2026-12-17', checkedAt: '2026-12-19', locator: '发布索引（12 月 17 日）；What’s new；Pricing' },
+  { id: 'mistral-workflows-studio-pricing', title: 'Studio Pricing', publisher: 'Mistral AI', url: mistralWorkflowsPricing, type: '官方文档', checkedAt: '2026-12-19', locator: 'Workflows pricing；How executions are counted；Monthly included budget' },
+  { id: 'mistral-workflows-quickstart', title: 'Quickstart: build your first workflow', publisher: 'Mistral AI', url: mistralWorkflowsQuickstart, type: '官方文档', checkedAt: '2026-12-19', locator: '入门示例；部署 Worker 和运行工作流' },
   { id: 'seedance26-force', title: '谭待：提效与增收 / Agent 技术底座', publisher: '火山引擎 · FORCE', url: seedance26Force, type: '官方公告', publishedAt: '2026-12-16', checkedAt: '2026-12-19', locator: '本次发布全景；上海大会日期；大会官方综述，非逐字稿' },
   { id: 'seedance26-ark-catalog', title: '火山方舟模型发布公告：2026 年 12 月', publisher: '火山方舟', url: seedance26Catalog, type: '官方公告', checkedAt: '2026-12-19', locator: '202612 版本表；doubao-seedance-2-6-261215' },
   { id: 'seedance26-ark-guide', title: 'Doubao-Seedance-2.6 与 2.5 系列教程', publisher: '火山方舟', url: seedance26Guide, type: '官方文档', checkedAt: '2026-12-19', locator: '模型上新；模型开通条件；同系列能力表' },
@@ -324,6 +331,30 @@ export const aiBatch202612Sources: Source[] = [
 ];
 
 export const aiBatch202612Events: TimelineEvent[] = [
+  {
+    id: 'mistral-studio-workflows-ga',
+    date: '2026-12-17',
+    dateLabel: '2026年12月17日（Mistral 官方发布索引；时刻未公布）',
+    title: 'Mistral Studio Workflows 正式可用：人工审批与故障后续跑',
+    subtitle: '工作流产品 · 从公开预览到 GA · 执行费另设生效日',
+    company: 'Mistral AI',
+    kind: '产品正式发布',
+    tracks: ['products'],
+    entityIds: ['agent'],
+    milestone: false,
+    summary: 'Mistral 将 Studio Workflows 从公开预览转为正式可用。多步流程可以按既定业务规则运行、等待人工审批，并在步骤故障后续跑。Mistral 同时公布了面向自助客户的按次执行价格，2027 年 2 月 1 日起计费。',
+    significance: '编辑解读：生产工作流的验收不只是看模型答得对不对，还要看暂停点能否审查、恢复时会不会重复写入，以及一次业务处理最终产生了几次计费执行。',
+    limitation: '这是工作流产品的正式可用，不是同日 Mistral 5 预览模型转正，也不是开源权重发布。自托管 Worker 仍由 Mistral Cloud 编排；定价不适用于企业、私有云或本地部署合同。未登录 Studio、运行工作流或核对账单。',
+    sourceIds: ['mistral-workflows-ga-notes', 'mistral-workflows-studio-pricing', 'mistral-workflows-quickstart'],
+    tags: ['Mistral Studio', 'Workflows', '工作流', '人工审批', 'GA', '计费'],
+    details: [
+      { label: '经过：从公开预览转为正式可用', text: '官方发布索引把这次变化列在 12 月 17 日，详情将产品状态从公开预览改为 GA。它针对可重复的多步业务流程：先按规则推进，遇到审批点暂停，出错后从既有进度继续。稳定 API、审计日志与支持属于 Mistral 的产品承诺，不代表本条已独立验证所有部署条件。', sourceIds: ['mistral-workflows-ga-notes'], locator: 'What’s new；Key facts' },
+      { label: '计费：2027 年 2 月 1 日起，每次执行 0.04 或 0.10 美元', text: 'Mistral Cloud 自助客户若自行运行 Worker、由 Mistral 托管编排，每次执行 0.04 美元；托管部署每次 0.10 美元。模型推理、内置工具与连接器另按标准 API 费率计费；执行费先抵扣组织的共享月度额度。价格页没有给出精确的生效时刻或时区。', sourceIds: ['mistral-workflows-studio-pricing'], locator: 'Execution rates；Other billing rules；Monthly included budget' },
+      { label: '计数：重试一个步骤和整条流程重跑不同', text: '同一次运行中的步骤重试不额外增加执行次数。单独启动的子工作流、每次定时触发及整条工作流重跑各算一次；因预算限制被挡在启动前的执行不计。执行费也不等于总账单，因为步骤重试仍可能再次调用单独计费的服务。', sourceIds: ['mistral-workflows-studio-pricing'], locator: 'How executions are counted；Other billing rules' },
+      { label: '编辑分析：用一条可审计的业务链验收', text: '可以先用不含私人数据的模拟单据，分别验证“审批前不写账”“失败重试不重复写账”和“恢复后审计记录仍连续”。把编排执行费用与模型、工具的调用费用拆开估算，再比较托管和自运行 Worker，而不是仅用两档执行单价决定架构。', editorial: true, sourceIds: ['mistral-workflows-ga-notes', 'mistral-workflows-studio-pricing'], locator: '编辑归纳，不是厂商对业务幂等性、合规性或账单的保证' },
+    ],
+    recommendedResources: [{ id: 'mistral-workflows-first-run', title: 'Quickstart: build your first workflow', creator: 'Mistral AI', series: 'Studio Workflows 官方文档', kind: 'article', url: mistralWorkflowsQuickstart, checkedAt: '2026-12-19', match: '对照安装、Worker 和运行示例，理解编排服务与执行环境的边界。', locator: '入门示例和部署部分', scopeNote: '核读官方指南，未登录、部署或执行。' }],
+  },
   {
     id: 'muse-glimmer-15-open-weights', date: '2026-12-18', dateLabel: '2026年12月18日（Meta 公告日）',
     title: 'Muse Glimmer 1.5 开放权重：30B 本地模型加入视频输入',
