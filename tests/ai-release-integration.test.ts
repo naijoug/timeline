@@ -11,16 +11,16 @@ import { validateCatalog } from '../src/core/validate';
 import { eventLane, isKeyEvent, chinaCompanies } from '../src/topics/ai/config';
 
 test('cumulative release data preserves Hy4, Kimi and GPT-6 Cyber nodes', () => {
-  assert.equal(events.length, 352);
-  assert.equal(sources.length, 511);
+  assert.equal(events.length, 353);
+  assert.equal(sources.length, 519);
   assert.equal(new Set(events.map(event => event.id)).size, events.length);
   assert.equal(new Set(sources.map(source => source.id)).size, sources.length);
   const models = timelineEvents(aiCatalog, ['ai-model-iterations']);
-  assert.equal(models.length, 223);
+  assert.equal(models.length, 224);
   for (const id of ['tencent-hy4-release', 'kimi-k3-1-pro-weights-confirmed', 'gpt-6-cyber-restricted-release', 'ernie-5-5-flash-base', 'gemini-omni-1-2-flash-ga', 'openai-images-2-6-release', 'muse-ember-release', 'seedream-5-5-release']) {
     assert.equal(models.filter(event => event.id === id).length, 1);
   }
-  assert.equal(events.filter(event => eventLane(event) === 'models').length, 214);
+  assert.equal(events.filter(event => eventLane(event) === 'models').length, 215);
   assert.equal(events.filter(event => eventLane(event) === 'models' && chinaCompanies.has(event.company || '')).length, 87);
   for (const id of ['baidu-ernie-evolve-research', 'nvidia-groot2-research']) {
     assert.equal(events.filter(event => event.id === id).length, 1);

@@ -53,7 +53,20 @@ const heliumAnnouncement = 'https://blog.google/innovation-and-ai/models-and-res
 
 const gptLive12Launch = 'https://openai.com/index/introducing-gpt-live-1-2/';
 
+const glimmer15Launch = 'https://research.meta.ai/blog/muse-glimmer-1-5';
+const glimmer15Docs = 'https://dev.meta.ai/docs/muse-glimmer/get-the-model';
+const glimmer15Files = 'https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B';
+
 export const aiBatch202612Sources: Source[] = [
+  { id: 'muse-glimmer-15-launch', title: 'Muse Glimmer 1.5: Pushing the Frontier of Local Agentic Models', publisher: 'Meta', url: glimmer15Launch, type: '官方公告', publishedAt: '2026-12-18', checkedAt: '2026-12-19', locator: '发布日；与 Glimmer 1.0 的对比；厂商评测及可用性' },
+  { id: 'muse-glimmer-15-models', title: 'Models · Muse Glimmer', publisher: 'Meta for Developers', url: 'https://dev.meta.ai/docs/models', type: '官方文档', checkedAt: '2026-12-19', locator: 'Models at a glance；Muse Glimmer → API endpoints: None (self-host)' },
+  { id: 'muse-glimmer-15-download', title: 'Get Muse Glimmer', publisher: 'Meta for Developers', url: glimmer15Docs, type: '官方文档', checkedAt: '2026-12-19', locator: 'Choose a checkpoint；runtime support by format' },
+  { id: 'muse-glimmer-15-bf16', title: 'Muse Glimmer 1.5 30B BF16 · 权重文件', publisher: 'Meta · Hugging Face', url: glimmer15Files + '/tree/main', type: '官方文档', checkedAt: '2026-12-19', locator: '12 个 safetensors 权重分片、索引与 LICENSE' },
+  { id: 'muse-glimmer-15-nvfp4', title: 'Muse Glimmer 1.5 30B NVFP4 · 权重文件', publisher: 'Meta · Hugging Face', url: glimmer15Files + '-NVFP4/tree/main', type: '官方文档', checkedAt: '2026-12-19', locator: '5 个 safetensors 权重分片' },
+  { id: 'muse-glimmer-15-int4', title: 'Muse Glimmer 1.5 30B INT4 · 权重文件', publisher: 'Meta · Hugging Face', url: glimmer15Files + '-INT4/tree/main', type: '官方文档', checkedAt: '2026-12-19', locator: '4 个 safetensors 权重分片' },
+  { id: 'muse-glimmer-15-gguf', title: 'Muse Glimmer 1.5 30B GGUF · 权重文件', publisher: 'Meta · Hugging Face', url: glimmer15Files + '-GGUF/tree/main', type: '官方文档', checkedAt: '2026-12-19', locator: '模型、视觉投影器和草稿模型分别打包' },
+  { id: 'muse-glimmer-15-license', title: 'Muse Glimmer 1.5 30B · Apache License 2.0', publisher: 'Meta · Hugging Face', url: glimmer15Files + '/blob/main/LICENSE', type: '官方文档', checkedAt: '2026-12-19', locator: 'BF16 权重仓库 LICENSE 原文' },
+
   { id: 'gpt-live-12-announcement', title: 'Introducing GPT-Live-1.2 with full-duplex video', publisher: 'OpenAI', url: gptLive12Launch, type: '官方公告', publishedAt: '2026-12-18', checkedAt: '2026-12-19', locator: 'Availability & limitations；评测脚注' },
   { id: 'gpt-live-12-api', title: 'GPT-Live-1.2 Model', publisher: 'OpenAI API', url: 'https://developers.openai.com/api/docs/models/gpt-live-1.2', type: '官方文档', checkedAt: '2026-12-19', locator: 'Pricing；Audio only、Audio + video、Standby' },
   { id: 'gpt-live-12-migration', title: 'Migrate to GPT-Live-1.2', publisher: 'OpenAI API', url: 'https://developers.openai.com/api/docs/guides/live-migration', type: '官方文档', checkedAt: '2026-12-19', locator: 'WebRTC；send-only video transceiver' },
@@ -300,6 +313,31 @@ export const aiBatch202612Sources: Source[] = [
 ];
 
 export const aiBatch202612Events: TimelineEvent[] = [
+  {
+    id: 'muse-glimmer-15-open-weights', date: '2026-12-18', dateLabel: '2026年12月18日（Meta 公告日）',
+    title: 'Muse Glimmer 1.5 开放权重：30B 本地模型加入视频输入',
+    subtitle: '密集模型 · 自托管 · BF16、NVFP4、INT4 与 GGUF',
+    summary: 'Meta 发布 30B 参数的密集多模态模型 Muse Glimmer 1.5，接收文本、图片和视频，输出文本。官方权重目录可见 BF16 及量化文件；Meta 的模型目录将该模型列为自托管，没有第一方托管 API 端点。',
+    significance: '编辑解读：这次开放的价值不只是「能在本地跑」，而是开发者可以选择以什么精度、用什么运行时，在禁用外部工具且本地处理工作画面的情况下验证视频理解和工具调用。',
+    limitation: '模型接受视频不等于每个推理后端都支持视频；公布的权重文件大小不是运行所需显存，长上下文还会增加缓存开销。本站检查了文件清单、许可和接入边界，未下载完整权重或实测推理。',
+    company: 'Meta', kind: '模型权重开放', tracks: ['models'], entityIds: ['muse-models'], milestone: true,
+    sourceIds: ['muse-glimmer-15-launch', 'muse-glimmer-15-models', 'muse-glimmer-15-download', 'muse-glimmer-15-bf16', 'muse-glimmer-15-nvfp4', 'muse-glimmer-15-int4', 'muse-glimmer-15-gguf', 'muse-glimmer-15-license'],
+    tags: ['Muse Glimmer 1.5', '开放权重', '本地模型', '视频理解', '量化'],
+    change: {
+      baseline: 'Muse Glimmer 1.0 已定位本地 Agent，输入是文本和图片；1.5 保留相同的文本解码器架构，但权重、视觉组件与聊天模板更新。',
+      improvements: ['加入视频输入，输出仍是文本', 'Meta 用 Muse Wonder 蒸馏训练；开发者目录标注 1,048,576 token 上下文'],
+      tradeoffs: '旧版运行配置不能照搬；应按具体后端、模板、量化格式和实际业务上下文重新验收。',
+      evidence: '厂商报告', sourceIds: ['muse-glimmer-15-launch', 'muse-glimmer-15-models', 'muse-glimmer-15-download'],
+    },
+    details: [
+      { label: '哪些权重确实可见', text: 'Meta 的 Hugging Face 文件页分别列出 BF16 的 12 个、NVFP4 的 5 个、INT4 的 4 个 safetensors 权重分片。另有 llama.cpp 用的 GGUF 封装，分别列出模型、视觉投影器和草稿模型；不能把它们算成三个版本。BF16 权重仓库附 Apache 2.0 许可证。核查的是文件目录，不是全量下载、校验或运行。', sourceIds: ['muse-glimmer-15-bf16', 'muse-glimmer-15-nvfp4', 'muse-glimmer-15-int4', 'muse-glimmer-15-gguf', 'muse-glimmer-15-license'], locator: 'Files and versions；LICENSE' },
+      { label: '没有 Meta 托管端点，不等于不能本地提供 API', text: 'Meta Model API 的模型清单对 Glimmer 标的是自托管。可用本地运行时向自己的应用提供接口，但要另核对该后端是否支持视频，不把其他 Muse 产品的托管能力、目录收录或未来支持视为本模型已上线的 API。', sourceIds: ['muse-glimmer-15-models', 'muse-glimmer-15-download'], locator: 'Models at a glance；runtime support' },
+      { label: '评测是厂商结果', text: 'Meta 公布了多个编码和 Agent 基准，表格中不同模型使用的推理档不同。它可用于选择对照组，不代表任意量化、本地设备和工具链都有相同准确率、延迟或吞吐。', sourceIds: ['muse-glimmer-15-launch'], locator: '评测表及配置' },
+      { label: '编辑分析：先验证视频任务，不先追求最长上下文', text: '挑一段短录屏，要求模型找出明确的状态变化并引用画面位置；在同一后端比较采样帧与原视频、再比较 BF16 和实际部署的量化格式。分别记正确率、峰值内存、首字延迟和工具调用错误。长上下文标称值不是硬件能跑满的保证；这是验收建议，不是实测结论。', editorial: true, sourceIds: ['muse-glimmer-15-models', 'muse-glimmer-15-download'], locator: '按模态、上下文与运行时差异设定对照' },
+    ],
+    recommendedResources: [{ id: 'muse-glimmer-15-local-engine', title: 'Muse Inference · 本地运行与示例', creator: 'Meta', series: 'GitHub · meta-models', kind: 'article', url: 'https://github.com/meta-models/muse-inference', checkedAt: '2026-12-19', match: '对照官方本地引擎的安装、模型启动与接口说明，区分模型能力和后端实现。', scopeNote: '开发者实操资料，不是独立评测或 Meta 托管服务。', locator: 'README → Quick start / examples' }],
+  },
+
   {
     id: 'gpt-live-12-release', date: '2026-12-18', dateLabel: '2026年12月18日（OpenAI 公告日）',
     title: 'GPT-Live-1.2 发布：实时语音加入视频输入',
