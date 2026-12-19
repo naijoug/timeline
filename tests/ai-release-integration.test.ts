@@ -11,8 +11,8 @@ import { validateCatalog } from '../src/core/validate';
 import { eventLane, isKeyEvent, chinaCompanies } from '../src/topics/ai/config';
 
 test('cumulative release data preserves Hy4, Kimi and GPT-6 Cyber nodes', () => {
-  assert.equal(events.length, 355);
-  assert.equal(sources.length, 527);
+  assert.equal(events.length, 356);
+  assert.equal(sources.length, 532);
   assert.equal(new Set(events.map(event => event.id)).size, events.length);
   assert.equal(new Set(sources.map(source => source.id)).size, sources.length);
   const models = timelineEvents(aiCatalog, ['ai-model-iterations']);
@@ -189,4 +189,16 @@ test('Seedance 2.6 separates official launch, Ark standard API and future Flash'
   for (const line of ['ai-milestones', 'ai-model-iterations']) {
     assert.equal(timelineEvents(aiCatalog, [line]).filter(item => item.id === id).length, 1);
   }
+});
+
+test('Agent Arena separates the announcement, selected datasets and evaluation scope', () => {
+  const event = events.find(item => item.id === 'agent-arena-research-data-release')!;
+  assert.equal(event.date, '2026-12-18');
+  assert.equal(eventLane(event), 'methods');
+  assert.equal(event.milestone, false);
+  assert.match(event.limitation!, /不能除以 10,000/);
+  assert.equal(sources.find(source => source.id === 'agent-arena-data-paper')?.publishedAt, '2026-12-16');
+  assert.ok(event.details?.some(detail => detail.editorial));
+  assert.ok(event.details?.some(detail => /仅适用于用户提示词|只适用于用户提示词/.test(detail.text)));
+  assert.ok(!timelineEvents(aiCatalog, ['ai-agent-products', 'ai-model-iterations']).some(item => item.id === event.id));
 });

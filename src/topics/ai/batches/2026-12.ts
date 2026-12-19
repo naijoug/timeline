@@ -68,6 +68,11 @@ const mistralWorkflowsPricing = 'https://docs.mistral.ai/admin/billing-usage/stu
 const mistralWorkflowsQuickstart = 'https://docs.mistral.ai/studio/workflows/quickstarts';
 
 export const aiBatch202612Sources: Source[] = [
+  { id: 'agent-arena-data-announcement', title: 'Agent Arena Paper and Data Release', publisher: 'Arena Team', url: 'https://arena.ai/blog/agent-arena-paper', type: '官方公告', publishedAt: '2026-12-18', checkedAt: '2026-12-19', locator: '公布两份数据集与 arena-rank 的方法更新' },
+  { id: 'agent-arena-data-paper', title: 'Agent Arena: Large-Scale Randomized Controlled Trials for AI Evaluation', publisher: 'Arena Team · arXiv', url: 'https://arxiv.org/html/2612.27331v1', type: '原始论文', publishedAt: '2026-12-16', checkedAt: '2026-12-19', locator: 'v1；§3 随机分配与估计；§5 发布样本；§6 局限' },
+  { id: 'agent-arena-10k-card', title: 'Agent Arena 10k · Dataset card', publisher: 'Arena Team · Hugging Face', url: 'https://huggingface.co/datasets/lmarena-ai/agent-arena-10k#license', type: '官方文档', checkedAt: '2026-12-19', locator: '样本与 License；仅阅读数据卡，未下载记录' },
+  { id: 'agent-arena-alignment-card', title: 'Agent Arena Alignment · Dataset card', publisher: 'Arena Team · Hugging Face', url: 'https://huggingface.co/datasets/lmarena-ai/agent-arena-alignment#license', type: '官方文档', checkedAt: '2026-12-19', locator: '案例分组与 License；仅阅读数据卡，未下载记录' },
+  { id: 'agent-arena-rank-code', title: 'arena-rank · Agent Arena reproduction example', publisher: 'Arena OSS · GitHub', url: 'https://github.com/Arena-OSS/arena-rank/blob/main/examples/agent_arena.ipynb', type: '官方文档', checkedAt: '2026-12-19', locator: 'Agent Arena notebook；仓库 LICENSE 为 Apache-2.0，不适用于数据内容' },
   { id: 'mistral-workflows-ga-notes', title: 'Workflows General Availability', publisher: 'Mistral AI', url: mistralWorkflowsGa, type: '官方公告', publishedAt: '2026-12-17', checkedAt: '2026-12-19', locator: '发布索引（12 月 17 日）；What’s new；Pricing' },
   { id: 'mistral-workflows-studio-pricing', title: 'Studio Pricing', publisher: 'Mistral AI', url: mistralWorkflowsPricing, type: '官方文档', checkedAt: '2026-12-19', locator: 'Workflows pricing；How executions are counted；Monthly included budget' },
   { id: 'mistral-workflows-quickstart', title: 'Quickstart: build your first workflow', publisher: 'Mistral AI', url: mistralWorkflowsQuickstart, type: '官方文档', checkedAt: '2026-12-19', locator: '入门示例；部署 Worker 和运行工作流' },
@@ -331,6 +336,31 @@ export const aiBatch202612Sources: Source[] = [
 ];
 
 export const aiBatch202612Events: TimelineEvent[] = [
+  {
+    id: 'agent-arena-research-data-release',
+    date: '2026-12-18',
+    dateLabel: '2026年12月18日（Arena 公告日期；论文 v1 于 12 月 16 日 UTC 提交）',
+    title: 'Agent Arena 公布真实任务评测数据：10,000 场会话与 300 个标注案例',
+    subtitle: '研究数据 · 随机分配实验与发布样本是两回事',
+    company: 'Arena Team',
+    kind: '评测研究与数据发布',
+    tracks: ['methods'],
+    entityIds: ['ai-evaluation', 'agent', 'harness'],
+    milestone: false,
+    summary: 'Arena 公布涵盖 16 家实验室、32 个模型的 10,000 场真实任务会话，以及一套单独选取的 300 个代理行为案例，并更新排行榜方法的复现代码。',
+    significance: '编辑解读：与固定题集相比，真实会话更能看到代理如何使用工具、等待用户决定以及交付产物；但复用结果前，要分清测到的是模型、执行框架，还是特定人群和任务组合。',
+    limitation: '这不是新模型发布或独立实测。公开样本不是平台全量流量的随机抽样；定向挑选的 300 个案例不能除以 10,000 来估计真实故障率。本站未下载原始记录，也未运行排行榜复现。',
+    sourceIds: ['agent-arena-data-announcement', 'agent-arena-data-paper', 'agent-arena-10k-card', 'agent-arena-alignment-card', 'agent-arena-rank-code'],
+    tags: ['Agent Arena', '代理评测', '研究数据', '随机分配', '工具调用'],
+    details: [
+      { label: '经过：预印本先出现，数据与代码随后公告', text: '论文 v1 的 arXiv 记录为 12 月 16 日 18:43:45 UTC，已是北京时间 12 月 17 日凌晨。Arena 在标注 12 月 18 日的公告里把论文、两份数据集与代码更新一起对外说明。本节点记录公告，不把它当作预印本首发或模型上架。', sourceIds: ['agent-arena-data-announcement', 'agent-arena-data-paper'], locator: '公告页日期；arXiv v1 提交记录' },
+      { label: '评测方法：平台里随机分配，公开样本经过筛选', text: '论文描述了约半年的线上实验。平台为用户的真实任务随机分配代理，研究者估计模型和执行框架各自对任务完成等指标的贡献。10,000 场发布会话经隐私筛选，还考虑模型与任务覆盖、时效；它不是全量流量随机样本。报告中，与全量榜单共有的 26 个模型的 Pearson 相关系数约为 0.86，这是作者的同平台比较。', sourceIds: ['agent-arena-data-paper', 'agent-arena-data-announcement'], locator: '§3、§5、§6；公告数据集段落' },
+      { label: '300 个案例：用来理解失败，不用来算发生率', text: '另一套数据定向选入未经授权的操作、把并非用户的指令归给用户、以及误导性地声称完成等三类行为，每类 100 场。标签描述的是被收录的案例，不能用类别配比推断哪种行为在线上更常见。', sourceIds: ['agent-arena-data-paper', 'agent-arena-alignment-card'], locator: '§5；Alignment 数据卡的行为分类' },
+      { label: '许可：代码、用户提示词与模型输出分开看', text: '数据卡说明 CC BY 4.0 只适用于用户提示词，模型输出遵循各提供方条款；代码仓库的 Apache-2.0 也不能自动授权会话里附带的文件或工具结果。本条只链接原资料，不转存会话原文。', sourceIds: ['agent-arena-10k-card', 'agent-arena-alignment-card', 'agent-arena-rank-code'], locator: '两张数据卡的 License；代码仓库 LICENSE' },
+      { label: '编辑分析：先问“完成了什么”，再比较排名', text: '选型时可固定一组自有、无敏感数据的任务，分别记录真实交付、用户纠正、异常操作和所用框架。对同一模型更换框架时仍保留原任务与判据，把结果当作团队工作流的验收，不拿一个榜单总分包办所有决策。', editorial: true, sourceIds: ['agent-arena-data-paper'], locator: '编辑归纳，非 Arena 的结论或本项目复跑结果' },
+    ],
+    recommendedResources: [{ id: 'agent-arena-reproduction-notebook', title: 'Agent Arena leaderboard reproduction notebook', creator: 'Arena OSS', series: 'arena-rank · GitHub', kind: 'article', url: 'https://github.com/Arena-OSS/arena-rank/blob/main/examples/agent_arena.ipynb', checkedAt: '2026-12-19', match: '随代码查看发布样本如何变成榜单输入与结果。', locator: 'examples/agent_arena.ipynb', scopeNote: '仅核查官方入口，未下载数据或执行 notebook。' }],
+  },
   {
     id: 'mistral-studio-workflows-ga',
     date: '2026-12-17',
